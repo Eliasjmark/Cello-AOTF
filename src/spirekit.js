@@ -660,6 +660,8 @@ export class Typhon {
       return 'hit';
     }
     if (this.state !== 'slumped') return 'blocked';
+    // Ett förstärkt slag får inte hoppa över nästa relikfas.
+    dmg=Math.min(dmg,3-this.heartHits);
     this.hp -= dmg;
     this.heartHits += dmg;
     this.flash = 0.18;

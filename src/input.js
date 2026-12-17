@@ -1,8 +1,8 @@
 // Tangentbord, mus, handkontroll och pekskärm samlas till ett gemensamt indata-objekt.
 //
 // Tangentbord och mus:  WASD spring · Space hopp · vänsterklick svärd · högerklick/R sköld
-//                       Shift undanmanöver · Q lock-on · E prata/öppna · F, G, V föremålsknappar
-//                       Tab/B föremålsmenyn · K karta · C gå långsamt · M ljud · P pausmenyn
+//                       Shift rullning eller sprint · X tungt slag · Q lock-on · E prata/öppna · F, G, V föremålsknappar
+//                       Tab/B föremålsmenyn · K karta · C smyg eller glid · M ljud · P pausmenyn
 const DEAD = 0.18;
 const MOUSE_X = 0.0026, MOUSE_Y = 0.0022;
 
@@ -134,6 +134,7 @@ export class Input {
   // Knappar på skärmen (mobil) anropar den här
   press(name, down = true) {
     if (name === 'shield') this.virtual.shield = down;
+    else if(name==='crouch'){ this.virtual.fastSwim=down; if(down)this.virtual.crouch=true; }
     else if(name==='attack'){ this.virtual.attackHeld=down; if(down)this.virtual.attack=true; }
     else if (name === 'jump') { this.virtual.jumpHeld = down; if (down) this.virtual.jump = true; }
     else if (name === 'dodge') { this.virtual.diveHeld = down; if (down) this.virtual.dodge = true; }
@@ -204,7 +205,7 @@ export class Input {
       }
     }
 
-    const crouch=p.has('KeyC')||pad.crouch||v.crouch;
+    const crouch=!this.inWater&&(p.has('KeyC')||pad.crouch||v.crouch);
     const slide=crouch&&(k.has('ShiftLeft')||k.has('ShiftRight')||pad.diveHeld||v.diveHeld);
     if(crouch)this.walkMode=slide?false:!this.walkMode;
     const len = Math.hypot(mx, my);
@@ -231,7 +232,7 @@ export class Input {
       shield: this.mouseShield || k.has('KeyR') || pad.shield || v.shield,
       dodge: p.has('ShiftLeft') || p.has('ShiftRight') || pad.dodge || v.dodge,
       // 0.15: Shift hålls nere = dyk nedåt under vattnet
-      fastSwim: k.has('ControlLeft') || pad.fastSwim || v.diveHeld && v.jumpHeld,
+      fastSwim: k.has('ControlLeft') || pad.fastSwim || v.fastSwim,
       diveHeld: k.has('ShiftLeft') || k.has('ShiftRight') || !!pad.diveHeld || !!v.diveHeld,
       lock: this.clicks.lock || p.has('KeyQ') || pad.lock || v.lock,
       pausePress: p.has('KeyP'),

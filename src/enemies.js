@@ -374,7 +374,7 @@ class Askling {
     this.deadT = 0;
     this.anim = { phase: 0, sink: 0, rise: 1 };
     this.hasShield = this.kind === 'shield';
-    this.guard=3;this.guardWait=0;this.pattern=0;this.red=this.chain=false;
+    this.fallen=false;this.guard=3;this.guardWait=0;this.pattern=0;this.red=this.chain=false;
     if (this.shieldMesh) this.shieldMesh.visible = this.hasShield;
     this.model.root.visible = true;
     this.model.root.rotation.set(0, this.facing, 0);
@@ -583,6 +583,8 @@ class Askling {
     if (_v.lengthSq() > 1e-6) _v.normalize();
     this.recoilSide=(_v.x*Math.cos(this.facing)-_v.z*Math.sin(this.facing));
     this.recoil=dmg>=3?.85:dmg>1?.51:.28;
+    this.fallen=breaks&&dmg>=3;
+    this.burnTime=0;
     this.push.copy(_v).multiplyScalar((dmg>=3 ? 11 : dmg > 1 ? 7.5 : 5.5) / (this.trait === 'brute' ? 1.8 : this.trait === 'ram' ? 1.3 : 1));
     w.director.release(this);
     if (this.hp <= 0) {
@@ -675,6 +677,7 @@ class Askling {
   }
 
   stagger(w) {
+    this.fallen=false;
     w.director.release(this);
     this.push.set(-Math.sin(this.facing), 0, -Math.cos(this.facing)).multiplyScalar(4);
     this.setState('stagger');
@@ -1031,6 +1034,15 @@ class Askling {
 
     if (this.state !== 'dead' && this.state !== 'spawn' && this.state !== 'sleep' && this.state !== 'burrow') {
       const ratio = this.move(dt, tvx, tvz, accel);
+      // Bara påtvingad förflyttning utlöser brandskada. En stillastående vakt är säker vid sin eld.
+      if(this.push.lengthSq()>3&&!this.burnTime&&this.group==='world'){
+        const fire=w.fires?.find(f=>f.area===this.area&&f.level>.45&&f.pos.distanceToSquared(this.pos)<1.9);
+        if(fire){
+          this.hurt(2,fire.pos,{...w,unblockable:true});
+          this.burnTime=1;
+          w.sfx.play('sizzle');w.fx.burst('spark',this.chest,15,0xff842a);
+        }
+      }
       // Fastnat bakom en pelare: ta ett steg åt sidan en stund
       if (Math.hypot(tvx, tvz) > 1 && ratio < 0.3) {
         this.stuckT += dt;
@@ -1173,7 +1185,9 @@ class Askling {
     } else {
       m.body.position.y = 0;
       const kick=(this.state==='hurt'||this.state==='stagger')?(this.recoil||.25)*Math.sin(Math.min(1,st/.34)*Math.PI):0;
-      m.body.rotation.x = -kick;
+      const down=this.fallen&&this.state==='stagger'?Math.sin(Math.PI*Math.min(1,st/.7)):0;
+      m.body.rotation.x = -kick*(1-down)-1.4*down;
+      m.body.position.y=.23*down;
       m.body.rotation.z = approach(m.body.rotation.z, -(this.recoilSide||0)*kick, 19, dt);
       m.torso.scale.setScalar(1);
     }

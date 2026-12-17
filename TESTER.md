@@ -1,3 +1,25 @@
+# Rörelse och strid i 0.25.8
+
+Kör `npm start` i projektroten. Använd serverns adress om porten avviker. Testerna kräver Python, Playwright och Chromium. Inspelningarna kräver även FFmpeg. Kör i en separat testprofil.
+
+```sh
+python tools/motion.py http://127.0.0.1:8080/ 0
+python tools/check.py http://127.0.0.1:8080/ bilder
+python tools/check.py http://127.0.0.1:8080/ bilder --walk
+python tools/check.py http://127.0.0.1:8080/ bilder --bosses
+python tools/delete_save.py http://127.0.0.1:8080/
+```
+
+Byt 0 i första kommandot mot 1–9 för att spela in ett enskilt moment. Inspelningarna använder spelets motor, placerar ut figurerna och styr kameran. Simuleringen går i 60 steg per sekund med en sparad bild vart femte steg. Klippen saknar ljud. Bildtakten i klippen mäter inte hur snabbt spelet går på en vanlig dator.
+
+| Prov | Omfattning |
+|---|---|
+| Rörelse | Sprint, utmattning, återhämtning, rullning, smygande, bommen, klättring, hö, låda, flöjt, ridning, markslag med hammaren, simning och dykning. |
+| Strid | Laddat och tungt hugg, stöt, rull-, hopp- och sprintanfall, block, parering, motanfall, träffstopp, angriparnas vinklar, gard, röda krukor och skadetak vid tre bossars fasbyten. |
+| Styrning | Tangenttryck i Chromium, simulerade handkontrollknappar och virtuella knapptryck. Ingen fysisk handkontroll eller mobil användes. |
+| Områden och sparfiler | 108 ingångar i 44 områden, 540 markprov, början fram till Aetheria, äldre sparning och separat radering av två testfiler. |
+| Film | Alla sju bossarnas entréer och fall. Testet aktiverar dödsscenerna direkt. Det är ingen genomspelning av alla bosskamper. |
+
 # Testprotokoll för prototyp 0.24
 
 Testerna kördes i en tillfällig webbläsarprofil med Playwright, Chromium 131 och SwiftShader. Scenproven använder spelets spelslinga med fasta tidssteg och reproducerbar slump. De använder även förflyttningar och anrop via window.__realm. De är delprov av kampanjen. Startkommandona står i README.

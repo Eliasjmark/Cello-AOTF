@@ -487,6 +487,8 @@ export class Hrungnir {
   hurt(dmg, from, w) {
     if (!this.targetable) return false;
     if (!this.stunned) return 'immune';
+    // Ett förstärkt slag får inte hoppa över nästa relikfas.
+    dmg=Math.min(dmg,6-this.cycle);
     this.hp -= dmg;
     this.cycle += dmg;
     this.flash = 0.18;

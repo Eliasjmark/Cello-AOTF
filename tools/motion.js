@@ -1,5 +1,10 @@
 // Spela upp rörelser med fasta tidssteg, även vid långsam mjukvarurendering.
 function prepare(stage){
+  if(stage===9){
+    P.teleport(V(1,W.home.H(1,98),98));P.facing=Math.PI;rig.snap(P);step(6);
+    window.action=n=>r.tick(1/60,{shield:n<190,moveY:n<100?1:n<181?-1:0});
+    window.view=a=>[a.add(V(0,0,-.55)),V(-3.92,.8,1.31)];return;
+  }
   if(stage===8){
     place("bastion","entrance");P.teleport(V(0,0,-207));step(74);
     const b=r.bastion.boss,g=r.bastion.game;r.bastion.D.visible=true;

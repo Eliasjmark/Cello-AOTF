@@ -1,7 +1,7 @@
 // Tider i sekunder, hastigheter i meter per sekund, uthållighet i poäng.
 import * as THREE from 'three';
 export const feel = {
-  sprint:9.5, hold:.16, capacity:100, sprintTime:5.6, regenTime:1.5, pause:.43,
+  climb:27, sprint:9.5, hold:.16, capacity:100, sprintTime:5.6, regenTime:1.5, pause:.43,
   accel:26, brake:32, pivot:38, edgeTime:.26, leap:11, hardLand:13, hurtLand:25,
   parry:.2, evade:.15, counter:.9,
   difficulties:{
@@ -105,7 +105,7 @@ export function bladeInput(p,input,dt){
   p.follow=Math.max(0,p.follow-dt);
   const ready=p.state==='move'&&!p.autoWalk&&!p.carried&&!p.swimming&&!p.mount&&!p.heavy;
   let request=null;
-  if(!ready||input.shield||input.dodge||input.strong||input.cancelCharge)p.charge=0;
+  if(!ready||input.shield||input.dodge||input.strong)p.charge=0;
   if(input.strong && !p.swimming)request='heavy';
   else if(input.finish)request='finish';
   else if(ready&&input.attackHeld&&!input.shield&&(input.attack||p.charge)){

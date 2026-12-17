@@ -2,7 +2,13 @@
 
 Ett 3D-äventyr i världen The Shattered Realm, flytande öar i en evig storm, byggt med [Three.js](https://threejs.org) och spelbart direkt i webbläsaren.
 
-**Version:** prototyp 0.25.7 · The Crown of Othrys
+**Version:** prototyp 0.25.8 · The Crown of Othrys
+
+## Vad är nytt i 0.25.8
+
+Vid hemmet kan Cello skjuta och dra en låda med sköldknappen och landa i höet efter klättringen. I Galewind Pass går röda krukor att spränga. Hårda träffar kan fälla asklingar och knuffa in dem i eld. Djur flyttar sig och stående bybor väjer vid sprint. Ny kod och nya effekter är skapade i projektet utan externa tillgångar.
+
+Starka hugg begränsas till den öppna fasen hos Hrungnir, Apophis och Typhon. Balansera sprint, kostnader, parering och anfall i `src/feel.js`. [Testprotokollet](TESTER.md) beskriver hur rörelserna provas och spelas in.
 
 ## Vad är nytt i 0.25.7
 
@@ -564,14 +570,17 @@ Spåren ligger i `music/` (128 kbit/s MP3). När spelet publiceras som artifact 
 
 | Tangent | Gör |
 | --- | --- |
-| W A S D | Spring (C växlar till att gå) |
+| W A S D | Spring |
+| C | Smyg eller glid under sprint |
 | Mus | Kamera (första klicket låser musen, Esc släpper) |
-| Space | Hoppa |
-| Shift | Rulla, sidohopp och bakåtvolt vid lock-on |
-| Vänsterklick | Svärd, tre slag i rad |
-| Högerklick / R | Sköld |
+| Space | Hoppa, dubbeltryck med fart vid kanten för ett längre språng |
+| Shift | Håll för sprint, tryck för rullning eller undanmanöver med låst mål. Dyk i vatten |
+| Ctrl | Snabbsimma |
+| Vänsterklick | Lätta slag, håll för virvelhugg. Med skölden uppe blir det en sköldstöt |
+| X | Tungt slag eller avslut mot en yr fiende |
+| Högerklick / R | Håll upp skölden, tajma mot ett slag för att parera |
 | Q / mittenklick | Lås fast på fiende |
-| E | Prata, öppna kistor, läsa, gå in genom dörrar |
+| E | Prata, läsa, öppna kistor och dörrar eller avsluta en yr fiende |
 | F · G · V | Föremålen på snabbknapparna (från början markslag på F och tung vikt på G) |
 | Tab / B | Föremålsmenyn: välj föremål och lägg dem på F, G eller V |
 | K | Karta över området och en översikt över riket (pausar spelet) |

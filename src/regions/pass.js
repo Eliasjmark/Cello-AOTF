@@ -202,6 +202,8 @@ export function buildPass(B, areas) {
 
   // ---------- fiender ----------
   const VV = (x, z) => V3(X0 + x, H(X0 + x, z), z);
+  // Rödmärkta krukor vid striderna på passet.
+  for(const [x,z] of [[5.4,-19],[7.5,-32],[-7.4,40]])B.pot(X0+x,H(X0+x,z),z,1,true);
   B.enemy(VV(4, -18), [VV(2, -14), VV(8, -26)]);
   B.enemy(VV(6, -32), [VV(3, -28), VV(7, -38)], { kind: 'shield' });
   B.enemy(VV(-6, 40), [VV(-8, 36), VV(-3, 46)]);

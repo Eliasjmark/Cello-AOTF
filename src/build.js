@@ -982,7 +982,7 @@ export function createBuilder(scene, lights) {
     deco(new THREE.Mesh(cyl(0.12, 0.12, 1.8, 6, 1), M.wood).rotateZ(Math.PI / 2), x, y + 1.7, z);
   };
   // Krukor och kistor registreras här och byggs i main.js / story.js
-  B.pot = (x, y, z, s = 1) => B.potSpots.push({ x, y, z, s, area: A.id });
+  B.pot = (x, y, z, s = 1, explosive=false) => B.potSpots.push({ x, y, z, s, explosive, area: A.id });
   B.chest = (id, x, y, z, ry, contents, o = {}) => {
     B.chests.push({ id, area: A.id, x, y, z, ry, contents, big: !!o.big, hidden: !!o.hidden, reveal: o.reveal ?? null });
   };

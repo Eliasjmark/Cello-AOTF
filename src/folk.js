@@ -1348,6 +1348,10 @@ export class Folk {
       }
       // Cello går inte igenom djuren
       const px = P.feet.x - a.pos.x, pz = P.feet.z - a.pos.z, pd = Math.hypot(px, pz), min = a.kind === 'chicken' ? 0.4 : a.kind === 'cow' || a.kind === 'horse' || a.kind === 'camel' ? 1.0 : 0.7;
+      if(P.sprinting&&pd<min+.38&&pd>.01&&Math.abs(P.feet.y-a.pos.y)<1){
+        a.target.copy(a.pos);
+        a.target.x-=px/pd*.88;a.target.z-=pz/pd*.88;a.wait=0;
+      }
       if (pd < min && pd > 1e-4) P.nudge((px / pd) * (min - pd), (pz / pd) * (min - pd));
       if (pd < 6 && Math.random() < dt * 0.06 && a.kind !== 'camel') this.sfx.play(a.kind === 'goat' ? 'goat' : a.kind === 'cow' ? 'moo' : a.kind === 'horse' ? 'neigh' : 'cluck', { vol: Math.max(0.2, 1 - pd / 6) });
       const m = a.m;

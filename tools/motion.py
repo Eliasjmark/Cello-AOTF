@@ -68,8 +68,104 @@ with sync_playwright() as pw:
     print('Parering, block, motanfall och undanmanöver godkända')
     run('resetPose()')
  if tests.exists():run(tests.read_text()+f'\nprepare({stage});')
+ if stage==0:
+    k.press('c')
+    assert run("poll(2);return P.sneaking")
+    k.press('c')
+    assert run("poll(2);return !P.sneaking")
+    k.down('w');k.down('Shift')
+    assert run("P.teleport(V(10,W.home.H(10,103),103));poll(29);return P.sprinting")
+    k.press('c')
+    assert run("poll(11);return P.state==='slide'")
+    assert run("poll(33);return !P.low&&P.feet.z<97&&P.state==='move'")
+    k.up('Shift')
+    assert run("poll(48);return P.state==='climb'")
+    k.up('w')
+    assert run("poll(55);return P.grounded&&P.state==='move'&&P.feet.y>1.5")
+    print('Glidning och klättring godkända')
+    assert run("""P.teleport(V(10,14,87));const hp=P.hp;poll(84);
+        return P.grounded&&P.inHay&&P.hp===hp""")
+    print('Hölandning godkänd')
+    assert run("""resetPose();const moves=new Set();for(let i=0;i<80;i++){
+        r.tick(1/60,{moveY:1,diveHeld:true,dodge:i===0,attack:i===32});
+        if(P.swing)moves.add(P.swing.kind);
+      }return moves.has('sprint')""")
+    assert run("""resetPose();r.tick(1/60,{shield:true,attack:true});return P.swing?.kind==='bash'""")
+    assert run("""resetPose();r.tick(1/60,{jump:true,jumpHeld:true});step(4,{jumpHeld:true});
+        r.tick(1/60,{attack:true});return P.swing?.kind==='plunge'""")
+    assert run("""resetPose();r.tick(1/60,{dodge:true});step(10);r.tick(1/60,{attack:true});return P.swing?.kind==='rising'""")
+    assert run("""resetPose();P.energy=0;P.exhausted=true;
+        r.tick(1/60,{attack:true});step(1,{strong:true});step(35);
+        return P.state==='move'""")
+    print('Sprintanfall, sköldstöt, hoppanfall, rullanfall och återgång godkända')
+    assert run("""resetPose();const b=r.collider.boxes.find(x=>x.tag==='practice');
+        const origin=b.min.z;P.teleport(V(1,W.home.H(1,98),98));step(6);
+        step(18,{shield:true,moveY:1});const z=b.min.z;step(15,{shield:true,moveY:-1});
+        return z<origin-.25&&b.min.z>z+.15""")
+    print('Lådan gick att skjuta och dra')
+    assert run("""resetPose();if(!r.songs.start())return false;
+        step(7);r.tick(1/60,{up:true});const heard=r.songs.played.length===1;
+        r.songs.stop();return heard&&!P.playing&&P.state==='move'""")
+    assert run("""resetPose();const goat=r.goat;goat.give();
+        goat.placeAt('home',P.feet,Math.PI);if(!goat.mount())return false;
+        step(15,{moveY:1,diveHeld:true,dodge:true});
+        const mounted=P.mount===goat&&!P.sprinting&&P.energy===100;
+        goat.dismount();return mounted&&!P.mount""")
+    assert run("""resetPose();P.hasHammer=true;
+        P.update(1/60,{...r.input.empty,slam:true},0);const slam=P.state==='slam';
+        poll(64);P.hasHammer=false;return slam&&P.state==='move'""")
+    print('Flöjt, ridning och hammarens markslag godkända')
+    assert run("""const sea=A.activate('sea');S.state.swim=true;
+        const x=21045,z=47,y=P.waterAt(x,z);if(y==null)return false;
+        P.revive(V(x,y-1.6,z),0);P.canSwim=true;poll(2);
+        return P.swimming&&P.swim.mode==='surface'""")
+    k.down('Shift');k.down('w');k.down('Control')
+    assert run("poll(20);return P.swim.mode==='dive'&&P.energy<100&&P.state==='move'")
+    k.up('Shift');k.up('w');k.up('Control')
+    print('Ytsimning, dykning och snabbsimning godkända')
+    run("place('home','start');resetPose()")
+    assert run("""const button=Array.from({length:16},()=>({pressed:false}));
+      Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[{connected:true,axes:[0,-1,0,0],buttons:button}]});
+      const read=()=>r.input.poll(1/60);
+      button[1].pressed=true;const first=read(),held=read();
+      button[1].pressed=false;button[11].pressed=true;button[2].pressed=true;
+      const heavy=read();delete navigator.getGamepads;
+      return first.dodge&&!held.dodge&&held.diveHeld&&heavy.strong&&heavy.attackHeld&&!heavy.diveHeld""")
+    print('Simulerad handkontroll godkänd')
+    assert run("""resetPose();r.fx.hitstop=.05;
+      r.tick(1/60,{strong:true});for(let i=0;i<6;i++)r.tick(1/60,{});
+      return P.swing?.kind==='heavy'""")
+    assert run("""resetPose();r.applySettings({difficulty:'Hard'});poll(1);
+      for(let i=0;i<12;i++)P.update(1/60,{...r.input.empty,shield:true},0);
+      const result=P.takeHit(1,P.feet.clone().add(V(0,0,-1)));r.applySettings({difficulty:'Normal'});
+      return result==='blocked'&&!P.parried""")
+    print('Buffring under träffstopp och kortare fönster på Hard godkända')
+    assert run("""resetPose();const d=r.enemies,e=d.list.find(e=>e.kind==='shield');
+       e.reset();e.setState('chase');e.facing=0;e.pos.copy(P.feet).add(V(0,0,-1.25));e.hp=12;
+       const ctx={director:d,player:P,sfx:r.sfx,fx:r.fx};
+       const block=e.hurt(1,P.feet,ctx);
+       const hit=e.hurt(3,P.feet,{...ctx,kind:'heavy'});
+       return block==='blocked'&&hit==='hit'&&!e.guard&&e.state==='stagger'""")
+    print('Sköldgard bruten av tungt slag')
+    assert run("""resetPose();const d=r.enemies;
+      const a={pos:at.clone().add(V(1,0,0))},b={pos:at.clone().add(V(-1,0,0))},c={pos:at.clone().add(V(1,0,.5))};
+      d.take(a);const wait=!d.canAttack(b,P);d.spacing=0;
+      const opposite=d.canAttack(b,P)&&!d.canAttack(c,P);d.take(b);d.spacing=0;
+      const max=!d.canAttack(c,P);d.release(a);d.release(b);return wait&&opposite&&max""")
+    print('Angreppsvinklar och högst två angripare godkända')
+    assert run("""place('pass','south');step(8);
+      const pot=r.pots.list.find(p=>p.explosive),e=r.enemies.list.find(e=>e.area==='pass'&&e.kind==='askling'&&e.pos.distanceTo(pot.pos)<4);
+      if(!e)return false;e.setState('chase');const hp=e.hp;r.pots.smash(pot);
+      return pot.broken&&!pot.box.enabled&&e.hp<hp""")
+    print('Sprängkrukan skadade närmaste askling')
+    assert run("""const ty=W.dungeonAt('scrown').wingAt('scrown').typhon;
+      for(const [b,key,st,limit] of [[r.bastion.boss,'cycle','stunned',6],[r.pyramid.boss,'hits','stunned',6],[ty,'heartHits','slumped',3]]){
+        const hp=b.hp;b.state=st;b[key]=limit-1;b.onEvent=null;
+        b.hurt(5,P.feet,{sfx:r.sfx});if(b.hp!==hp-1||b.state===st)return false;
+      }return true""")
+    print('Förstärkta slag kan inte hoppa över följande relikfas')
  if stage:
-    for frame in range({1:41,2:40,3:35,4:55,5:36,6:42,7:50,8:46}[stage]):
+    for frame in range({1:41,2:40,3:35,4:55,5:36,6:42,7:50,8:46,9:42}[stage]):
         info=run(f"""const frame={frame},stage={stage};
         for(let i=0;i<5;i++){{
           const n=frame*5+i;

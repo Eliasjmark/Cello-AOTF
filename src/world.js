@@ -803,6 +803,11 @@ export function buildWorld(scene, lights) {
     hidden(new THREE.BoxGeometry(3.6,2.1,2.15),x,top-1.05,z-1.075);
     for(const side of [-1,1])deco(new THREE.Mesh(box(.19,2,.19,1),M.woodDark),x+side*1.55,top-1,z-1.9);
   }
+  for(let i=-1;i<=1;i++){
+    const hay=new THREE.Mesh(new THREE.SphereGeometry(1,14,9),M.hay);
+    hay.scale.set(1.19,.58-Math.abs(i)*.12,.94);
+    deco(hay,10+i*.48,HH(10,87),87+i*.24);
+  }
   // Övningsdocka av halm (Cellos svärdsträning)
   const dummyPos = V3(6, HH(6, 95), 95); // dockan byggs i folk.js (den gungar när den blir slagen)
   // Lägerplatsen i skogsbrynet (där Cello sov i natt)

@@ -282,6 +282,17 @@ export class Npc {
     m.head.rotation.x = approach(m.head.rotation.x, lookX, 6, dt);
 
     m.root.position.copy(this.pos);
+    if(player.sprinting&&dist<.95&&pose==='stand'&&!this.talking&&!this.walkTarget&&Math.abs(player.feet.y-this.pos.y)<1){
+      this.flinch=.35;
+      this.lean=dx*Math.cos(this.facing)-dz*Math.sin(this.facing)>0?1:-1;
+    }
+    if(this.flinch>0){
+      this.flinch-=dt;
+      const k=Math.sin(Math.PI*Math.max(0,this.flinch)/.35)*this.lean;
+      m.root.rotation.z=k*.14;
+      m.root.position.x-=Math.cos(this.facing)*k*.13;
+      m.root.position.z+=Math.sin(this.facing)*k*.13;
+    }
     m.root.rotation.y = this.facing;
     m.expression?.(this.t,pose,this.talking && !this.silent,dist,look);
     m.sync?.();

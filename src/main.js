@@ -9,6 +9,7 @@ import { buildWorld } from './world.js';
 import { createSky } from './sky.js';
 import { Player } from './player.js';
 import { CameraRig } from './cameraRig.js';
+import { practiceCrate } from './practice.js';
 import { energyDisplay, rumble, feel } from './feel.js';
 import { Input } from './input.js';
 import { Hud } from './hud.js';
@@ -116,6 +117,7 @@ async function start(saved = {}) {
   const homeStart = areas.get('home').entry('start');
   const player = new Player(scene, collider, homeStart.pos, homeStart.facing);
   const rig = new CameraRig(camera, collider);
+  player.hayAt=f=>areas.id==='home'&&Math.hypot(f.x-10,f.z-87)<1.46;
   player.course=()=>areas.id==='home'?world.home.course:null;
   const input = new Input(canvas);
   const hud = new Hud(input);
@@ -167,7 +169,7 @@ async function start(saved = {}) {
   const dungeon = () => world.dungeonAt(areas.id);
   // Krukor i alla områden
   const pots = new Pots(scene);
-  for (const p of B.potSpots) pots.add(p.x, p.y, p.z, p.s, p.area);
+  for (const p of B.potSpots) pots.add(p.x, p.y, p.z, p.s, p.area,p.explosive);
   pots.build(collider);
   const combat = new Combat({ scene, player, enemies, rig, fx, sfx, hud, world: collider, camera });
   const story = new Story({ scene, world, player, enemies, combat, rig, hud, dialog, sfx, fx, groundAt, lights, music, clock, weather });
@@ -250,7 +252,7 @@ async function start(saved = {}) {
     warned.add(red);
     hud.toast(red?'Red glow · Roll clear. This blow breaks through shields.':'Gold flash · Raise your shield just before impact, then strike.',3300);
   };
-  const world2 = { player, fx, sfx, onBlocked() {}, onPlayerHit() {} };
+  const world2 = { player, fx, sfx, fires:world.fires, onBlocked() {}, onPlayerHit() {} };
 
   // ---------- skärvor, hjärtan och vad fiender och krukor lämnar efter sig ----------
   const roll = (p) => Math.random() < p;
@@ -287,7 +289,16 @@ async function start(saved = {}) {
     sfx.play('potbreak');
     fx.burst('debris', at, 14, 0x8a5a3c);
     fx.burst('ash', at, 5);
-    fx.drop(p.pos.clone(), 'pot');
+    if(p.explosive){
+      fx.burst('spark',at,32,0xff9835);
+      sfx.play('impact',{vol:1.55});
+      rig.shake(.48);
+      for(const e of enemies.list){
+        if(!e.targetable||e.area!==areas.id||e.pos.distanceToSquared(at)>15||!e.hurt)continue;
+        e.hurt(4,at,{player,director:enemies,fx,sfx,kind:'heavy'});
+      }
+      if(player.feet.distanceToSquared(at)<3)player.takeHit(1,at);
+    }else fx.drop(p.pos.clone(), 'pot');
   };
 
   // ---------- avståndsgallring ----------
@@ -410,10 +421,16 @@ async function start(saved = {}) {
   // Ljud och effekter kopplade till Cellos händelser
   player.onJump = () => sfx.play('hup');
   player.onAutoJump = () => sfx.play('hup', { vol: 0.7 });
+  const moveCrate=practiceCrate(world,collider,hud);
   const showEnergy=energyDisplay();
   player.onTired=()=>sfx.play('pant');
   player.onSkid=()=>fx.burst('debris',player.feet,9,0xa58c65);
-  player.onLand = (impact) => { if (impact > 6) sfx.play(player.heavy ? 'heavystep' : 'land', { vol: Math.min(1, impact / 18) }); };
+  player.onLand = (impact) => {
+    if(player.inHay&&impact>5){
+      fx.burst('debris',player.feet,16,0xecc362);
+      sfx.play('step',{surface:'grass'});return;
+    }
+    if (impact > 6) sfx.play(player.heavy ? 'heavystep' : 'land', { vol: Math.min(1, impact / 18) }); };
   // 0.18: fotstegen låter efter underlaget (gräs, snö, trä, grus, sten)
   const surfaceAt = () => {
     const a = areas.cur, id = a?.id ?? '';
@@ -752,6 +769,7 @@ async function start(saved = {}) {
       post.render(scene, camera, { pixel: pixel && !title.active });
       return;
     }
+    input.inWater=player.swimming;
     if (!window.__realm?.hold) update(dt, input.poll(dt));
     if(settings.adaptive&&!pixel&&dt>0){
       frameSeconds+=dt;
@@ -825,8 +843,10 @@ async function start(saved = {}) {
       if (songs.active) songs.update(dt, inp);
       const blocked = talking || story.cinematic || !!story.fade || !!respawn || songs.active;
       const pin = blocked ? input.empty : inventory.actions(inp);
-      if(blocked){player.runPressed=false;player.charge=0;}
-      if(!blocked&&player.state==='move'&&!player.mount&&!player.swimming&&!player.carried&&!player.heavy){
+      if(blocked){
+        player.runPressed=false;player.charge=0;player.attackBuf=player.dodgeBuf=0;
+      }
+      if(!blocked&&sim>0&&(pin.interact||pin.strong)&&player.state==='move'&&!player.mount&&!player.swimming&&!player.carried&&!player.heavy){
         player.finishTarget=enemies.list.find(e=>e.targetable&&e.state==='stagger'&&e.pos.distanceToSquared(player.feet)<4&&combat.lineOfSight(e));
         if(player.finishTarget&&(pin.interact||pin.strong)){
           pin.finish=true;pin.strong=pin.interact=inp.interact=false;
@@ -856,6 +876,7 @@ async function start(saved = {}) {
         player.canSwim = !!story.state.swim;
         player.breathPause = blocked;
         player.update(sim, pin, rig.yaw);
+        if(!blocked)moveCrate(player,sim);
         if (player.state === 'dash') dashHits();
         // Lokis mask: kasta skuggan, eller byt plats med den
         if (pin.mask && player.hasMask && player.state === 'move' && !player.swimming && !player.mount) {

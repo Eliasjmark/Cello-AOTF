@@ -495,6 +495,8 @@ export class Apophis {
   hurt(dmg, from, w) {
     if (!this.targetable) return false;
     if (this.state !== 'stunned') return 'immune';
+    // Ett förstärkt slag får inte hoppa över nästa relikfas.
+    dmg=Math.min(dmg,6-this.hits);
     this.hp -= dmg;
     this.hits += dmg;
     this.flash = 0.16;

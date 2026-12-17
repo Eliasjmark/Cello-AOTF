@@ -691,12 +691,14 @@ export class Player {
     else if(!this.shieldWasDown && this.state==='move' && this.grounded && !this.exhausted)
       this.parry=feel.parry*(this.difficulty?.window||1);
     this.shieldWasDown=!!input.shield;
+    if(this.state!=='move')this.parry=0;
     this.invuln = Math.max(0, this.invuln - dt);
     this.blockT = Math.max(0, this.blockT - dt);
     this.attackCooldown = Math.max(0, this.attackCooldown - dt);
     this.coyote = this.grounded ? COYOTE : Math.max(0, this.coyote - dt);
     this.jumpBuf = input.jump ? JUMP_BUFFER : Math.max(0, this.jumpBuf - dt);
     this.attackBuf = bladeInput(this,input,dt);
+    if(this.carried||this.autoWalk)this.attackBuf=0;
     this.dodgeBuf = effort(this,input,dt) ? 0.15 : Math.max(0, this.dodgeBuf - dt);
     this.slamBuf = input.slam ? 0.2 : Math.max(0, this.slamBuf - dt);
     if (input.heavy && this.hasHammer && !this.carried && !this.mount && (this.state === 'move' || this.state === 'attack')) {
@@ -747,7 +749,7 @@ export class Player {
         this.slideDir=this.wish.clone();
         this.onSkid?.();
         this.low=!!course&&Math.abs(f.x-course.x)<2.1&&Math.abs(f.z-course.bar)<6;
-      }else if(course&&this.wish.z<-.77&&Math.abs(f.x-course.x)<1.17&&f.z>course.z&&f.z<course.z+.59&&course.top-f.y>1&&course.top-f.y<2&&spend(this,27)){
+      }else if(course&&this.wish.z<-.77&&Math.abs(f.x-course.x)<1.17&&f.z>course.z&&f.z<course.z+.59&&course.top-f.y>1&&course.top-f.y<2&&spend(this,feel.climb)){
         this.climbFrom=f.clone();this.facing=Math.PI;
         this.setState('climb');
       }
@@ -972,7 +974,7 @@ export class Player {
       default:
         break;
     }
-    if (this.state !== 'move') this.shielding = false;
+    if(this.state!=='move'){this.shielding=false;this.sprinting=false;}
 
     const steps = Math.max(1, Math.ceil(dt / STEP)), h = dt / steps;
     if(this.state!=='climb')for (let s = 0; s < steps; s++) this.step(h, tvx, tvz, accel, airControl, allowAuto, mag);
@@ -988,6 +990,7 @@ export class Player {
     } else if (this.state === 'dodge' && this.dodge.kind !== 'roll' && faceAngle !== null) {
       this.facing += wrap(faceAngle - this.facing) * (1 - Math.exp(-dt * 10));
     }
+    if(this.pushing&&this.shielding)this.facing=this.pushing<0?Math.PI:0;
     if (this.wallRun) this.facing = Math.atan2(this.wallRun.dir.x, this.wallRun.dir.z);
     this.facing = wrap(this.facing);
     // Lutar mot väggen vid väggspring
@@ -1075,7 +1078,7 @@ export class Player {
     this.charge=this.follow=0;
     const target = (kind==='finish'&&this.finishTarget) || this.lockTarget || this.assistTarget;
     if(kind==='plunge')this.vel.y=Math.min(-5,this.vel.y);
-    if(kind==='sprint')this.vel.y=2.2;
+    if(kind==='sprint'){this.grounded=false;this.vel.y=2.65;}
     const stride=this.speed/feel.sprint;
     const side=this.wish.x*Math.cos(this.facing)-this.wish.z*Math.sin(this.facing);
     if (target) this.facing = Math.atan2(target.pos.x - this.feet.x, target.pos.z - this.feet.z);
@@ -1131,7 +1134,7 @@ export class Player {
 
   // 0.14: börja springa längs en vägg (Cello är i luften med sandalerna på och träffar en brant yta snett)
   tryWallRun(n) {
-    if (!this.swift || this.grounded || this.wallRun || this.state !== 'move' || this.carried || this.mount) return;
+    if (this.exhausted || !this.swift || this.grounded || this.wallRun || this.state !== 'move' || this.carried || this.mount) return;
     if (Math.abs(n.y) > 0.35 || this.wallCool > 0) return;
     const hv = Math.hypot(this.vel.x, this.vel.z);
     if (hv < 3.5) return;
@@ -1454,8 +1457,9 @@ export class Player {
   land() {
     const impact = -this.airVy;
     this.edgeTap=this.leapTime=0;
+    this.inHay=!!this.hayAt?.(this.feet);
     const rolling=this.dodgeBuf>0 && this.energy>=feel.dodge && !this.exhausted && !this.heavy && !this.carried;
-    if(this.state==='move' && !this.mount && !this.swimming && !this.inDraft && !this.autoWalk && impact>feel.hurtLand && !rolling){
+    if(this.state==='move' && !this.mount && !this.swimming && !this.inDraft && !this.autoWalk && impact>feel.hurtLand && !this.inHay && !rolling){
       this.hp=Math.max(0,this.hp-(impact>32?2:1));
       this.invuln=.68;
       this.setState(this.hp?'hurt':'dead');
@@ -1591,6 +1595,9 @@ export class Player {
     }
 
     // Flöjten (0.11): båda händerna vid munnen, huvudet gungar lite med tonerna
+    if(this.pushing && this.shielding){
+      P.torsoX=.29;P.armRx=P.armLx=-1.38;P.elbowL=P.elbowR=-.28;
+    }
     if (this.playing && this.state === 'move') {
       const bob = (this.noteT ?? 0) > 0 ? Math.sin(a.t * 18) * 0.03 : 0;
       P.armLx = -1.25; P.armRx = -1.15;

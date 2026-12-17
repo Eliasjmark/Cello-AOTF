@@ -801,7 +801,7 @@ export class TitleScreen {
     const touch = this.o.input?.isTouch;
     this.setPanel(`<h2 class="panel-title">How to Play</h2>
       <p class="panel-lede">Cello lives at the edge of the forest, south of the village of Hollowbrook. This morning, smoke is rising over the village. What he chooses tonight, the people of Aetheria will remember, and far beyond the Stormvale a piece of Thor's hammer is waiting.</p>
-      ${touch ? '<p class="panel-sub">The left side of the screen moves Cello, the right side moves the camera. The buttons in the lower right are sword, jump, roll, lock on, shield, items and map.</p>' : ''}
+      ${touch ? '<p class="panel-sub">The left side of the screen moves Cello, the right side moves the camera. Hold Roll / Run to sprint. Tap Sneak while sprinting to slide, or hold it underwater to swim faster. Heavy finishes a staggered foe.</p>' : ''}
       <dl class="controls">
         <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Run</dd></div>
         <div><dt><kbd>Mouse</kbd></dt><dd>Camera</dd></div>
@@ -819,7 +819,7 @@ export class TitleScreen {
       </dl>
       <p class="panel-sub">Swimming: hold <kbd>Space</kbd> to swim up and <kbd>Shift</kbd> to swim down. Swim into a ledge to climb out.</p>
       <p class="panel-sub">In the cold north, keep your lantern lit or stay near a fire. On glide ice Cello slides until something stops him. Loki's Mask throws your shadow ahead: press again to swap places with it.</p>
-      <p class="panel-sub">The deeper you go, the tougher the Ashlings: Brutes with iron clubs, poisonous Venomfangs, charging Ramhorns, spear-wielding Tide Reavers and freezing Rimelings. A potion or a rest by the fire cures poison. Outlines and shadows can be turned off in Options.</p>
+      <p class="panel-sub">Gold warns of a strike you can parry. Roll clear of red attacks. The deeper you go, the tougher the Ashlings: Brutes with iron clubs, poisonous Venomfangs, charging Ramhorns, spear-wielding Tide Reavers and freezing Rimelings. A potion or a rest by the fire cures poison. Outlines and shadows can be turned off in Options.</p>
       <p class="panel-sub">The first click captures the mouse, <kbd>Esc</kbd> releases it. <kbd>Esc</kbd> or <kbd>P</kbd> opens the pause menu (save, options, quit). <kbd>M</kbd> sound, <kbd>N</kbd> music. Gamepad: A jump, X sword, right stick press heavy, left stick press sneak, B roll / sprint, RT shield, LT lock on, Y talk, RB, LB and D-pad right items, Start item menu, Back map.</p>
       <div class="panel-back" id="title-howto"></div>`, 'panel-howto');
     this.list(document.getElementById('title-howto'), [{ label: 'Back', cls: 'back-btn', run: () => this.back() }]);

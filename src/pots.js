@@ -29,8 +29,8 @@ export class Pots {
     this.area = null;
   }
 
-  add(x, y, z, s = 1, area = null) {
-    this.list.push({ pos: new THREE.Vector3(x, y, z), s, broken: false, t: 0, box: null, rot: Math.random() * Math.PI, area });
+  add(x, y, z, s = 1, area = null, explosive=false) {
+    this.list.push({ explosive, pos: new THREE.Vector3(x, y, z), s, broken: false, t: 0, box: null, rot: Math.random() * Math.PI, area });
   }
 
   // Alla krukor ritas i en enda instansierad mesh
@@ -44,6 +44,9 @@ export class Pots {
     this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     this.mesh.frustumCulled = false;
     this.scene.add(this.mesh);
+    this.list.forEach((p,i)=>{
+      this.mesh.setColorAt(i,new THREE.Color(p.explosive?0xff2411:0xffffff));
+    });
     for (const p of this.list) {
       const r = 0.32 * p.s;
       collider.building = p.area;
@@ -109,7 +112,7 @@ export class Pots {
 
   slam(point) {
     for (const p of this.list) {
-      if (!p.broken && Math.hypot(p.pos.x - point.x, p.pos.z - point.z) < 2.6 && Math.abs(p.pos.y - point.y) < 1.2) this.smash(p);
+      if ((!p.area||p.area===this.area)&&!p.broken && Math.hypot(p.pos.x - point.x, p.pos.z - point.z) < 2.6 && Math.abs(p.pos.y - point.y) < 1.2) this.smash(p);
     }
   }
 }
