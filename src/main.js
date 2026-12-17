@@ -116,6 +116,7 @@ async function start(saved = {}) {
   const homeStart = areas.get('home').entry('start');
   const player = new Player(scene, collider, homeStart.pos, homeStart.facing);
   const rig = new CameraRig(camera, collider);
+  player.course=()=>areas.id==='home'?world.home.course:null;
   const input = new Input(canvas);
   const hud = new Hud(input);
   const dialog = new Dialog(sfx);
@@ -428,7 +429,7 @@ async function start(saved = {}) {
     if (typeof g === 'number' && player.feet.y > g + 0.35) return 'wood';
     return 'grass';
   };
-  player.onStep = (k) => (k < 0 ? sfx.play('heavystep', { vol: 0.8 }) : sfx.play('step', { at:player.feet, vol: 0.5 + k * 0.5, surface: surfaceAt() }));
+  player.onStep = (k) => !player.sneaking && (k < 0 ? sfx.play('heavystep', { vol: 0.8 }) : sfx.play('step', { at:player.feet, vol: 0.5 + k * 0.5, surface: surfaceAt() }));
   player.onAttack = (i) => {
     if(player.swing.dmg>2)sfx.play('impact',{vol:.52});
     sfx.play('swing', { vol: player.swing.dmg>=2 ? 1.2 : 1 });
@@ -781,7 +782,7 @@ async function start(saved = {}) {
       sfx.setMuted(!sfx.muted);
       hud.toast(sfx.muted ? 'Sound off' : 'Sound on');
     }
-    if (inp.walkChanged && hud.started) hud.toast(input.walkMode ? 'Walking' : 'Running');
+    if (inp.walkChanged && hud.started) hud.toast(inp.slide?'Slide':input.walkMode ? 'Sneaking' : 'Running');
     if (inp.toggleMusic) {
       music.setEnabled(!music.enabled);
       hud.toast(music.enabled ? 'Music on' : 'Music off');

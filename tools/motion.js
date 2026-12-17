@@ -1,5 +1,10 @@
 // Spela upp rörelser med fasta tidssteg, även vid långsam mjukvarurendering.
 function prepare(stage){
+  if(stage===7){
+    const c=W.home.course;P.teleport(V(c.x,W.home.H(c.x,103),103));P.facing=Math.PI;rig.snap(P);step(6);
+    window.action=n=>r.tick(1/60,{moveY:n<153?1:0,diveHeld:n<67,dodge:n===0,slide:n===29,walk:n>=144});
+    window.view=a=>[a,V(4.4,.74,1.75)];return;
+  }
   if(stage===5||stage===6){
     const director=r.enemies;
     director.active=true;

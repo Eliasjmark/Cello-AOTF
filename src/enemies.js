@@ -773,7 +773,7 @@ class Askling {
         // Vaknar om Cello kommer för nära (springer han hörs han längre)
         const sp = Math.hypot(player.vel.x, player.vel.z);
         const wake = sp > 4 ? 3.4 : sp > 1.5 ? 2.4 : 1.4;
-        if (playerOk && dist < wake && Math.abs(player.feet.y - this.pos.y) < 2) {
+        if (!player.sneaking && playerOk && dist < wake && Math.abs(player.feet.y - this.pos.y) < 2) {
           this.alert(w);
           this.st = -0.5; // yrvaken en stund
         }

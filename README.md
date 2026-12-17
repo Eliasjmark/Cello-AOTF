@@ -2,7 +2,11 @@
 
 Ett 3D-äventyr i världen The Shattered Realm, flytande öar i en evig storm, byggt med [Three.js](https://threejs.org) och spelbart direkt i webbläsaren.
 
-**Version:** prototyp 0.25.5 · The Crown of Othrys
+**Version:** prototyp 0.25.6 · The Crown of Othrys
+
+## Vad är nytt i 0.25.6
+
+C eller vänster spakknapp aktiverar tyst smygande. Tryck under sprint för att glida. Öster om övningsdockan finns en låg bom och en klättringsvägg som tar 27 uthållighet. Bara den märkta banan tillåter kortare kollision och klättring, så att låsta rum behåller sina spärrar.
 
 ## Vad är nytt i 0.25.5
 

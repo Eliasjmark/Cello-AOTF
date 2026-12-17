@@ -176,6 +176,7 @@ export class Input {
           lookX += rx * 2.6 * dt; lookY += ry * 1.7 * dt;
           const b = (i) => !!g.buttons[i]?.pressed;
           const edge = (name, now) => { const e = now && !this.padPrev[name]; this.padPrev[name] = now; return e; };
+          pad.crouch=edge('crouch',b(10));
           pad.fastSwim=b(10);
           pad.jumpHeld = b(0);
           pad.jump = edge('a', b(0));
@@ -203,7 +204,9 @@ export class Input {
       }
     }
 
-    if (p.has('KeyC')) this.walkMode = !this.walkMode;
+    const crouch=p.has('KeyC')||pad.crouch||v.crouch;
+    const slide=crouch&&(k.has('ShiftLeft')||k.has('ShiftRight')||pad.diveHeld||v.diveHeld);
+    if(crouch)this.walkMode=slide?false:!this.walkMode;
     const len = Math.hypot(mx, my);
     if (len > 1) { mx /= len; my /= len; }
     const out = {
@@ -236,7 +239,7 @@ export class Input {
       toggleInfo: p.has('KeyI'),
       toggleMute: p.has('KeyM'),
       toggleMusic: p.has('KeyN'),
-      walkChanged: p.has('KeyC'),
+      walkChanged:!!crouch, slide:!!slide,
       start: p.has('Enter') || pad.start || pad.jump,
       // Samtal: E pratar, och Space, Enter, E eller klick går vidare i textrutan
       interact: p.has('KeyE') || pad.interact || v.interact,
@@ -253,7 +256,7 @@ export class Input {
     this.mdy = 0;
     this.clicks.attack = false;
     this.clicks.lock = false;
-    v.strong = v.jump = v.attack = v.dodge = v.lock = v.interact = v.item1 = v.item2 = v.item3 = v.bag = v.map = false;
+    v.crouch = v.strong = v.jump = v.attack = v.dodge = v.lock = v.interact = v.item1 = v.item2 = v.item3 = v.bag = v.map = false;
     return out;
   }
 }

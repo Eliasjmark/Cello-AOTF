@@ -445,6 +445,8 @@ export class Player {
 
   // ---------- grundläggande ----------
   teleport(p) {
+    if(this.state==='climb'||this.state==='slide')this.setState('move');
+    this.low=false;
     this.collider.start.set(p.x, p.y + R + 0.03, p.z);
     this.collider.end.set(p.x, p.y + HEIGHT - R + 0.03, p.z);
     this.vel.set(0, 0, 0);
@@ -734,7 +736,49 @@ export class Player {
     let faceAngle = null;
     if (this.lockTarget && !this.mount) faceAngle = Math.atan2(this.lockTarget.pos.x - this.feet.x, this.lockTarget.pos.z - this.feet.z);
 
+    const free=this.state==='move'&&!this.mount&&!this.carried&&!this.heavy&&!this.swimming&&!this.autoWalk&&!this.prismUp&&!this.onIce&&!this.wallRun;
+    this.sneaking=free&&input.walk&&this.grounded;
+    const course=this.course?.();
+    if(free&&this.grounded&&!input.shield&&!this.lockTarget){
+      const f=this.feet;
+      const downhill=this.groundNormal.y<.89&&this.wish.dot(this.groundNormal)>.28;
+      if(this.sprinting&&(input.slide||downhill)&&this.speed>5){
+        this.setState('slide');
+        this.slideDir=this.wish.clone();
+        this.onSkid?.();
+        this.low=!!course&&Math.abs(f.x-course.x)<2.1&&Math.abs(f.z-course.bar)<6;
+      }else if(course&&this.wish.z<-.77&&Math.abs(f.x-course.x)<1.17&&f.z>course.z&&f.z<course.z+.59&&course.top-f.y>1&&course.top-f.y<2&&spend(this,27)){
+        this.climbFrom=f.clone();this.facing=Math.PI;
+        this.setState('climb');
+      }
+    }
+    if(this.low){
+      // Prova huvudutrymmet innan kapseln återfår full höjd under bommen.
+      this.collider.end.y=this.collider.start.y+HEIGHT-2*R;
+      _cap.copy(this.collider);_cap.start.y+=.23;
+      if(this.state==='slide'&&this.stateT<.64||this.world.capsuleIntersect(_cap))
+        this.collider.end.y=this.collider.start.y+.17;
+      else this.low=false;
+    }
     switch (this.state) {
+      case 'climb': {
+        if(!course){this.setState('move');break;}
+        const t=clamp01(this.stateT/.79),from=this.climbFrom;
+        const up=easeOut(clamp01(t/.74)),over=clamp01((t-.62)/.38);
+        const y=from.y+(course.top+.04-from.y)*up+.16*Math.sin(Math.PI*t);
+        const z=from.z+(course.z-.67-from.z)*over;
+        this.vel.set(0,0,0);
+        this.collider.translate(_w.set(0,y-this.feet.y,z-this.feet.z));
+        this.grounded=false;this.airVy=0;
+        if(t===1)this.setState('move');
+        break;
+      }
+      case 'slide': {
+        const speed=Math.max(3,10-this.stateT*9);
+        tvx=this.slideDir.x*speed;tvz=this.slideDir.z*speed;accel=43;
+        if(this.stateT>=.64&&!this.low)this.setState('move');
+        break;
+      }
       case 'move': {
         if (this.mount) {
           // Ridning: bara styra och hoppa. Inga hugg, ingen sköld, ingen rullning.
@@ -931,7 +975,7 @@ export class Player {
     if (this.state !== 'move') this.shielding = false;
 
     const steps = Math.max(1, Math.ceil(dt / STEP)), h = dt / steps;
-    for (let s = 0; s < steps; s++) this.step(h, tvx, tvz, accel, airControl, allowAuto, mag);
+    if(this.state!=='climb')for (let s = 0; s < steps; s++) this.step(h, tvx, tvz, accel, airControl, allowAuto, mag);
 
     // Vridning mot rörelsen, eller mot fienden vid lock-on
     if (this.state === 'move' || this.state === 'attack') {
@@ -1020,7 +1064,7 @@ export class Player {
     let kind=request;
     if(this.swimming)kind='light';
     else if(!i && request==='light'){
-      kind=this.shielding?'bash':this.follow?'rising':!this.grounded?'plunge':this.sprinting?'sprint':'light';
+      kind=this.shielding?'bash':this.sneaking&&this.assistTarget?.state==='sleep'?'sneak':this.follow?'rising':!this.grounded?'plunge':this.sprinting?'sprint':'light';
     }
     const A=moves[kind]||ATTACKS[i];
     this.attackBuf=0;
@@ -1496,6 +1540,21 @@ export class Player {
       P.torsoZ+=k*.22;
       P.legL-=this.skid;
     }
+    if(this.sneaking){
+      P.torsoX+=.48;P.hipsY-=.23;P.kneeL+=.59;P.kneeR+=.59;P.headX-=.31;
+    }
+    if(this.state==='slide'){
+      const k=this.low?1:Math.min(1,t*9,Math.max(0,(.66-t)*8));
+      P.torsoX=-.94*k;P.hipsY=.86-.53*k;P.legL=-1.38*k;P.legR=-1.74*k;
+      P.kneeR=1.1;P.armLz=-.8;P.armRx=.4;P.headX=.53;rate=30;
+    }
+    if(this.state==='climb'){
+      const k=clamp01(t/.79);
+      P.armLx=-2.83+k*2.7;P.armRx=P.armLx-.14;
+      P.elbowR=P.elbowL=-Math.sin(k*Math.PI);
+      P.legL=-1.55;P.kneeL=1.48;P.legR=-.54;P.kneeR=1.1;
+      P.torsoX=.22+.72*Math.sin(k*Math.PI);P.hipsY=.64;rate=24;
+    }
     if(this.charge){
       P.torsoY=.84;P.armRx=-1.52;P.armRz=.8;P.elbowR=-.54;P.hipsY-=.09;
     }
@@ -1590,6 +1649,7 @@ export class Player {
       }
       const k=wind*(1-rec),hit=Math.sin(act*Math.PI);
       switch(A.kind){
+        case 'sneak': P.hipsY=.52;P.torsoX=.74;P.armRx=-1.4;P.elbowR=-1.7+hit*1.68;break;
         case 'spin': P.armRx=-1.48;P.armRz=1.1;P.armLz=-.75;P.hipsY=.72;P.torsoX=.22;break;
         case 'heavy': P.hipsY-=.12*k;P.torsoX+=.44*hit;P.torsoY=.62*k*(1-act*2);break;
         case 'bash': P.armLx=-1.1-hit*.53;P.elbowL=-1.35+hit;P.armRx=.4;P.torsoY=.64*k;break;

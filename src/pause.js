@@ -6,7 +6,7 @@ import { PauseTheme } from './pausetheme.js';
 const CONTROLS = [
   ['W A S D', 'run'], ['Space', 'jump'], ['Click', 'sword · hold for spin · with shield to bash'], ['X', 'heavy strike · E finishes a staggered foe'], ['Right-click / R', 'shield · time a parry or roll for a counter'], ['Q', 'lock on'],
   ['Shift', 'tap to roll, hold to sprint or dive. Ctrl swims faster'], ['E', 'talk, open, read'], ['F G V', 'use items'], ['Tab', 'item menu'],
-  ['K', 'map'], ['C', 'walk / run'], ['H', 'hide the key hints'], ['M', 'sound on / off'], ['N', 'music on / off'], ['Esc / P', 'pause menu'],
+  ['K', 'map'], ['C', 'sneak · slide while sprinting'], ['H', 'hide the key hints'], ['M', 'sound on / off'], ['N', 'music on / off'], ['Esc / P', 'pause menu'],
 ];
 
 import { qualityOptions } from './quality.js';

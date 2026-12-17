@@ -588,7 +588,7 @@
     position: absolute; pointer-events: auto;
     right: max(18px, env(safe-area-inset-right, 0px)); bottom: max(22px, env(safe-area-inset-bottom, 0px));
     display: grid; grid-template-columns: repeat(3, 62px); grid-template-rows: repeat(3, 62px); gap: 10px;
-    grid-template-areas: "item1 item2 item3" "bag lock map" "shield dodge jump" ". strong attack";
+    grid-template-areas: "item1 item2 item3" "bag lock map" "shield dodge jump" "crouch strong attack";
     grid-template-rows: repeat(4, 62px);
   }
   .pad-buttons button {
@@ -596,6 +596,7 @@
     font: 600 0.82rem var(--font-ui); color: var(--ink);
     background: rgba(12, 15, 21, 0.6); border: 2px solid var(--rule);
   }
+  .pad-buttons [data-press="crouch"] {grid-area:crouch}
   .pad-buttons [data-press="strong"] {grid-area:strong}
   .pad-buttons [data-press="attack"] { grid-area: attack; border-color: var(--gold); width: 72px; height: 72px; margin: -5px; }
   .pad-buttons [data-press="jump"] { grid-area: jump; }
@@ -651,7 +652,7 @@
   <div class="topright">
     <div class="badge">
       <span class="badge-name">Cello: Ashes of the Fallen</span>
-      <span class="badge-sub">Prototype 0.25.5 · The Crown of Othrys</span>
+      <span class="badge-sub">Prototype 0.25.6 · The Crown of Othrys</span>
     </div>
     <div class="items" id="items" hidden></div>
     <pre class="info" id="info" hidden></pre>
@@ -690,6 +691,7 @@
     <button class="talk-btn" id="talk-btn" type="button" data-press="interact" hidden>Talk</button>
     <div class="stick" id="stick" hidden><div class="knob" id="knob"></div></div>
     <div class="pad-buttons">
+      <button type="button" data-press="crouch">Sneak</button>
       <button type="button" data-press="strong">Heavy</button>
       <button type="button" data-press="attack">Sword</button>
       <button type="button" data-press="jump">Jump</button>
@@ -713,7 +715,7 @@
       <div class="title-panel" id="title-panel" hidden></div>
       <p class="title-press" id="title-press"><span class="press-key">Press any key</span><span class="press-touch">Tap to begin</span></p>
     </div>
-    <p class="title-foot"><span>Prototype 0.25.5</span><span>Music by Treblo</span></p>
+    <p class="title-foot"><span>Prototype 0.25.6</span><span>Music by Treblo</span></p>
     <p class="sr" id="title-live" aria-live="polite"></p>
   </section>
   <div class="map" id="map" hidden role="dialog" aria-label="Map">

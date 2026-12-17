@@ -782,6 +782,27 @@ export function buildWorld(scene, lights) {
     deco(new THREE.Mesh(box(6, 0.02, 0.02, 1), M.rope), 2, HH(2, 114) + 1.85, 114);
     [[0.5, M.linen], [2.2, M.clothRed], [3.6, M.linen]].forEach(([dx, m]) => deco(new THREE.Mesh(box(0.8, 0.9, 0.03, 1), m), dx, HH(dx, 114) + 1.4, 114));
   }
+  // Övningsbanans tvärbom och timmervägg ligger vid sidan av byvägen.
+  const course={x:10,z:91,bar:98,top:HH(10,91)+1.62};
+  {
+    const {x,z,bar,top}=course,y=HH(x,bar);
+    for(const side of [-1,1]){
+      solid(place(new THREE.Mesh(box(.19,1.77,.2,1),M.woodDark),x+side*1.52,y+.75,bar));
+      deco(new THREE.Mesh(box(.1,1.6,.1,1),M.woodDark),x+side*.51,top-.8,z+.04);
+    }
+    solid(place(new THREE.Mesh(box(3.13,.25,.23,1),M.wood),x,y+1.29,bar));
+    for(let i=0;i<8;i++){
+      const log=new THREE.Mesh(cyl(.14,.143,3.55,12,1),M.bark);
+      log.rotation.z=Math.PI/2;
+      deco(log,x,top-.22-i*.247,z-.14);
+    }
+    for(let i=0;i<5;i++){
+      deco(new THREE.Mesh(box(3.6,.14,.42,1),M.wood),x,top-.07,z-.21-i*.43);
+      deco(new THREE.Mesh(box(1.14,.085,.12,1),M.wood),x,top-.2-i*.31,z+.1);
+    }
+    hidden(new THREE.BoxGeometry(3.6,2.1,2.15),x,top-1.05,z-1.075);
+    for(const side of [-1,1])deco(new THREE.Mesh(box(.19,2,.19,1),M.woodDark),x+side*1.55,top-1,z-1.9);
+  }
   // Övningsdocka av halm (Cellos svärdsträning)
   const dummyPos = V3(6, HH(6, 95), 95); // dockan byggs i folk.js (den gungar när den blir slagen)
   // Lägerplatsen i skogsbrynet (där Cello sov i natt)
@@ -977,7 +998,7 @@ export function buildWorld(scene, lights) {
       },
       grave,
     },
-    home: { dummy: dummyPos, door: cottage.door, H: HH, animals: homeAnimals },
+    home: { course, dummy: dummyPos, door: cottage.door, H: HH, animals: homeAnimals },
     bastionEntrance: V3(0, 0, -146),
     prologue: { refugee: V(4.6, 12.4), titanHome: V(-16.5, 9) },
     east: field.east,

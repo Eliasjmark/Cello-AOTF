@@ -90,6 +90,7 @@ export function rumble(power,duration){
 // Hela slaget, träffens början och slut, skada, räckvidd, halvvinkel, fart och kostnad.
 const swing=(kind,dur,a0,a1,dmg,reach,arc,lunge,cost=0)=>({kind,dur,a0,a1,dmg,reach,arc,lunge,cost});
 export const moves={
+  sneak:swing('sneak',.48,.13,.26,1,2.15,1,3.1),
   heavy:swing('heavy',.74,.31,.46,3,2.52,1.22,4.7,24),
   spin:swing('spin',.81,.16,.56,3,2.72,Math.PI,1.6,38),
   bash:swing('bash',.41,.11,.21,1,1.33,1.1,5,12),
