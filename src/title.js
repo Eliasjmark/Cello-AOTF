@@ -639,6 +639,7 @@ export class TitleScreen {
     if (cont) items.push({ id: 'continue', label: 'Continue', sub: `File ${cont} · ${this.where(saves[cont - 1].save)}`, run: () => this.start('continue', cont) });
     items.push({ id: 'new', label: 'New Game', run: () => this.showFiles('new') });
     items.push({ id: 'load', label: 'Load Game', disabled: !any, run: () => this.showFiles('load') });
+    if (any) items.push({ id: 'delete', label: 'Delete Save', run: () => this.showFiles('delete') });
     items.push({ id: 'options', label: 'Options', run: () => this.showOptions() });
     items.push({ id: 'howto', label: 'How to Play', run: () => this.showHowTo() });
     items.push({ id: 'credits', label: 'Credits', run: () => this.showCredits() });
@@ -672,21 +673,23 @@ export class TitleScreen {
     this.state = 'files';
     this.fileMode = mode;
     this.el.root.dataset.view = 'files';
-    this.backTo = () => this.showMain(mode === 'new' ? 'new' : 'load');
+    this.backTo = () => this.showMain(mode);
     this.el.menu.hidden = true;
     const saves = listSaves();
-    this.setPanel(`<h2 class="panel-title">${mode === 'new' ? 'New Game' : 'Load Game'}</h2>
-      <p class="panel-sub">${mode === 'new' ? 'Choose a file for the new journey.' : 'Choose a file to continue.'}</p>
+    const deleting = mode === 'delete';
+    this.setPanel(`<h2 class="panel-title">${deleting ? 'Delete Save' : mode === 'new' ? 'New Game' : 'Load Game'}</h2>
+      <p class="panel-sub">${deleting ? 'Choose a file to delete. You will be asked to confirm.' : mode === 'new' ? 'Choose a file for the new journey.' : 'Choose a file to continue.'}</p>
       <div class="files" id="title-files"></div>
       <div class="file-actions" id="title-actions"></div>
       <p class="panel-keys"><kbd>Esc</kbd> back</p>`, 'panel-files');
     const box = document.getElementById('title-files');
     const items = saves.map(({ slot, save }) => ({
       label: this.fileCard(slot, save), cls: `file ${save ? 'used' : 'empty'}`, slot, save,
-      run: () => this.pickFile(slot, save),
+      disabled: deleting && !save, skip: deleting && !save,
+      run: () => deleting ? this.confirmDelete(slot, mode) : this.pickFile(slot, save),
     }));
     items.push({ label: 'Back', cls: 'back-btn', run: () => this.back() });
-    const f = focusSlot ? focusSlot - 1 : Math.max(0, mode === 'load' ? saves.findIndex((s) => s.save) : saves.findIndex((s) => !s.save));
+    const f = focusSlot ? focusSlot - 1 : Math.max(0, mode !== 'new' ? saves.findIndex((s) => s.save) : saves.findIndex((s) => !s.save));
     this.list(box, items, f);
   }
 
@@ -696,7 +699,7 @@ export class TitleScreen {
       if (!save) { this.sfx.play('menuSelect'); this.start('new', slot); return; }
       this.sfx.play('menuSelect');
       this.confirm(`File ${slot} will be overwritten.`, 'The journey saved there will be lost forever.', [
-        { label: 'Overwrite', cls: 'danger', run: () => { eraseSave(slot); this.start('new', slot); } },
+        { label: 'Overwrite', cls: 'danger', run: () => { if (eraseSave(slot)) this.start('new', slot); else this.say('Could not overwrite this file.'); } },
         { label: 'Cancel', run: () => this.back() },
       ], () => this.showFiles('new', slot));
       return;
@@ -727,20 +730,25 @@ export class TitleScreen {
           ], () => this.showFiles('load', slot));
         } else go();
       } },
-      { label: 'Erase', cls: 'danger', run: () => {
-        this.sfx.play('menuSelect');
-        this.confirm(`Erase File ${slot}?`, 'This journey will be lost forever.', [
-          { label: 'Erase', cls: 'danger', run: () => {
-            eraseSave(slot);
-            this.sfx.play('menuErase');
-            this.say(`File ${slot} erased.`);
-            if (listSaves().some((s) => s.save)) this.showFiles('load', slot); else this.showMain('new');
-          } },
-          { label: 'Cancel', run: () => this.back() },
-        ], () => this.showFiles('load', slot));
-      } },
+      { label: 'Delete Save', cls: 'danger', run: () => this.confirmDelete(slot, 'load') },
       { label: 'Cancel', run: () => this.back() },
     ], 0);
+  }
+
+  confirmDelete(slot, mode) {
+    // Avbryt är förvalt. Börja aldrig ett nytt äventyr utan ett separat val.
+    this.confirm(`Delete File ${slot}?`, 'All progress in this file will be lost. This cannot be undone.', [
+      { label: 'Delete', cls: 'danger', run: () => {
+        if (!eraseSave(slot)) {
+          this.say('Could not delete this file. Check your browser storage.');
+          return;
+        }
+        this.sfx.play('menuErase');
+        this.showFiles(mode === 'load' && listSaves().some(s => s.save) ? 'load' : 'new', slot);
+        this.say(`File ${slot} deleted.`);
+      } },
+      { label: 'Cancel', run: () => this.back() },
+    ], () => this.showFiles(mode, slot));
   }
 
   confirm(title, text, buttons, onBack) {

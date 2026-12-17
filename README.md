@@ -2,7 +2,13 @@
 
 Ett 3D-äventyr i världen The Shattered Realm, flytande öar i en evig storm, byggt med [Three.js](https://threejs.org) och spelbart direkt i webbläsaren.
 
-**Version:** prototyp 0.24 · The Crown of Othrys
+**Version:** prototyp 0.24.1 · The Crown of Othrys
+
+## Vad är nytt i 0.24.1
+
+Välj **Delete Save** i huvudmenyn, välj en sparfil och bekräfta med **Delete**. **Cancel** är förvalt. Efter raderingen öppnas **New Game** med den lediga platsen markerad. Raderingen gäller endast den valda filen i den här webbläsaren och går inte att ångra. Även **Load Game** har kvar filhanteringen. Sparformatet är oförändrat.
+
+Kör `python tools/delete_save.py http://127.0.0.1:8080/` för att testa med tillfälliga sparfiler.
 
 ## Vad är nytt i 0.24
 

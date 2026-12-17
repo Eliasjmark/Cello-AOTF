@@ -22,7 +22,7 @@ const slotKey = (n) => `${SAVE_KEY}:${n}`;
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } },
-  del(k) { try { localStorage.removeItem(k); } catch { /* ingen lagring */ } },
+  del(k) { try { localStorage.removeItem(k); return localStorage.getItem(k) === null; } catch { return false; } },
 };
 const valid = (d) => d && (d.v === 1 || d.v === 2) && d.state ? d : null;
 
@@ -51,9 +51,10 @@ export function listSaves() {
 }
 
 export function eraseSave(slot) {
-  store.del(slotKey(slot));
+  if (!SLOTS.includes(slot) || !store.del(slotKey(slot))) return false;
   const m = meta();
   if (m.last === slot) { m.last = null; store.set(META_KEY, JSON.stringify(m)); }
+  return true;
 }
 
 export function copySave(from, to) {
