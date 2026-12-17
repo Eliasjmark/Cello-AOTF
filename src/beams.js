@@ -137,7 +137,7 @@ export class Beams {
     const frame = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.07, 6, 18), M.frame);
     frame.position.y = BEAM_Y - 0.7 + 0.05;
     turn.add(frame);
-    const glassMat = new THREE.MeshLambertMaterial({ color: 0xe8e0c8, emissive: 0x403020, side: THREE.DoubleSide });
+    const glassMat = new THREE.MeshStandardMaterial({ color: 0xe8e0c8, emissive: 0x403020, side: THREE.DoubleSide });
     const glass = new THREE.Mesh(new THREE.CircleGeometry(0.46, 18), glassMat);
     glass.position.copy(frame.position);
     turn.add(glass);
@@ -182,7 +182,7 @@ export class Beams {
     const base = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 0.75, 6), M.base);
     base.position.y = 0.37;
     g.add(base);
-    const mat = new THREE.MeshLambertMaterial({ color: 0xbfe6ff, emissive: 0x2a4a60, transparent: true, opacity: 0.85, flatShading: true });
+    const mat = new THREE.MeshStandardMaterial({ color: 0xbfe6ff, emissive: 0x2a4a60, transparent: true, opacity: 0.85, flatShading: true });
     const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), mat);
     gem.scale.set(1, 1.35, 1);
     gem.position.y = BEAM_Y;
@@ -197,7 +197,7 @@ export class Beams {
     g.position.copy(pos);
     g.rotation.y = facing;
     this.parent.add(g);
-    const frameMat = opts.frame ?? new THREE.MeshLambertMaterial({ color: 0xb08a3c, emissive: 0x2a1c06, flatShading: true });
+    const frameMat = opts.frame ?? new THREE.MeshStandardMaterial({ color: 0xb08a3c, emissive: 0x2a1c06, flatShading: true });
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.1, 6, 18), frameMat);
     g.add(ring);
     const irisMat = new THREE.MeshBasicMaterial({ color: 0x5a3a18 });

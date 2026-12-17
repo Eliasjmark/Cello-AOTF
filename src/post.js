@@ -1,131 +1,181 @@
-// Efterbehandling (0.17): bilden ritas först till en textur (färg + djup). Sedan går ett helskärmspass över den:
-//   · Konturer: där djupet hoppar (ett föremål framför ett annat) eller böjer av (en kant, ett hörn) ritas en
-//     mörk linje, som tusch i en tecknad film. Linjerna tonar bort på avstånd och i dimman.
-//   · Skuggor i vrår (enkel AO): punkter där djupet runt omkring ligger närmare kameran blir lite mörkare,
-//     så att hörn, fötter mot marken och springor får djup.
-//   · En svag vinjett i kanterna.
-// Allt räknas på djupet i 1/z (som är linjärt över plana ytor på skärmen), så platta golv ger inga linjer.
+// Linjärt scenljus → glöd i kvartsupplösning → djup, optik, ACES och sRGB.
 import * as THREE from 'three';
-
-const VERT = /* glsl */ `
-varying vec2 vUv;
-void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
+const vertexShader=`
+varying vec2 v;
+void main(){v=uv; gl_Position=vec4(position.xy,0.,1.);}
 `;
-
-const FRAG = /* glsl */ `
-#include <packing>
-uniform sampler2D tColor;
-uniform sampler2D tDepth;
-uniform vec2 res;
-uniform float near, far, proj;
-uniform float lineK, aoK, vigK, px, fadeFar, fogFar;
-uniform vec3 ink;
-varying vec2 vUv;
-
-float viewZ(vec2 uv) {
-  float d = texture2D(tDepth, uv).x;
-  return -perspectiveDepthToViewZ(d, near, far);
-}
-
-void main() {
-  vec4 base = texture2D(tColor, vUv);
-  vec3 col = base.rgb;
-  float d0 = texture2D(tDepth, vUv).x;
-  float z = viewZ(vUv);
-  float sky = step(0.99999, d0);
-  vec2 o = px / res;
-  float zl = viewZ(vUv - vec2(o.x, 0.0)), zr = viewZ(vUv + vec2(o.x, 0.0));
-  float zd = viewZ(vUv - vec2(0.0, o.y)), zu = viewZ(vUv + vec2(0.0, o.y));
-  float zdl = viewZ(vUv + vec2(-o.x, -o.y)), zur = viewZ(vUv + vec2(o.x, o.y));
-  float zdr = viewZ(vUv + vec2(o.x, -o.y)), zul = viewZ(vUv + vec2(-o.x, o.y));
-  float w = 1.0 / z;
-  // Siluett: grannen ligger mycket längre bort (linjen hamnar på det närmaste föremålet)
-  float sil = 0.0;
-  sil = max(sil, (w - 1.0 / zl) / w);
-  sil = max(sil, (w - 1.0 / zr) / w);
-  sil = max(sil, (w - 1.0 / zd) / w);
-  sil = max(sil, (w - 1.0 / zu) / w);
-  sil = max(sil, 0.7 * (w - 1.0 / zdl) / w);
-  sil = max(sil, 0.7 * (w - 1.0 / zur) / w);
-  sil = max(sil, 0.7 * (w - 1.0 / zdr) / w);
-  sil = max(sil, 0.7 * (w - 1.0 / zul) / w);
-  float silE = smoothstep(0.035, 0.11, sil);
-  // Veck: andraderivatan av 1/z (noll på plana ytor, stor vid kanter och hörn)
-  float lapX = abs(1.0 / zl + 1.0 / zr - 2.0 * w) / w;
-  float lapY = abs(1.0 / zd + 1.0 / zu - 2.0 * w) / w;
-  float creE = smoothstep(0.012, 0.045, max(lapX, lapY)) * 0.55;
-  float edge = max(silE, creE);
-  float fade = 1.0 - smoothstep(fadeFar * 0.45, fadeFar, z);
-  fade *= 1.0 - smoothstep(fogFar * 0.4, fogFar * 0.85, z);
-  edge *= fade * (1.0 - sky);
-  // Enkel AO: åtta punkter i en ring som är 0,6 m stor där borta
-  float ao = 0.0;
-  if (aoK > 0.0 && sky < 0.5) {
-    float r = clamp(0.6 * res.y * proj / (2.0 * z), 2.0, 22.0);
-    for (int i = 0; i < 8; i++) {
-      float a = float(i) * 0.785398 + 0.4;
-      vec2 off = vec2(cos(a), sin(a)) * r / res * (i % 2 == 0 ? 1.0 : 0.55);
-      float zs = viewZ(vUv + off);
-      float dz = z - zs;
-      ao += smoothstep(0.08, 0.35, dz) * (1.0 - smoothstep(1.2, 2.6, dz));
-    }
-    ao = ao / 8.0 * fade;
+const glow=`
+varying vec2 v;
+uniform sampler2D source;
+uniform vec2 px;
+void main(){
+  vec3 c=vec3(0.);
+  for(int j=0;j<4;j++) {
+    vec2 shift=vec2(float(j%2)-.5,float(j/2)-.5);
+    vec3 b=texture2D(source,v+shift*px*2.).rgb;
+    c+=min(b,vec3(10.))*smoothstep(.72,2.,max(b.r,max(b.b,b.g)));
   }
-  col *= 1.0 - ao * aoK;
-  col = mix(col, col * ink, clamp(edge * lineK, 0.0, 1.0));
-  // Vinjett
-  vec2 q = vUv - 0.5;
-  col *= 1.0 - vigK * smoothstep(0.35, 0.85, length(q * vec2(res.x / res.y, 1.0)) * 1.1);
-  gl_FragColor = vec4(col, 1.0);
+  gl_FragColor=vec4(.25*c,1.);
+}
+`;
+const finish=`
+#include <packing>
+varying vec2 v;
+uniform sampler2D source,depthTex,glowTex;
+uniform vec2 px,lightUV,velocity;
+uniform float zNear,zFar,aspect,proj,focus,shafts,clock,under,bloom;
+uniform bool ao,ink,retro;
+uniform vec3 tint;
+float depthAt(vec2 p){return -perspectiveDepthToViewZ(texture2D(depthTex,p).r,zNear,zFar);}
+vec3 sampleAt(vec2 p){return texture2D(source,p).rgb;}
+float luma(vec3 x){return dot(sqrt(max(x,vec3(0.))),vec3(.299,.587,.114));}
+// Kantens lokala riktning, med gräns för hur långt filtret får gå.
+vec3 fxaa(vec3 c) {
+  float a=luma(sampleAt(v-px)),b=luma(sampleAt(v+vec2(px.x,-px.y)));
+  float d=luma(sampleAt(v+vec2(-px.x,px.y))),e=luma(sampleAt(v+px));
+  float hi=max(luma(c),max(max(a,b),max(d,e))),lo=min(luma(c),min(min(a,b),min(d,e)));
+  if(hi-lo<max(.025,.11*hi)) return c;
+  vec2 slope=vec2(d+e-a-b,a+d-b-e);
+  vec2 dir=clamp(slope/(min(abs(slope.x),abs(slope.y))+.03125*(a+b+d+e)+.008),-6.,6.)*px;
+  vec3 inner=(sampleAt(v-dir/6.)+sampleAt(v+dir/6.))*.5;
+  vec3 outer=inner*.5+.25*(sampleAt(v-.5*dir)+sampleAt(v+.5*dir));
+  return luma(outer)<lo||luma(outer)>hi?inner:outer;
+}
+vec3 pointAt(vec2 p,float z){return vec3((p*2.-1.)*vec2(aspect,1.)/proj,-1.)*z;}
+void main(){
+  float z=depthAt(v);
+  vec3 c=sampleAt(v);
+  vec2 q=v-.5;
+  float noise=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))));
+  if(!retro) {
+    c=fxaa(c);
+    float coc=focus>0.?min(6.,abs(1.-focus/max(z,.1))*4.):0.;
+    if(coc>1.||length(velocity)>.0005){
+      vec3 sum=c; float wt=1.;
+      for(int i=0;i<8;i++){
+        float x=float(i)/7.;
+        vec2 p=v+(x-.5)*velocity+vec2(cos(x*16.8),sin(x*16.8))*sqrt(x)*coc*px;
+        float k=step(z*.85,depthAt(p));
+        sum+=sampleAt(p)*k;wt+=k;
+      }
+      c=sum/wt;
+    }
+  }
+  vec3 p0=pointAt(v,z);
+  vec3 n=normalize(cross(dFdx(p0),dFdy(p0)));
+  if(ao&&z<70.){
+    float occ=0.;
+    vec2 unit=vec2(cos(noise*6.28),sin(noise*6.28));
+    for(int i=0;i<12;i++){
+      unit=mat2(-.737,.676,-.676,-.737)*unit;
+      float radius=(float(i)+1.)/12.;
+      vec2 s=v+unit*px*clamp(.42*proj/z/px.y,3.,48.)*radius;
+      vec3 delta=pointAt(s,depthAt(s))-p0;
+      float len=length(delta);
+      occ+=max(0.,dot(delta,n)-.012)/max(.001,len)*(1.-smoothstep(.1,1.15,len));
+    }
+    c*=1.-min(.56,occ*.18)*(1.-smoothstep(30.,70.,z));
+  }
+  if(ink){
+    vec2 off=vec2(px.x,0.);
+    float next=max(max(depthAt(v+off),depthAt(v-off)),max(depthAt(v+px-off),depthAt(v-px+off)));
+    c*=1.-.72*smoothstep(.03,.13,(next-z)/z)*(1.-smoothstep(45.,115.,z));
+  }
+  if(!retro){
+    vec3 halo=texture2D(glowTex,v).rgb*.2;
+    for(int i=0;i<8;i++){
+      float a=float(i)*2.39996;
+      halo+=texture2D(glowTex,v+vec2(cos(a),sin(a))*px*(4.+float(i)*2.3)).rgb*.1;
+    }
+    c+=halo*bloom;
+    if(shafts>.0){
+      vec2 dir=lightUV-v;
+      float vis=0.;
+      for(int i=0;i<12;i++){
+        vec2 t=v+dir*(float(i)+noise)*.051;
+        vis+=smoothstep(90.,400.,depthAt(t));
+      }
+      c+=tint*shafts*(vis/12.)*exp(-3.2*length(dir))*smoothstep(0.,22.,z);
+    }
+    if(under>0.){
+      float a=v.x+v.y*.23;
+      float rays=pow(.5+.5*sin(a*43.+sin(clock*.47+a*21.)*2.),4.);
+      c=c*vec3(.52,.88,.98)+vec3(.014,.16,.22)*(.32+.45*rays)*v.y*smoothstep(.1,12.,z);
+    }
+    vec2 edge=q*px*dot(q,q)*1.6;
+    c.r=mix(c.r,sampleAt(v+edge).r,.21);
+    c.b=mix(c.b,sampleAt(v-edge).b,.21);
+  }
+  c*=1.-.32*smoothstep(.08,.57,dot(q,q));
+  gl_FragColor=vec4(max(c,vec3(0.)),1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+  gl_FragColor.rgb+=(noise-.5)*.009;
 }
 `;
 
 export class Post {
-  constructor(renderer) {
-    this.renderer = renderer;
-    this.enabled = true;
-    // Färgen lagras som sRGB i en vanlig 8-bitars textur, så att genomskinliga saker (rök, dimma, eld)
-    // blandas precis som när bilden ritas direkt på skärmen
-    this.rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.UnsignedByteType, depthBuffer: true, colorSpace: THREE.SRGBColorSpace });
-    // Trick: som ett XR-mål skriver three sRGB-värden till texturen (lagrad som vanlig RGBA8), precis som till skärmen
-    this.rt.isXRRenderTarget = true;
-    this.rt.depthTexture = new THREE.DepthTexture(4, 4, THREE.UnsignedIntType);
-    this.mat = new THREE.ShaderMaterial({
-      vertexShader: VERT, fragmentShader: FRAG, depthTest: false, depthWrite: false,
-      uniforms: {
-        tColor: { value: this.rt.texture }, tDepth: { value: this.rt.depthTexture }, res: { value: new THREE.Vector2(4, 4) },
-        near: { value: 0.1 }, far: { value: 1500 }, proj: { value: 1 },
-        lineK: { value: 0.78 }, aoK: { value: 0.32 }, vigK: { value: 0.22 }, px: { value: 1 }, fadeFar: { value: 140 }, fogFar: { value: 260 },
-        ink: { value: new THREE.Vector3(0.16, 0.13, 0.12) },
-      },
-    });
-    this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.mat);
-    this.quad.frustumCulled = false;
-    this.scene = new THREE.Scene();
+  constructor(r) {
+    this.renderer=r;
+    const type=r.extensions.has('EXT_color_buffer_float') ? THREE.HalfFloatType : THREE.UnsignedByteType;
+    this.rt=new THREE.WebGLRenderTarget(1,1,{type});
+    this.rt.depthTexture=new THREE.DepthTexture(1,1);
+    this.small=new THREE.WebGLRenderTarget(1,1,{type,depthBuffer:false});
+    this.scene=new THREE.Scene();
+    this.cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+    const vec=()=>new THREE.Vector2();
+    this.values={source:this.rt.texture,depthTex:this.rt.depthTexture,glowTex:this.small.texture,
+      px:vec(),lightUV:vec(),velocity:vec(),tint:new THREE.Color(),under:0,focus:0,shafts:0,
+      zNear:0,zFar:1,aspect:1,proj:1,clock:0,bloom:0,retro:false,ao:true,ink:false};
+    const uniforms=Object.fromEntries(Object.entries(this.values).map(([k,value])=>[k,{value}]));
+    const pass=fragmentShader=>new THREE.ShaderMaterial({vertexShader,fragmentShader,uniforms,depthWrite:false,depthTest:false});
+    this.filter=pass(glow);
+    this.mat=pass(finish);
+    this.quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),this.mat);
+    this.quad.frustumCulled=false;
     this.scene.add(this.quad);
-    this.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    this.size = new THREE.Vector2();
+    this.size=vec();
+    this.prev=new THREE.Vector3();
+    this.dir=new THREE.Vector3();
   }
-
-  // pixel: retroläget (låg upplösning) har tunnare linjer och ingen AO
-  render(scene, camera, opt = {}) {
-    const r = this.renderer;
-    if (!this.enabled) { r.render(scene, camera); return; }
+  render(scene,camera,opt={}) {
+    const r=this.renderer,s=this.settings||{},a=this.values;
     r.getDrawingBufferSize(this.size);
-    const w = Math.max(1, this.size.x), h = Math.max(1, this.size.y);
-    if (this.rt.width !== w || this.rt.height !== h) this.rt.setSize(w, h);
-    const U = this.mat.uniforms;
-    U.res.value.set(w, h);
-    U.near.value = camera.near;
-    U.far.value = camera.far;
-    U.proj.value = camera.projectionMatrix.elements[5];
-    U.px.value = h > 900 ? 1.5 : 1;
-    U.aoK.value = opt.pixel ? 0.2 : 0.32;
-    U.fogFar.value = scene.fog?.far ?? 400;
-    if (opt.ink) U.ink.value.copy(opt.ink);
+    const w=this.size.x,h=this.size.y;
+    this.rt.setSize(w,h);
+    this.small.setSize(Math.max(1,w>>2),Math.max(1,h>>2));
+    a.px.set(1/w,1/h);
+    a.zNear=camera.near; a.zFar=camera.far;
+    a.aspect=camera.aspect; a.proj=camera.projectionMatrix.elements[5];
+    a.retro=!!opt.pixel; a.ao=!!s.ao&&!a.retro; a.ink=!!s.outlines&&!opt.title;
+    a.focus=camera.userData.focus||0;
+    a.clock=this.time||0;
+    a.under=opt.title?0:+!!this.under;
+    a.bloom=opt.title?.28:.34;
+    a.shafts=0;
+    camera.getWorldDirection(this.dir);
+    a.velocity.set(0,0);
+    if(s.blur&&this.prev.distanceTo(this.dir)<.14){
+      const diff=this.prev.sub(this.dir).applyQuaternion(camera.quaternion.clone().invert());
+      a.velocity.set(diff.x/a.aspect,diff.y).multiplyScalar(.42).clampLength(0,.026);
+    }
+    this.prev.copy(this.dir);
+    if(!opt.title&&s.volume&&this.sun&&this.dir.dot(this.sun)>.4){
+      const p=this.sun.clone().add(camera.position).project(camera);
+      a.lightUV.set(.5+.5*p.x,.5+.5*p.y);
+      a.shafts=this.power;
+    }
+    for(const k in a)this.mat.uniforms[k].value=a[k];
+    r.toneMappingExposure=opt.title?1.05:this.exposure||1;
     r.setRenderTarget(this.rt);
-    r.render(scene, camera);
+    r.render(scene,camera);
+    if(!a.retro){
+      this.quad.material=this.filter;
+      r.setRenderTarget(this.small);
+      r.render(this.scene,this.cam);
+    }
+    this.quad.material=this.mat;
     r.setRenderTarget(null);
-    r.render(this.scene, this.cam);
+    r.render(this.scene,this.cam);
   }
 }

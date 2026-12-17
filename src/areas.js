@@ -84,6 +84,9 @@ export class Area {
   ensureOctree() {
     if (!this.octree) {
       const o = new Octree();
+      // Breda golv kan skära många grenar. Behåll alla trianglar men begränsa djupet.
+      o.maxLevel = 8;
+      o.trianglesPerLeaf = 20;
       o.fromGraphNode(this.collision);
       this.octree = o;
     }
@@ -122,7 +125,11 @@ export class Areas {
   activate(id) {
     const a = this.list[id];
     if (!a) throw new Error(`Okänt område: ${id}`);
-    if (this.cur && this.cur !== a) this.cur.root.visible = false;
+    if (this.cur && this.cur !== a) {
+      this.cur.root.visible = false;
+      if(this.previous && this.previous!==a)this.previous.octree=null;
+      this.previous=this.cur;
+    }
     a.root.visible = true;
     const first = !a.visited;
     a.visited = true;

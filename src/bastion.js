@@ -283,9 +283,9 @@ export class Bastion {
   // ---------------- Dörrar ----------------
   buildDoors() {
     const M = this.M;
-    const lockMat = new THREE.MeshLambertMaterial({ color: 0x9a7a3a, flatShading: true });
+    const lockMat = new THREE.MeshStandardMaterial({ color: 0x9a7a3a, flatShading: true });
     const runeMat = new THREE.MeshBasicMaterial({ color: 0x8fe4ff });
-    const barMat = new THREE.MeshLambertMaterial({ color: 0x2c2c32, flatShading: true });
+    const barMat = new THREE.MeshStandardMaterial({ color: 0x2c2c32, flatShading: true });
     for (const d of DOORS) {
       const g = new THREE.Group();
       g.position.set(d.x, 0, d.z);
@@ -364,7 +364,7 @@ export class Bastion {
   // ---------------- Kretsar, plattor och kondensatorn ----------------
   buildCircuits() {
     const M = this.M;
-    const plateMat = () => new THREE.MeshLambertMaterial({ color: 0x8a5634, emissive: 0x000000, flatShading: true });
+    const plateMat = () => new THREE.MeshStandardMaterial({ color: 0x8a5634, emissive: 0x000000, flatShading: true });
     const addCircuit = (id, plate, path, onArrive, y = 0) => {
       const mat = this.grooveMatFor(id);
       const segs = [];
@@ -406,7 +406,7 @@ export class Bastion {
     });
     // Kondensatorn: två spolar som måste vara laddade samtidigt
     this.coils = [-23.6, -26.4].map((x, i) => {
-      const mat = new THREE.MeshLambertMaterial({ color: 0x6a4428, emissive: 0x000000, flatShading: true });
+      const mat = new THREE.MeshStandardMaterial({ color: 0x6a4428, emissive: 0x000000, flatShading: true });
       const coil = new THREE.Mesh(cyl(0.5, 0.55, 2.4, 10, 1), mat);
       this.ctx.solid(place(coil, x, 1.2, -186), this.D);
       for (let k = 0; k < 4; k++) this.D.add(place(new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.06, 4, 12).rotateX(Math.PI / 2), M.copper), x, 0.5 + k * 0.5, -186));
@@ -468,8 +468,8 @@ export class Bastion {
   // ---------------- Kistor ----------------
   buildChests() {
     const M = this.M;
-    const bandMat = new THREE.MeshLambertMaterial({ color: 0x6a5a3a, flatShading: true });
-    const goldMat = new THREE.MeshLambertMaterial({ color: 0xc9a24f, emissive: 0x2a1c06, flatShading: true });
+    const bandMat = new THREE.MeshStandardMaterial({ color: 0x6a5a3a, flatShading: true });
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xc9a24f, emissive: 0x2a1c06, flatShading: true });
     const defs = [
       { id: 'cMap', x: -6.5, y: 0.3, z: -165.2, face: 0, item: 'map', room: 'R1' },
       { id: 'cKey1', x: -20, y: 0, z: -161, face: 0, item: 'key', room: 'R2', hidden: true },
@@ -498,7 +498,7 @@ export class Bastion {
     }
     // Buren runt den andra nyckeln
     const cage = new THREE.Group();
-    const barMat = new THREE.MeshLambertMaterial({ color: 0x2c2c32, flatShading: true });
+    const barMat = new THREE.MeshStandardMaterial({ color: 0x2c2c32, flatShading: true });
     const bars = [];
     for (let i = 0; i < 6; i++) {
       for (const [x0, z0, x1, z1] of [[-1, -1, 1, -1], [-1, 1, 1, 1], [-1, -1, -1, 1], [1, -1, 1, 1]]) {
@@ -845,7 +845,8 @@ export class Bastion {
     this.warden = new IronWarden(this.D, new THREE.Vector3(0, 0, -188.6), 0, ROOMS.R4, this.groundAt);
     this.warden.onEvent = (ev) => { if (ev === 'defeated') this.wardenDefeated(); };
     this.boss = new Hrungnir(this.D, this.arenaCenter, new THREE.Vector3(0, 0, -224.5), this.groundAt);
-    this.boss.onEvent = (ev) => { if (ev === 'defeated') this.bossDefeated(); };
+    this.boss.onEvent = (ev) => {
+        if(ev==='dying') this.game.story.film.bossScene(this.boss,'Hrungnir','',true); if (ev === 'defeated') this.bossDefeated(); };
     this.warden.blockHint = 'The shield takes the blow. Wait until the axe gets stuck in the floor, or get behind him!';
     this.boss.immuneHint = "His stone hide takes no damage. Lure Hrungnir into a storm pylon's ring and strike its plate with the hammer!";
     this.buildInteractions();
@@ -1037,7 +1038,7 @@ export class Bastion {
     } else if (id === 'boss') {
       this.setBars('d49', true);
       this.boss.wake();
-      g.hud.card('Hrungnir', 'The giant with a heart of stone');
+      g.story.film.bossScene(this.boss,'Hrungnir', 'The giant with a heart of stone');
       for (const py of this.pylons) { py.charged = true; py.cool = 0; }
     }
   }

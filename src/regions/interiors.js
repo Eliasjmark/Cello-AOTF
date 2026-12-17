@@ -78,8 +78,8 @@ export function buildInteriors(B, areas) {
     for (const y of [0.75, 1.45]) B.deco(new THREE.Mesh(box(0.7, 0.06, 1.9, 1), M.wood), x + 0.05, y, z);
     items(x, z);
   };
-  const potionMat = new THREE.MeshLambertMaterial({ color: 0xd8382f, emissive: 0x4a0a08 });
-  const oilMat = new THREE.MeshLambertMaterial({ color: 0xc89040, emissive: 0x2a1806 });
+  const potionMat = new THREE.MeshStandardMaterial({ color: 0xd8382f, emissive: 0x4a0a08 });
+  const oilMat = new THREE.MeshStandardMaterial({ color: 0xc89040, emissive: 0x2a1806 });
   shelf(SX - W / 2 + 0.4, 0.2, (x, z) => {
     for (let k = 0; k < 6; k++) {
       const jar = new THREE.Mesh(cyl(0.13, 0.15, 0.32, 8, 1), oilMat);
@@ -99,7 +99,7 @@ export function buildInteriors(B, areas) {
   {
     B.solid(place(new THREE.Mesh(box(0.3, 0.2, 2.2, 1), M.woodDark), rackX, 0.6, rackZ));
     B.deco(new THREE.Mesh(box(0.3, 0.2, 2.2, 1), M.woodDark), rackX, 1.9, rackZ);
-    const steel = new THREE.MeshLambertMaterial({ color: 0xc4ccd6, flatShading: true });
+    const steel = new THREE.MeshStandardMaterial({ color: 0xc4ccd6, flatShading: true });
     for (let i = 0; i < 3; i++) {
       const z = rackZ - 0.7 + i * 0.7;
       B.deco(new THREE.Mesh(box(0.04, 1.3, 0.1, 1), steel), rackX - 0.12, 1.45, z);
@@ -113,7 +113,7 @@ export function buildInteriors(B, areas) {
   // Lyktan (göms när Cello har köpt den)
   const lantern = new THREE.Group();
   {
-    const brass = new THREE.MeshLambertMaterial({ color: 0xb08a3c, emissive: 0x2a1c06, flatShading: true });
+    const brass = new THREE.MeshStandardMaterial({ color: 0xb08a3c, emissive: 0x2a1c06, flatShading: true });
     lantern.add(place(new THREE.Mesh(cyl(0.16, 0.18, 0.06, 6, 1), brass), 0, 0, 0));
     lantern.add(place(new THREE.Mesh(cyl(0.13, 0.13, 0.3, 6, 1, true), new THREE.MeshBasicMaterial({ color: 0xffd28a, transparent: true, opacity: 0.8 })), 0, 0.18, 0));
     lantern.add(place(new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.14, 6), brass), 0, 0.4, 0));
@@ -210,6 +210,8 @@ export function buildInteriors(B, areas) {
     B.deco(new THREE.Mesh(box(0.9, 0.08, 0.1, 1), M.woodDark), x, 2.32, -HD / 2 + 0.05);
     B.deco(new THREE.Mesh(box(0.06, 0.8, 0.08, 1), M.woodDark), x, 1.9, -HD / 2 + 0.05);
   }
+  // Lämna gångutrymme mellan dörren och bordet.
+  r2.door.z = 2.15;
   h.entries.door = { pos: r2.door.clone(), facing: Math.PI };
   h.exits = [{ x0: HX - 0.8, x1: HX + 0.8, z0: HD / 2 + 0.3, z1: HD / 2 + 3, to: 'home', entry: 'door' }];
   h.map.rects.push({ kind: 'room', x: HX, z: 0, w: HW, d: HD, ry: 0 });

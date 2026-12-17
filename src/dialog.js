@@ -32,12 +32,18 @@ export class Dialog {
   }
 
   start(steps, { focus = null, onEnd = null } = {}) {
+    // Låt bossens entré spelas färdigt innan dess första replik tar över kameran.
+    if(this.film?.sequence?.opts.boss) {
+      this.film.sequence.done=()=>this.start(steps,{focus,onEnd});
+      return;
+    }
     this.steps = steps.slice();
     this.i = -1;
     this.focus = focus;
     this.onEnd = onEnd;
     this.el.box.hidden = false;
     this.greeted = false;
+    this.film?.startConversation(this);
     this.advance(true);
   }
 
@@ -56,6 +62,7 @@ export class Dialog {
     const s = this.steps[this.i];
     this.el.choices.hidden = true;
     this.el.next.hidden = true;
+    this.film?.lineChange(s);
     if (s.choices) {
       this.sel = 0;
       // dim: en fråga som redan är ställd visas grå (0.11)
@@ -74,6 +81,12 @@ export class Dialog {
     this.el.name.textContent = s.who || '';
     this.el.name.hidden = !s.who;
     this.el.text.textContent = '';
+    if(this.film?.conversation){
+      this.shown=s.text.length;
+      this.el.text.textContent=s.text;
+      this.el.next.hidden=false;
+      return;
+    }
     this.shown = 0;
     this.wait = 0;
     this.blipCount = 0;
@@ -90,12 +103,14 @@ export class Dialog {
     const s = this.steps[this.i];
     const c = s.choices[k];
     this.sfx.play('choice');
+    this.film?.chosen(c.id);
     const more = s.onChoose?.(c.id);
     if (Array.isArray(more) && more.length) this.steps.splice(this.i + 1, 0, ...more);
     this.advance();
   }
 
   close() {
+    this.film?.endConversation();
     this.steps = null;
     this.el.box.hidden = true;
     const cb = this.onEnd;

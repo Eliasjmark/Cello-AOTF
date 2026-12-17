@@ -30,13 +30,13 @@ export function frostMats(M) {
   t.colorSpace = THREE.SRGBColorSpace;
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.anisotropy = 8;
-  const lam = (o) => new THREE.MeshLambertMaterial(o);
+  const lam = (o) => new THREE.MeshStandardMaterial(o);
   FMs = {
     wall: lam({ map: t }),
     wallDark: lam({ map: t, color: 0x6a8aa0 }),
     floor: lam({ map: M.snow.map, color: 0xe0e8f0 }),
     ice: M.ice,
-    rime: new THREE.MeshPhongMaterial({ color: 0xbfe8ff, emissive: 0x2a5a7a, specular: 0xffffff, shininess: 80, transparent: true, opacity: 0.8 }),
+    rime: new THREE.MeshStandardMaterial({ color: 0xbfe8ff, emissive: 0x2a5a7a, roughness: 0.21, transparent: true, opacity: 0.8 }),
     bone: lam({ color: 0xe8e2d4, flatShading: true }),
     iron: lam({ color: 0x4a5058, flatShading: true }),
     rock: lam({ map: t, color: 0xb8d4ea, emissive: 0x18283a }),

@@ -434,6 +434,7 @@ export function buildSpire(B, areas, sp) {
       ty.home.y = C.y + 3.4;
       ty.clearId = 'typhon';
       ty.onEvent = (ev) => {
+        if(ev==='dying') w.game.story.film.bossScene(ty,'Typhon','',true);
         const g = w.game;
         if (ev === 'rest' && !w.hinted.rest) { w.hinted.rest = true; g.hud.toast("Typhon's fist rests on the crown! Strike the glowing rune on his wrist!", 3600); }
         if (ev === 'slumped') {
@@ -462,7 +463,7 @@ export function buildSpire(B, areas, sp) {
       if (!w.bossFight && inner && p.state !== 'dead') {
         w.bossFight = true;
         ty.wake();
-        g.hud.card('Typhon', 'The titan in the wind');
+        g.story.film.bossScene(ty,'Typhon', 'The titan in the wind');
         g.story.typhonWakes?.();
       }
     });

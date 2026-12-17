@@ -19,7 +19,7 @@ const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 let _mats = null;
 export function othrysMats(M) {
   if (_mats) return _mats;
-  const lam = (o) => new THREE.MeshLambertMaterial(o);
+  const lam = (o) => new THREE.MeshStandardMaterial(o);
   _mats = {
     floor: lam({ map: M.rock.map, color: 0x5a5262 }),
     wall: lam({ map: M.rock.map, color: 0x4a4352, flatShading: true }),
@@ -27,7 +27,7 @@ export function othrysMats(M) {
     marble: lam({ map: M.marble.map, color: 0xa8a2b0 }),
     gold: lam({ color: 0xc9a24f, emissive: 0x2a1c06 }),
     vein: new THREE.MeshBasicMaterial({ color: 0xb070ff }),
-    glass: new THREE.MeshPhongMaterial({ color: 0x9a5ae0, emissive: 0x3a1268, specular: 0xffffff, shininess: 90, transparent: true, opacity: 0.82, flatShading: true }),
+    glass: new THREE.MeshStandardMaterial({ color: 0x9a5ae0, emissive: 0x3a1268, roughness: 0.21, transparent: true, opacity: 0.82, flatShading: true }),
     rubble: lam({ map: M.rock.map, color: 0x7a7080, flatShading: true }),
     veil: new THREE.MeshBasicMaterial({ color: 0x08040e, transparent: true, opacity: 0.92, side: THREE.DoubleSide, depthWrite: false }),
     light: new THREE.MeshBasicMaterial({ color: 0xfff0c0, transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide }),
@@ -381,8 +381,8 @@ class TitanCore {
 }
 
 // Kronos av sten, storm, hav och is: en jätte i en mantel av moln, med en skära (harpe) och en krona av is
-function buildKronos() {
-  const lam = (c, o = {}) => new THREE.MeshLambertMaterial({ color: c, flatShading: true, ...o });
+export function buildKronos() {
+  const lam = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, flatShading: true, ...o });
   const M = {
     stone: lam(0x3e364a, { emissive: 0x0e0618 }),
     cloud: lam(0x3a3448, { transparent: true, opacity: 0.92 }),
@@ -514,7 +514,7 @@ export class Kronos {
     scene.add(this.wave);
     // Rimfrosten runt frosthjärtats två pelare (skuggan flyger igenom, Cello inte)
     this.rimeRings = [];
-    const iceMat = new THREE.MeshPhongMaterial({ color: 0xbfe8ff, emissive: 0x2a5a7a, transparent: true, opacity: 0.85 });
+    const iceMat = new THREE.MeshStandardMaterial({ color: 0xbfe8ff, emissive: 0x2a5a7a, transparent: true, opacity: 0.85 });
     for (const sp of this.frostSpots) {
       const g = new THREE.Group();
       for (let k = 0; k < 28; k++) {
@@ -524,7 +524,7 @@ export class Kronos {
         g.add(ic);
       }
       // Pelaren i mitten
-      g.add(place(new THREE.Mesh(cyl(0.5, 0.65, 1.2, 8, 1), new THREE.MeshLambertMaterial({ color: 0x5a5262 })), sp.x, sp.y + 0.6, sp.z));
+      g.add(place(new THREE.Mesh(cyl(0.5, 0.65, 1.2, 8, 1), new THREE.MeshStandardMaterial({ color: 0x5a5262 })), sp.x, sp.y + 0.6, sp.z));
       scene.add(g);
       this.rimeRings.push({ g, sp, boxes: [] });
     }

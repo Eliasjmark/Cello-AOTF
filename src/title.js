@@ -5,20 +5,25 @@
 //   En fil kan startas, kopieras till den andra platsen eller raderas.
 //
 // Scenen ritas med samma renderare som spelet, men i full upplösning och med en egen kamera.
+import { qualityOptions, preset, automatic } from './quality.js';
+import { portrait } from './surfaces.js';
 import * as THREE from 'three';
-import { loadHero } from './heroModel.js';
+import { buildModel } from './player.js';
+import { heroAvailable } from './heroRig.js';
+import { addEyes, loadHero } from './heroModel.js';
 import { listSaves, eraseSave, copySave, continueSlot } from './story.js';
 import { heartSvg } from './hud.js';
 
 const SETTINGS_KEY = 'cello-ashes-of-the-fallen:settings';
 // 0.14: retroläget är avstängt från början (det går att slå på i inställningarna eller med P)
-export const DEFAULT_SETTINGS = { music: 8, sound: 8, pixel: false, outlines: true, shadows: true, v: 2 };
+export const DEFAULT_SETTINGS = { music: 8, sound: 8, pixel: false, outlines: false, ...preset(automatic), blur: false, adaptive: true, v: 3 };
 
 export function loadSettings() {
   try {
     const s = { ...DEFAULT_SETTINGS, ...(JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') || {}) };
     // äldre sparade inställningar hade retroläget på från början: stäng av det en gång
     if (!(s.v >= 2)) { s.pixel = false; s.v = 2; }
+    if(s.v===2){s.outlines=false;s.v=3;}
     return s;
   } catch {
     return { ...DEFAULT_SETTINGS };
@@ -40,7 +45,7 @@ void main() {
   gl_Position = p.xyww;
 }`;
 const SKY_FRAG = `
-uniform float uTime, uFlash;
+uniform sampler2D cloudPhoto; uniform float uTime, uFlash;
 uniform vec3 uEmber;
 varying vec3 vDir;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -77,6 +82,12 @@ void main() {
   col = mix(col, mix(vec3(0.03, 0.03, 0.05), vec3(0.16, 0.07, 0.06), glow * 0.9 + sea * 0.25), below);
   // Blixten lyser upp molnen
   col += vec3(0.50, 0.62, 0.95) * uFlash * (0.18 + cl * 1.1) * smoothstep(-0.15, 0.35, h);
+  vec2 cuv=vec2(.48+atan(d.x,-d.z)*.24+uTime*.001,.525+asin(clamp(h,-1.,1.))*.39);
+  vec3 bank=texture2D(cloudPhoto,cuv).rgb;
+  float billow=pow(max(0.,bank.g),1.6);
+  vec3 cold=vec3(.18,.36,.63)*billow*2.7;
+  vec3 fire=vec3(2.,.40,.07)*pow(max(0.,1.-abs(h+.025)*4.5),4.)*(.25+glow)*bank.r;
+  col=col*.21+cold*.64+fire+uFlash*bank*.85;
   gl_FragColor = vec4(col, 1.0);
 }`;
 
@@ -227,13 +238,15 @@ export class TitleScreen {
   // ---------------------------------------------------------------------
   buildScene() {
     const scene = (this.scene = new THREE.Scene());
+    scene.environment=this.o.env.grey;
+    scene.environmentIntensity=.53;
     scene.fog = new THREE.FogExp2(0x0b0d14, 0.0028);
     const cam = (this.camera = new THREE.PerspectiveCamera(30, 1, 0.5, 2000));
     cam.position.set(0, 33, 92);
 
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(900, 48, 24), new THREE.ShaderMaterial({
       vertexShader: SKY_VERT, fragmentShader: SKY_FRAG, side: THREE.BackSide, depthWrite: false, fog: false,
-      uniforms: { uTime: { value: 0 }, uFlash: { value: 0 }, uEmber: { value: new THREE.Vector3(-0.55, 0, -1) } },
+      uniforms: { cloudPhoto: {value:this.o.env.storm}, uTime: { value: 0 }, uFlash: { value: 0 }, uEmber: { value: new THREE.Vector3(-0.55, 0, -1) } },
     }));
     this.sky.renderOrder = -10;
     scene.add(this.sky);
@@ -241,8 +254,8 @@ export class TitleScreen {
     // Ljus: kallt månljus framifrån, eld nerifrån, två kantljus bakifrån och blixten
     this.hemi = new THREE.HemisphereLight(0xb8c2d8, 0x3a2a22, 1.15);
     scene.add(this.hemi);
-    const key = new THREE.DirectionalLight(0xf0ece4, 3.3);
-    key.position.set(30, 55, 90);
+    const key = new THREE.DirectionalLight(0xffdebc, 3.6);
+    key.position.set(-74, 51, 60);
     scene.add(key);
     const fill = new THREE.DirectionalLight(0x8fa6d0, 1.0);
     fill.position.set(-60, 20, 50);
@@ -250,10 +263,10 @@ export class TitleScreen {
     this.fire = new THREE.PointLight(0xff7a2c, 320, 110, 1.6);
     this.fire.position.set(-30, 4, 34);
     scene.add(this.fire);
-    const rimL = new THREE.DirectionalLight(0x6f98ff, 2.4);
+    const rimL = new THREE.DirectionalLight(0xa7cfff, 5.2);
     rimL.position.set(-60, 50, -70);
     scene.add(rimL);
-    const rimR = new THREE.DirectionalLight(0xff7038, 1.7);
+    const rimR = new THREE.DirectionalLight(0xff7038, 6.7);
     rimR.position.set(70, 20, -60);
     scene.add(rimR);
     this.flashLight = new THREE.DirectionalLight(0xd8e6ff, 0);
@@ -265,9 +278,29 @@ export class TitleScreen {
     this.hero.rotation.y = -0.18;
     scene.add(this.hero);
     this.heroMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.68, metalness: 0.06 });
-    loadHero().then((g) => {
+    portrait(this.heroMat);
+    if(heroAvailable()){
+      const actor=this.actor=buildModel();
+      this.hero.add(actor.root);
+      actor.skinned.skeleton.pose();
+      actor.armL.rotation.set(-.32,.42,-.22);actor.elbowL.rotation.set(-.83,0,.03);
+      actor.root.scale.set(-1/.024,1/.024,1/.024);
+      actor.root.position.y=-.56/.024;
+      actor.root.rotation.y=.41015;
+      for(const item of [actor.lantern,actor.hammerBack,actor.hammerHand,actor.prism,actor.tridentHand,actor.jag])if(item)item.visible=false;
+      actor.root.updateMatrixWorld(true);
+      const hand=actor.sword.parent;
+      const bladeDir=new THREE.Vector3(-.065,.58,.81).normalize();
+      const rot=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,-1,0),bladeDir);
+      const frame=hand.matrixWorld.clone().premultiply(actor.root.matrixWorld.clone().invert());
+      actor.sword.quaternion.setFromRotationMatrix(frame).invert().multiply(rot);
+      this.eyes=actor.lids;
+      this.heroMesh=actor.skinned;
+      this.heroReady=true;
+    }else loadHero().then((g) => {
       const m = new THREE.Mesh(g, this.heroMat);
       m.position.set(2.3, 0, 6.4); // kroppens axel i origo
+      this.eyes=addEyes(m);
       this.hero.add(m);
       this.heroMesh = m;
       this.heroReady = true;
@@ -392,6 +425,8 @@ export class TitleScreen {
     this.camera.lookAt(0, this.wide ? 31 : 32, 0);
     // Hjälten andas
     if (this.heroMesh) {
+      this.actor?.wind?.(t,.33,0);
+      for(const eye of this.eyes) eye.scale.y=.98-.93*Math.pow(Math.max(0,Math.cos(t*1.46+1.3)),290);
       this.hero.position.y = Math.sin(t * 1.1) * 0.15;
       this.hero.rotation.y = -0.18 + Math.sin(t * 0.23) * 0.03;
     }
@@ -414,7 +449,7 @@ export class TitleScreen {
       if (this.boltT > 0.4) { this.scene.remove(this.bolt); this.bolt.geometry.dispose(); this.bolt = null; }
     }
     // Elden fladdrar
-    this.fire.intensity = 300 + Math.sin(t * 13) * 25 + Math.sin(t * 7.3) * 35 + Math.random() * 25;
+    this.fire.intensity = 800 + Math.sin(t * 13) * 25 + Math.sin(t * 7.3) * 35 + Math.random() * 25;
     // Dimman driver
     for (const m of this.mists) m.tex.offset.x += m.sp * dt;
     // Partiklar
@@ -435,7 +470,7 @@ export class TitleScreen {
   }
 
   render() {
-    this.renderer.render(this.scene, this.camera);
+    this.o.post.render(this.scene, this.camera,{title:true});
   }
 
   // ---------------------------------------------------------------------
@@ -741,10 +776,11 @@ export class TitleScreen {
       level('sound', 'Sound', 1),
       { label: `Retro mode<span class="val toggle">${S.pixel ? 'On' : 'Off'}</span>`, cls: 'opt', sub: 'Low resolution and big, chunky pixels',
         adjust: () => { this.sfx.play(S.pixel ? 'toggleOff' : 'toggleOn'); apply('pixel', !S.pixel, 2); }, run: () => { this.sfx.play(S.pixel ? 'toggleOff' : 'toggleOn'); apply('pixel', !S.pixel, 2); } },
-      { label: `Outlines<span class="val toggle">${S.outlines !== false ? 'On' : 'Off'}</span>`, cls: 'opt', sub: 'Ink lines around everything, and soft shading in corners',
+      { label: `Outlines<span class="val toggle">${S.outlines !== false ? 'On' : 'Off'}</span>`, cls: 'opt', sub: 'Ink lines around objects',
         adjust: () => { this.sfx.play(S.outlines !== false ? 'toggleOff' : 'toggleOn'); apply('outlines', S.outlines === false, 3); }, run: () => { this.sfx.play(S.outlines !== false ? 'toggleOff' : 'toggleOn'); apply('outlines', S.outlines === false, 3); } },
       { label: `Shadows<span class="val toggle">${S.shadows !== false ? 'On' : 'Off'}</span>`, cls: 'opt', sub: 'Real shadows from the sun and moon (turn off on slow computers)',
         adjust: () => { this.sfx.play(S.shadows !== false ? 'toggleOff' : 'toggleOn'); apply('shadows', S.shadows === false, 4); }, run: () => { this.sfx.play(S.shadows !== false ? 'toggleOff' : 'toggleOn'); apply('shadows', S.shadows === false, 4); } },
+      ...qualityOptions(S, apply, this.o.sfx),
       { label: 'Back', cls: 'back-btn', run: () => this.back() },
     ], focus);
   }

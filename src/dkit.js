@@ -186,11 +186,11 @@ export class Wing {
     this.D.add(g);
     const slab = new THREE.Group();
     g.add(slab);
-    const barMat = this.barMat ?? (this.barMat = new THREE.MeshLambertMaterial({ color: 0x2c2c32, flatShading: true }));
+    const barMat = this.barMat ?? (this.barMat = new THREE.MeshStandardMaterial({ color: 0x2c2c32, flatShading: true }));
     if (d.type !== 'open') {
       slab.add(place(new THREE.Mesh(box(2.6, 3.8, 0.4, 1.3), this.mats.slab), 0, 1.9, 0));
       for (const y of [0.6, 3.2]) slab.add(place(new THREE.Mesh(box(2.6, 0.18, 0.5, 1), this.mats.trim), 0, y, 0));
-      const lockMat = new THREE.MeshLambertMaterial({ color: 0x9a7a3a, flatShading: true });
+      const lockMat = new THREE.MeshStandardMaterial({ color: 0x9a7a3a, flatShading: true });
       for (const s of [-1, 1]) {
         if (d.type === 'key') {
           slab.add(place(new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.55, 0.2), lockMat), 0, 1.8, 0.32 * s));
@@ -248,7 +248,7 @@ export class Wing {
     g.position.set(c.x, c.y, c.z);
     g.rotation.y = c.face ?? 0;
     const s = c.big ? 1.3 : 1;
-    const bandMat = new THREE.MeshLambertMaterial({ color: c.big ? 0xc9a24f : 0x6a5a3a, emissive: c.big ? 0x2a1c06 : 0, flatShading: true });
+    const bandMat = new THREE.MeshStandardMaterial({ color: c.big ? 0xc9a24f : 0x6a5a3a, emissive: c.big ? 0x2a1c06 : 0, flatShading: true });
     g.add(place(new THREE.Mesh(box(1.0 * s, 0.6 * s, 0.7 * s, 1), M.wood), 0, 0.3 * s, 0));
     for (const x of [-0.35, 0.35]) g.add(place(new THREE.Mesh(new THREE.BoxGeometry(0.08 * s, 0.62 * s, 0.72 * s), bandMat), x * s, 0.3 * s, 0));
     const lid = new THREE.Group();
@@ -272,7 +272,7 @@ export class Wing {
     }
     bars.push(new THREE.BoxGeometry(half * 2 + 0.1, 0.1, half * 2 + 0.1).translate(0, 2.0, 0));
     const g = new THREE.Group();
-    g.add(new THREE.Mesh(mergeGeometries(bars), this.barMat ?? (this.barMat = new THREE.MeshLambertMaterial({ color: 0x2c2c32, flatShading: true }))));
+    g.add(new THREE.Mesh(mergeGeometries(bars), this.barMat ?? (this.barMat = new THREE.MeshStandardMaterial({ color: 0x2c2c32, flatShading: true }))));
     g.position.set(this.ox + x, y, z);
     this.D.add(g);
     this.cages[id] = { id, g, x: this.ox + x, z, y0: y, half, y: 0, target: 0, box: null };
@@ -316,7 +316,7 @@ export class Wing {
     const M = this.M;
     for (const n of Object.values(this.nodes)) {
       if (n.kind === 'plate') {
-        const pm = new THREE.MeshLambertMaterial({ color: 0x8a5634, emissive: 0x000000, flatShading: true });
+        const pm = new THREE.MeshStandardMaterial({ color: 0x8a5634, emissive: 0x000000, flatShading: true });
         this.D.add(place(new THREE.Mesh(cyl(0.95, 1.0, 0.14, 12, 1), pm), n.x, n.y + 0.04, n.z));
         const ring = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.04, 4, 16), this.groove);
         ring.rotation.x = Math.PI / 2;
@@ -353,7 +353,7 @@ export class Wing {
           run: () => this.turnJunction(n),
         });
       } else if (n.kind === 'coil') {
-        const mat = new THREE.MeshLambertMaterial({ color: 0x6a4428, emissive: 0x000000, flatShading: true });
+        const mat = new THREE.MeshStandardMaterial({ color: 0x6a4428, emissive: 0x000000, flatShading: true });
         const coil = new THREE.Mesh(cyl(0.5, 0.55, 2.4, 10, 1), mat);
         this.B.solid(place(coil, n.x, n.y + 1.2, n.z), this.D);
         for (let k = 0; k < 4; k++) this.D.add(place(new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.06, 4, 12).rotateX(Math.PI / 2), M.copper), n.x, n.y + 0.5 + k * 0.5, n.z));
@@ -471,7 +471,7 @@ export class Wing {
   // ---------------- tryckplattor och järnblock ----------------
   // En platta som trycks ner av Cello med tung vikt, eller av ett järnblock
   pressurePlate(id, x, z, o = {}) {
-    const mat = new THREE.MeshLambertMaterial({ color: 0x6a6c74, emissive: 0x000000, flatShading: true });
+    const mat = new THREE.MeshStandardMaterial({ color: 0x6a6c74, emissive: 0x000000, flatShading: true });
     const m = new THREE.Mesh(box(1.8, 0.16, 1.8, 1), mat);
     m.position.set(this.ox + x, (o.y ?? 0) + 0.06, z);
     this.D.add(m);

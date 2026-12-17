@@ -17,7 +17,7 @@ S = 1.2 / 50.0
 HIP_Y = 0.86          # höftleden i spelet (som de byggda figurerna)
 HIP_SCULPT = 0.25     # höftleden i skulpturen, i skulpturens höjd (0 = fållen, 1 = hjässan)
 
-def build(target=32000, debug=None):
+def build(target=57800, debug=None):
     m = trimesh.load(os.path.join(HERE, 'src', 'hero.ply'), process=True)
     m = simplify(m, target)
     V = m.vertices.astype(np.float64)
@@ -232,8 +232,8 @@ def build(target=32000, debug=None):
         mm = trimesh.Trimesh(P, rm2[f], process=False)
         out['sword' + part] = dict(mesh=mm, regions=np.array([SWORD_REGIONS.index(t) for t in stag[u]]), names=SWORD_REGIONS, shade=shade(mm), cut=cutY)
     # Spegla allt i X. I skulpturen bär Cello skölden på vänster arm (+X) och svärdet i höger hand, men
-    # spelets rörelsekod (och de byggda figurerna) har sköldarmen (armL) på −X och svärdsarmen (armR) på +X,
-    # som en vänsterhänt Link. Speglingen behåller namnen: armL blir sköldarmen på −X.
+    # spelets rörelsekod (och de byggda figurerna) har sköldarmen (armL) på −X och svärdsarmen (armR) på +X.
+    # Speglingen behåller namnen: armL blir sköldarmen på −X.
     MIR = np.diag([-1.0, 1, 1])
     for k in ['body', 'swordguard', 'swordblade']:
         d = out[k]

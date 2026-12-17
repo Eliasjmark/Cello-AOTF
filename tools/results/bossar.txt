@@ -1,0 +1,21 @@
+Arena hrungnir
+hrungnir ['bastion', 'free', True, 'move', True, [0, 0, -208], False, 'saved']
+hrungnir-fall ['bastion', 'free', True, 'move', True, [0, 0, -208], False, 'saved']
+Arena apophis
+apophis ['pyramid', 'free', True, 'move', True, [9000, 0, -60.5], False, 'saved']
+apophis-fall ['pyramid', 'free', True, 'move', True, [9000, 0, -60.5], False, 'saved']
+Arena ammit
+ammit ['nthrone', 'free', True, 'move', True, [15800, 0, -24], False, 'saved']
+ammit-fall ['nthrone', 'free', True, 'move', True, [15800, 0, -24], False, 'saved']
+Arena typhon
+typhon ['scrown', 'free', True, 'move', True, [19800, -1.1920928855158053e-08, -24], False, 'saved']
+typhon-fall ['scrown', 'free', True, 'move', True, [19800, -1.1920928910669204e-08, -24], False, 'saved']
+Arena ketos
+ketos ['tthrone', 'free', True, 'move', True, [24800, 0.5, 22], False, 'saved']
+ketos-fall ['tthrone', 'free', True, 'move', True, [24800, 0.5, 22], False, 'saved']
+Arena thrym
+thrym ['fthrone', 'free', True, 'move', True, [29800, 5.551115123125783e-17, 6], False, 'saved']
+thrym-fall ['fthrone', 'free', True, 'move', True, [29800, 5.551115123125783e-17, 6], False, 'saved']
+Arena kronos
+kronos ['othrone', 'free', True, 'move', True, [34600, -5.551115123125783e-17, 6], False, 'saved']
+kronos-fall ['othrone', 'free', True, 'move', True, [34600, 5.551115123125783e-17, 6], False, 'saved']

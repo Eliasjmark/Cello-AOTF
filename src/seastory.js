@@ -444,19 +444,19 @@ export class SeaStory {
         { who: '', text: 'Cello bursts up into the air beside the broken steps. Seren is in the water, soaked to the bone, holding on to the stone.' },
         L('You were down there so long. I... swam. A little. Do not tell anyone. Ever.'),
         { run: () => { this.sfx.play('thunder', { vol: 1 }); this.rig.shake(1.0); } },
-        { who: '', text: 'Then the sea shudders. Far below, something cracks, like a mountain splitting in two.' },
-        K('AH. Free. FREE. After an age in the dark.'),
+        { who: '', vision:'sea-rise', text: 'Then the sea shudders. Far below, something cracks, like a mountain splitting in two.' },
+        {...K('AH. Free. FREE. After an age in the dark.'),vision:'sea'},
         K('You pulled the nail from my coffin, little spark. The sea god\'s spear was the lock, and you carried it out for me.'),
         K('Keep it. Keep all of your little relics. I will come for them when I am whole. In the north, where the giants sleep in the ice, I will be whole again.'),
         { run: () => { this.sfx.play('roar', { vol: 1 }); this.rig.shake(0.8); } },
-        { who: '', text: 'A shape of shadow and seawater tears up out of the deep, huge beyond sight, and streaks away north into the clouds.' },
+        { who: '', vision:'sea-exit', text: 'A shape of shadow and seawater tears up out of the deep, huge beyond sight, and streaks away north into the clouds.' },
         L('...That was him. That was Kronos. And we let him out.'),
         L('Then we put him back. North. To the ice. ...After I dry off.'),
       ];
       story.dialog.start(steps, { onEnd: () => {
         story.cinematic = false;
         this.hud.card('Kronos is free', 'He flies north, toward the land of the frost giants', 4600);
-        story.after(5, () => this.hud.toast('The road north opens in the next version of the game.', 4600));
+        story.after(5, () => this.hud.toast('Follow the northern road to the Frostmarch.', 4600));
         story.save(true);
       } });
     });

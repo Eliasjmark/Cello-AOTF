@@ -9,6 +9,7 @@ const CONTROLS = [
   ['K', 'map'], ['C', 'walk / run'], ['H', 'hide the key hints'], ['M', 'sound on / off'], ['N', 'music on / off'], ['Esc / P', 'pause menu'],
 ];
 
+import { qualityOptions } from './quality.js';
 export class PauseMenu {
   // o: { sfx, music, settings, apply(settings), story, hud, input, canPause() }
   constructor(o) {
@@ -106,6 +107,7 @@ export class PauseMenu {
     if (i < 0 || i === this.cur || !this.items[i]) return;
     this.cur = i;
     this.items.forEach((it, k) => it.el.classList.toggle('on', k === i));
+    if(this.view==='options')this.items[i].el.scrollIntoView({block:'nearest'});
     if (sound) this.o.sfx.play('menuMove');
   }
 
@@ -180,8 +182,9 @@ export class PauseMenu {
       level('music', 'Music', 0),
       level('sound', 'Sound', 1),
       toggle('pixel', 'Retro mode', 'Low resolution and big, chunky pixels', 2, () => !!S.pixel, () => !S.pixel),
-      toggle('outlines', 'Outlines', 'Ink lines and soft shading in corners', 3, () => S.outlines !== false, () => S.outlines === false),
+      toggle('outlines', 'Outlines', 'Ink lines around objects', 3, () => S.outlines !== false, () => S.outlines === false),
       toggle('shadows', 'Shadows', 'Real shadows (turn off on slow computers)', 4, () => S.shadows !== false, () => S.shadows === false),
+      ...qualityOptions(S, apply, this.o.sfx),
       { label: 'Back', cls: 'back-btn', run: () => this.back() },
     ], focus);
   }

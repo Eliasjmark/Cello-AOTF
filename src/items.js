@@ -1,7 +1,7 @@
 // Föremålens utseende: Mjölnirs skärva, nycklar, kartan, hjärtbehållaren och brevet.
 import * as THREE from 'three';
 
-const lam = (c, extra = {}) => new THREE.MeshLambertMaterial({ color: c, flatShading: true, ...extra });
+const lam = (c, extra = {}) => new THREE.MeshStandardMaterial({ color: c, flatShading: true, ...extra });
 const B = (w, h, d, m, x = 0, y = 0, z = 0) => {
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
   mesh.position.set(x, y, z);

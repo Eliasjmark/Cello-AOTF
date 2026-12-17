@@ -1,5 +1,6 @@
 // Asklingar: titanernas förkrympta tjänare, gjorda av aska och glöd.
 // De patrullerar, upptäcker Cello, jagar, cirklar runt honom och anfaller en i taget.
+import { basalt, fissures } from './basalt.js';
 import * as THREE from 'three';
 import { Capsule } from 'three/addons/math/Capsule.js';
 import { mergeRigid } from './geom.js';
@@ -41,28 +42,31 @@ function exclamation() {
 // Askling: en hopkrupen varelse av sammanpressad aska, med glödande sprickor, långa armar
 // med klor, en käke som öppnas när den vrålar och en grov klubba av sten.
 function buildModel() {
-  const lam = (c, extra = {}) => new THREE.MeshLambertMaterial({ color: c, flatShading: true, ...extra });
+  const lam = (c, extra = {}) => new THREE.MeshStandardMaterial({ color: c, flatShading: true, ...extra });
   const M = {
-    ash: lam(0x3a3531), dark: lam(0x23201e), bone: lam(0xb7aa92), stone: lam(0x5b5650),
+    ash: lam(0x574e48), dark: lam(0x372e29), bone: lam(0xb7aa92), stone: lam(0x5b5650),
     glow: new THREE.MeshBasicMaterial({ color: 0xff7426 }),
     eye: new THREE.MeshBasicMaterial({ color: 0xffc457 }),
   };
+  fissures(M.ash,5.9,M.glow.color);
+  fissures(M.dark,4.2,M.glow.color);
   const B = (w, h, d, m, x = 0, y = 0, z = 0) => {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+    const mesh = new THREE.Mesh(m===M.eye||m===M.glow?new THREE.SphereGeometry(.5,12,6).scale(w,h,d):basalt(w,h,d), m);
     mesh.position.set(x, y, z);
     return mesh;
   };
   const T = (rt, rb, h, m, x = 0, y = 0, z = 0, seg = 5, sz = 1) => {
-    const g = new THREE.CylinderGeometry(rt, rb, h, seg);
+    const g = basalt(rt+rb,h*1.13,rt+rb);
+    const p=g.attributes.position;
+    for(let i=0;i<p.count;i++){
+      const t=p.getY(i)/h,r=1+2*t*(rt-rb)/(rt+rb);
+      p.setX(i,p.getX(i)*r);p.setZ(i,p.getZ(i)*r);
+    }
+    g.computeVertexNormals();
     if (sz !== 1) g.scale(1, 1, sz);
     const mesh = new THREE.Mesh(g, m);
     mesh.position.set(x, y, z);
     return mesh;
-  };
-  const crack = (w, h, x, y, z, rz = 0, ry = 0) => {
-    const c = B(w, h, 0.02, M.glow, x, y, z);
-    c.rotation.set(0, ry, rz);
-    return c;
   };
   const root = new THREE.Group();
   const body = new THREE.Group();
@@ -102,18 +106,17 @@ function buildModel() {
     spike.rotation.x = -0.9;
     torso.add(spike);
   }
-  torso.add(crack(0.05, 0.44, -0.16, 0.45, 0.3, 0.25));
-  torso.add(crack(0.04, 0.3, 0.14, 0.34, 0.3, -0.35));
-  torso.add(crack(0.28, 0.04, 0.0, 0.62, 0.29, 0.1));
-  torso.add(crack(0.04, 0.4, 0.08, 0.5, -0.3, 0.3, Math.PI));
-  torso.add(crack(0.035, 0.3, -0.12, 0.38, -0.31, -0.4, Math.PI));
   // Huvudet: platt skalle, horn, glödande ögon och en käke som kan öppnas
   const head = new THREE.Group();
   head.position.set(0, 0.84, 0.22);
   head.add(T(0.26, 0.22, 0.34, M.ash, 0, 0.12, 0.04, 6, 0.95));
-  head.add(B(0.46, 0.08, 0.2, M.dark, 0, 0.21, 0.18));
-  head.add(B(0.1, 0.06, 0.03, M.eye, -0.11, 0.14, 0.29));
-  head.add(B(0.1, 0.06, 0.03, M.eye, 0.11, 0.14, 0.29));
+  for(const s of [-1,1]){
+    const brow=B(.274,.093,.198,M.dark,.109*s,.197,.229);brow.rotation.z=s*.31;head.add(brow);
+    const cheek=B(.106,.092,.183,M.dark,.177*s,.066,.19);cheek.rotation.z=s*.64;head.add(cheek);
+    const fang=new THREE.Mesh(new THREE.ConeGeometry(.035,.137,8),M.bone);fang.position.set(s*.162,.01,.309);fang.rotation.z=3.14+s*.2;head.add(fang);
+    const eye=B(.121,.042,.054,M.eye,.109*s,.135,.298);eye.rotation.z=s*.31;head.add(eye);
+    const pupil=B(.021,.048,.015,M.glow,.109*s,.135,.324);head.add(pupil);
+  }
   const jaw = new THREE.Group();
   jaw.position.set(0, 0.0, 0.08);
   jaw.add(B(0.4, 0.12, 0.3, M.dark, 0, -0.06, 0.08));
@@ -135,13 +138,12 @@ function buildModel() {
   const arm = (side) => {
     const g = new THREE.Group();
     g.position.set(0.48 * side, 0.68, 0.02);
-    g.add(place(new THREE.Mesh(new THREE.IcosahedronGeometry(0.17, 0), M.dark), 0, 0, 0));
+    g.add(place(new THREE.Mesh(basalt(.348,.39,.33), M.dark), 0, 0, 0));
     g.add(T(0.12, 0.1, 0.46, M.ash, 0, -0.22, 0));
     const elbow = new THREE.Group();
     elbow.position.y = -0.44;
     g.add(elbow);
     elbow.add(T(0.1, 0.13, 0.4, M.ash, 0, -0.18, 0));
-    elbow.add(crack(0.03, 0.26, 0.06 * side, -0.16, 0.1, 0.2));
     elbow.add(B(0.2, 0.16, 0.2, M.dark, 0, -0.42, 0));
     for (const cx of [-0.07, 0.0, 0.07]) {
       const claw = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.16, 4), M.bone);
@@ -185,8 +187,8 @@ const place = (mesh, x, y, z) => {
 
 // 0.11: klubban som flyger ur handen och ligger på marken
 const CLUB_MATS = {
-  dark: new THREE.MeshLambertMaterial({ color: 0x23201e, flatShading: true }),
-  stone: new THREE.MeshLambertMaterial({ color: 0x5b5650, flatShading: true }),
+  dark: new THREE.MeshStandardMaterial({ color: 0x23201e, flatShading: true }),
+  stone: new THREE.MeshStandardMaterial({ color: 0x5b5650, flatShading: true }),
 };
 function buildDroppedClub() {
   const g = new THREE.Group();
@@ -199,7 +201,7 @@ function buildDroppedClub() {
   return g;
 }
 const ROCK_GEO = new THREE.DodecahedronGeometry(0.17, 0);
-const ROCK_MAT = new THREE.MeshLambertMaterial({ color: 0x6a645a, flatShading: true });
+const ROCK_MAT = new THREE.MeshStandardMaterial({ color: 0x6a645a, flatShading: true });
 
 // Z-tecken som stiger upp från en sovande askling
 let ZZZ_TEX = null;
@@ -325,7 +327,7 @@ class Askling {
 
   // Sköldvakten bär en stor rund sköld som tar emot svärdshugg framifrån
   addShield() {
-    const lam = (c) => new THREE.MeshLambertMaterial({ color: c, flatShading: true });
+    const lam = (c) => new THREE.MeshStandardMaterial({ color: c, flatShading: true });
     const g = new THREE.Group();
     g.position.set(-0.08, -0.62, 0.34);
     const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.09, 12), lam(0x5b3f2a));
@@ -699,6 +701,10 @@ class Askling {
     this.exclT = Math.max(0, this.exclT - dt);
     const dx = player.feet.x - this.pos.x, dz = player.feet.z - this.pos.z;
     const dist = Math.hypot(dx, dz);
+    if(dist<14 && this.state!=='dead'&&this.state!=='dormant'){
+      this.shed=(this.shed??.3)-dt;
+      if(this.shed<=0){w.fx.burst('ash',this.chest,1);this.shed=.44;}
+    }
     const playerOk = player.state !== 'dead';
     let tvx = 0, tvz = 0, accel = 8;
 
@@ -1195,7 +1201,7 @@ class Bat {
     this.hitRadius = 0.45;
     this.hitHeight = [-0.8, 2.4];
     this.t = Math.random() * 10;
-    const lam = (c) => new THREE.MeshLambertMaterial({ color: c, flatShading: true });
+    const lam = (c) => new THREE.MeshStandardMaterial({ color: c, flatShading: true });
     const dark = lam(0x22232c), wing = lam(0x34303e);
     const glow = new THREE.MeshBasicMaterial({ color: 0x8fe4ff });
     const root = new THREE.Group();

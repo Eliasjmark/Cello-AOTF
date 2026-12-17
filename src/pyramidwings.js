@@ -166,7 +166,7 @@ export function buildPyramidWings(B, areas, pyramid) {
     w.brazier(19.5, -5.5);
     w.brazier(48.5, -5.5);
     // Sanden som rinner ner i schaktet
-    const fallMat = new THREE.MeshLambertMaterial({ color: 0xc8a070 });
+    const fallMat = new THREE.MeshStandardMaterial({ color: 0xc8a070 });
     for (let i = 0; i < 6; i++) w.deco(box(4, 0.1, 1.2, 1), fallMat, 24 + i * 4, -0.6 - hash2(i, 3) * 0.2, -19.4);
 
     // ---------- Balsamerarnas valv (G4) ----------
@@ -373,7 +373,8 @@ export function buildPyramidWings(B, areas, pyramid) {
     stair(w, 0, 10, 17);
     w.slab(-3, 3, -1, 0, -2, 0, w.floorMat);
     w.entry('entrance', 0, 8, Math.PI);
-    w.entry('fromApex', -28, -74.6, 0, Yt);
+    // Återvänd i korridoren så att automatiken stannar före sandgropen.
+    w.entry('fromApex', -28, -79.4, 0, Yt);
     w.exit(-2, 2, 14.5, 20, 'pbarque', 'fromAscent', { label: 'The Hall of the Sun Barque' });
 
     // ---------- Rampen med stenkulor (A1) ----------

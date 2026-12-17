@@ -14,18 +14,28 @@ const approach = (cur, target, rate, dt) => cur + (target - cur) * (1 - Math.exp
 // Områden där man inte kan rida
 const NO_RIDE = new Set(['house', 'shop', 'cave', 'bastion', 'pyramid']);
 
+import { portrait } from './surfaces.js';
+import { tufts } from './details.js';
 function buildGrumble(M) {
-  const lam = (c) => new THREE.MeshLambertMaterial({ color: c, flatShading: true });
+  const lam = (c) => new THREE.MeshStandardMaterial({ color: c, flatShading: false });
   const fur = lam(0x8a7a66), furDark = lam(0x4a3e34), horn = lam(0xb8a888), hoof = lam(0x2a2420);
   const blanket = lam(0x8c2a27), trim = lam(0xc9a24f), rope = lam(0x5e4f3a);
-  const B = (w, h, d, m, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); return b; };
+  const B = (w, h, d, m, x, y, z) => { const b = new THREE.Mesh(new THREE.SphereGeometry(1,20,14).scale(w*.54,h*.56,d*.56), m); b.position.set(x, y, z); return b; };
   const root = new THREE.Group();
   const body = new THREE.Group();
   root.add(body);
   // Kroppen: en bred, raggig bock
-  body.add(B(0.72, 0.62, 1.35, fur, 0, 0.98, 0));
-  body.add(B(0.76, 0.3, 1.1, furDark, 0, 0.72, 0.02));
-  body.add(B(0.66, 0.3, 0.5, fur, 0, 1.12, 0.45));
+  body.add(B(0.76, 0.68, 1.4, fur, 0, 0.98, 0));
+  body.add(B(0.716, 0.39, 1.115, furDark, 0, 0.72, 0.02));
+  body.add(B(0.695, 0.39, 0.56, fur, 0, 1.12, 0.45));
+  portrait(fur,46);portrait(furDark,46);
+  const shag=new THREE.Group();body.add(shag);shag.scale.setScalar(.001);
+  const coat=[];
+  for(const s of [-1,1])for(let i=0;i<62;i++){
+    const z=(i-31)*17,x=s*409*Math.sqrt(1-(z/790)**2),y=1100+Math.sin(i*42)*91;
+    coat.push([[x*.91,y,z],[x,y-102,z-22],[x*1.04,y-197,z-47],[x*.98,y-256-i%4*18,z-80]]);
+  }
+  tufts(shag,coat,7,2,fur.color);
   // Sadelfilt och sadel
   body.add(B(0.82, 0.06, 0.78, blanket, 0, 1.31, -0.02));
   body.add(B(0.84, 0.065, 0.06, trim, 0, 1.31, 0.37));
@@ -35,21 +45,36 @@ function buildGrumble(M) {
   const neck = new THREE.Group();
   neck.position.set(0, 1.18, 0.62);
   body.add(neck);
-  neck.add(B(0.34, 0.52, 0.36, fur, 0, 0.18, 0.08));
+  neck.add(B(0.441, 0.68, 0.48, fur, 0, 0.158, 0.062));
   const head = new THREE.Group();
   head.position.set(0, 0.42, 0.22);
   neck.add(head);
-  head.add(B(0.32, 0.3, 0.46, fur, 0, 0, 0.12));
+  head.add(B(0.354, 0.328, 0.52, fur, 0, 0, 0.12));
   head.add(B(0.26, 0.2, 0.18, furDark, 0, -0.06, 0.4));
-  head.add(B(0.1, 0.24, 0.08, furDark, 0, -0.26, 0.28)); // skägget
+  head.add(B(0.128, 0.282, 0.121, furDark, 0, -0.209, 0.28)); // skägget
+  const beard=new THREE.Group();head.add(beard);beard.scale.setScalar(.001);
+  tufts(beard,Array.from({length:28},(_,i)=>{
+    const x=(i-14)*4;
+    return [[x,-93,304],[x,-167,331],[x*.86,-259,323],[x*.64,-336-44*Math.cos(i),261]];
+  }),216,3,furDark.color);
   for (const s of [-1, 1]) {
     // Horn som rullar sig bakåt och ner
-    const h = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.055, 5, 10, Math.PI * 1.5), horn);
-    h.position.set(s * 0.2, 0.12, -0.04);
+    const h = new THREE.Mesh(new THREE.TorusGeometry(0.188, 0.051, 11, 33, Math.PI * 1.46), horn);
+    const pos=h.geometry.attributes.position;
+    for(let j=0;j<pos.count;j++){
+      const k=(j%34)/33,t=k*Math.PI*1.46,r=.19+.022*k;
+      const p=new THREE.Vector3().fromBufferAttribute(pos,j);
+      const c=new THREE.Vector3(r*Math.cos(t),r*Math.sin(t),0);p.lerp(c,k*k*.98);
+      pos.setXYZ(j,p.x,p.y,p.z+.128*k);
+    }
+    h.geometry.computeVertexNormals();
+    head.add(B(.037,.024,.021,hoof,s*.064,-.037,.494));
+    head.add(B(.033,.039,.017,trim,s*.146,.06,.237));
+    h.position.set(s * 0.132, 0.116, -0.04);
     h.rotation.set(0, s * Math.PI / 2, Math.PI * 0.25);
     head.add(h);
     head.add(B(0.14, 0.06, 0.06, fur, s * 0.21, 0.02, 0.0)); // öra
-    head.add(B(0.05, 0.05, 0.02, lam(0x1a1410), s * 0.165, 0.06, 0.25)); // öga
+    head.add(B(0.05, 0.05, 0.02, lam(0x1a1410), s * 0.143, 0.06, 0.24)); // öga
     head.add(B(0.04, 0.04, 0.3, rope, s * 0.17, -0.05, 0.22)); // tygel
   }
   // Svansen
@@ -62,11 +87,11 @@ function buildGrumble(M) {
     const hip = new THREE.Group();
     hip.position.set(x, 0.74, z);
     body.add(hip);
-    hip.add(B(0.17, 0.42, 0.19, fur, 0, -0.18, 0));
+    hip.add(B(0.238, 0.72, 0.286, fur, 0, -0.093, 0));
     const knee = new THREE.Group();
     knee.position.set(0, -0.38, 0);
     hip.add(knee);
-    knee.add(B(0.12, 0.34, 0.13, furDark, 0, -0.16, 0));
+    knee.add(B(0.117, 0.412, 0.12, furDark, 0, -0.16, 0));
     knee.add(B(0.14, 0.06, 0.16, hoof, 0, -0.34, 0.01));
     legs.push({ hip, knee, front, side: x > 0 ? 1 : -1 });
   }

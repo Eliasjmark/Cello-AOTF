@@ -20,7 +20,7 @@ const B = (w, h, d, m, x = 0, y = 0, z = 0) => {
 // Järnväktaren
 // ====================================================================
 function buildWarden() {
-  const lam = (c) => new THREE.MeshLambertMaterial({ color: c, flatShading: true });
+  const lam = (c) => new THREE.MeshStandardMaterial({ color: c, flatShading: true });
   const M = {
     ash: lam(0x3a3531), plate: lam(0x4c4e58), dark: lam(0x24232a), bone: lam(0xbfb196),
     wood: lam(0x5b3f2a), rim: lam(0x6a6c74), paint: lam(0x7a2a24),
@@ -384,6 +384,12 @@ export class Hrungnir {
     // Stenhjärtat: i bröstet på titanen, som en glödande runsten i bältesspännet på dvärgen
     this.heartMat = new THREE.MeshBasicMaterial({ color: 0x5a2a12 });
     const heart = dwarf ? B(0.62, 0.5, 0.22, this.heartMat, 0, -0.2, 1.78) : B(0.9, 0.9, 0.3, this.heartMat, 0, 1.25, 0.95);
+    if(dwarf){
+      heart.geometry.dispose();
+      heart.geometry=new THREE.OctahedronGeometry(.338,1).scale(.84,1,.59);
+      const rim=new THREE.Mesh(new THREE.TorusGeometry(.318,.044,8,8),new THREE.MeshStandardMaterial({color:0xbc884a,roughness:.38,metalness:.75}));
+      rim.position.copy(heart.position);rim.scale.x=.85;t.torso.add(rim);
+    }
     t.torso.add(heart);
     this.heartMesh = heart;
     // Brynet – Hrungnirs vapen av sten (dvärgen har hammaren)
@@ -713,6 +719,7 @@ export class Hrungnir {
     }
     // 0.13: dvärgen är en skulptur i en rock, så benen rör sig mindre (annars spricker rocken)
     if (m.sculpt === 'dwarf') {
+      if(this.state==='intro'){torsoX*=.48;headX*=.28;}
       legL *= 0.45; legR *= 0.45;
       hipsY = 2.4 - (2.4 - hipsY) * 0.55;
       armLz *= 0.6; armRz *= 0.6;

@@ -246,9 +246,9 @@ export class Pyramid {
   // ---------------- Dörrar ----------------
   buildDoors() {
     const M = this.M;
-    const lockMat = new THREE.MeshLambertMaterial({ color: 0x9a7a3a, flatShading: true });
+    const lockMat = new THREE.MeshStandardMaterial({ color: 0x9a7a3a, flatShading: true });
     const sunMat = new THREE.MeshBasicMaterial({ color: 0xffb040 });
-    const barMat = new THREE.MeshLambertMaterial({ color: 0x3a2c1c, flatShading: true });
+    const barMat = new THREE.MeshStandardMaterial({ color: 0x3a2c1c, flatShading: true });
     this.eyeDoorMat = new THREE.MeshBasicMaterial({ color: 0x5a3a18 });
     this.eyeDoorMat2 = new THREE.MeshBasicMaterial({ color: 0x5a3a18 });
     for (const d0 of DOORS) {
@@ -465,7 +465,7 @@ export class Pyramid {
   // ---------------- Kistor och burar ----------------
   buildChests() {
     const M = this.M;
-    const bandMat = new THREE.MeshLambertMaterial({ color: 0x6a5a3a, flatShading: true });
+    const bandMat = new THREE.MeshStandardMaterial({ color: 0x6a5a3a, flatShading: true });
     const defs = [
       { id: 'pMap', x: 6.5, y: 0.3, z: -3.5, face: -Math.PI / 2, item: 'pmap', room: 'P1' },
       { id: 'pKey1', x: 28.5, y: 0, z: -15.5, face: -Math.PI / 2, item: 'pkey', room: 'P3', cage: 'c3' },
@@ -491,7 +491,7 @@ export class Pyramid {
       this.chests[def.id] = { ...def, g, lid, open: false, lidT: 0, box: null };
     }
     // Burar av guld runt nyckeln i solgården och Solnyckeln
-    const barMat = new THREE.MeshLambertMaterial({ color: 0xb08a3c, emissive: 0x2a1c06, flatShading: true });
+    const barMat = new THREE.MeshStandardMaterial({ color: 0xb08a3c, emissive: 0x2a1c06, flatShading: true });
     const mkCage = (id, x, z, y0, half) => {
       const bars = [];
       for (let i = 0; i < 6; i++) {
@@ -658,6 +658,7 @@ export class Pyramid {
     this.khepri.onEvent = (ev) => { if (ev === 'defeated') this.khepriDefeated(); };
     this.boss = new Apophis(this.D, this.arenaCenter, this.holes, this.groundAt);
     this.boss.onEvent = (ev) => {
+        if(ev==='dying') this.game.story.film.bossScene(this.boss,'Apophis','',true);
       if (ev === 'dying') this.game?.story.apophisFalls?.();
       if (ev === 'defeated') this.bossDefeated();
     };
@@ -871,7 +872,7 @@ export class Pyramid {
     } else if (id === 'boss') {
       this.setBars('d47', true);
       this.boss.wake();
-      g.hud.card('Apophis', 'The serpent of endless night');
+      g.story.film.bossScene(this.boss,'Apophis', 'The serpent of endless night');
       g.story.after(6, () => {
         if (this.trap === 'boss' && this.boss.hp >= 18) g.hud.toast('Sunlight falls on the centre of the sanctum. Raise the prism there and lock on to the serpent!', 5200);
       });

@@ -52,8 +52,8 @@ const clamp01 = (t) => Math.min(1, Math.max(0, t));
 
 // Cello i låg-polystil: formade lemmar med knän och armbågar, ansikte som blinkar,
 // hår, tunika med kjolfåll och en röd halsduk som fladdrar bakom honom.
-function buildModel() {
-  const mat = (c) => new THREE.MeshLambertMaterial({ color: c, flatShading: true });
+export function buildModel() {
+  const mat = (c) => new THREE.MeshStandardMaterial({ color: c, flatShading: true });
   const M = {
     tunic: mat(0x4a5465), tunicDark: mat(0x3b4352), skin: mat(0xc49f83), hair: mat(0x2a221d), pants: mat(0x3a332d),
     boots: mat(0x231e1a), scarf: mat(0x8c2a27), belt: mat(0x5a4632), eye: mat(0x14110f), white: mat(0xe8e2d4),
@@ -269,7 +269,7 @@ function buildModel() {
     crystal.scale.set(0.8, 1.4, 0.8);
     crystal.userData.solo = true;
     prism.add(crystal);
-    const goldMat = new THREE.MeshLambertMaterial({ color: 0xc9a24f, emissive: 0x3a2808, flatShading: true });
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xc9a24f, emissive: 0x3a2808, flatShading: true });
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.025, 4, 10), goldMat);
     ring.rotation.x = Math.PI / 2;
     prism.add(ring);
@@ -312,10 +312,14 @@ const place = (mesh, x, y, z) => {
 };
 
 function makeShadow() {
-  const g = new THREE.CircleGeometry(0.42, 14);
+  const c=document.createElement('canvas');c.width=c.height=64;
+  const ctx=c.getContext('2d'),fade=ctx.createRadialGradient(32,32,1,32,32,32);
+  fade.addColorStop(0,'#000');fade.addColorStop(.47,'#0008');fade.addColorStop(1,'#0000');
+  ctx.fillStyle=fade;ctx.fillRect(0,0,64,64);
+  const g = new THREE.PlaneGeometry(1.05,.82);
   g.rotateX(-Math.PI / 2);
   const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({
-    color: 0x000000, transparent: true, opacity: 0.45, depthWrite: false,
+    map:new THREE.CanvasTexture(c),color: 0x000000, transparent: true, opacity: 0.45, depthWrite: false,
     polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
   }));
   m.renderOrder = 2;
@@ -1631,6 +1635,41 @@ export class Player {
     const sqk = a.land * a.land;
     ap(m.kneeL.rotation, 'x', P.kneeL + sqk * 0.9);
     ap(m.kneeR.rotation, 'x', P.kneeR + sqk * 0.9);
+    // Lös knäleden mot två markprov vid låg fart. Håll kapseln och stridsräckvidden oförändrade.
+    if(m.footL){
+      const onFoot=this.grounded&&!this.mount&&this.state==='move'&&!this.swimming&&a.run<.44;
+      const sn=Math.sin(this.facing),cs=Math.cos(this.facing);
+      let left=0,right=0;
+      for(const sign of [-1,1]){
+        const foot=sign<0?m.footL:m.footR;
+        let h=0,tilt=0;
+        if(onFoot){
+          _ray.origin.set(this.feet.x+sign*.09*cs+.03*sn,this.feet.y+.22,this.feet.z-sign*.09*sn+.03*cs);
+          _ray.direction.copy(_down);
+          const hit=this.world.rayIntersect(_ray,.42);
+          if(hit?.triangle){
+            hit.triangle.getNormal(_n);
+            if(_n.y>.65){
+              h=Math.max(-.105,Math.min(.105,.22-hit.distance));
+              tilt=(_n.x*sn+_n.z*cs)*.6;
+            }
+          }
+        }
+        if(sign<0)left=h;else right=h;
+        ap(foot.rotation,'x',-Math.PI/2+tilt,15);
+      }
+      const floor=Math.min(0,left,right),gain=1-Math.min(1,a.run/.44);
+      a.lower=approach(a.lower||0,floor*gain,16,dt);
+      m.hips.position.y+=a.lower*(1-Math.exp(-rate*dt))/.9;
+      for(const sign of [-1,1]){
+        const leg=sign<0?m.legL:m.legR,knee=sign<0?m.kneeL:m.kneeR,foot=sign<0?m.footL:m.footR;
+        const rise=((sign<0?left:right)-floor)*gain;
+        const bend=Math.acos(Math.max(.68,1-rise/.745));
+        const add=(1-Math.exp(-rate*dt))*bend;
+        leg.rotation.x-=add;knee.rotation.x+=2*add;
+        foot.rotation.x-=bend*(1-Math.exp(-15*dt));
+      }
+    }
     ap(m.elbowL.rotation, 'x', P.elbowL);
     ap(m.elbowR.rotation, 'x', P.elbowR);
     // 0.17: skulpturens sköld är en fast del på underarmen; uppe framför bröstet när Cello skyddar sig
@@ -1668,6 +1707,7 @@ export class Player {
     }
     m.head.rotation.y = approach(m.head.rotation.y, look, 10, dt);
 
+    m.wind?.(a.t,a.run,look,this.state);
     // Skölden: på sidan eller framför bröstet
     const s = a.shield;
     if (this.swimming) a.air = 0;

@@ -1,4 +1,5 @@
-// Invånarna i Aetheria (och Maren i byn): låg-polyfigurer med egna kläder och ansikten,
+import { face, mantle } from './face.js';
+// Invånarna i Aetheria (och Maren i byn): figurer med egna kläder och ansikten,
 // enkla rörelser och huvuden som vänder sig mot Cello.
 import * as THREE from 'three';
 import { mergeRigid } from './geom.js';
@@ -7,9 +8,8 @@ import { sculptPerson, sculptAvailable } from './peopleRig.js';
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const approach = (cur, target, rate, dt) => cur + (target - cur) * (1 - Math.exp(-rate * dt));
 
-// Samma låg-polystil som Cello: formade lemmar med knän och armbågar, ansikten och kläder
 export function buildPerson(o) {
-  const mat = (c) => new THREE.MeshLambertMaterial({ color: c, flatShading: true });
+  const mat = (c) => new THREE.MeshStandardMaterial({ color: c, flatShading: false });
   const M = {
     skin: mat(o.skin ?? 0xc49f83), hair: mat(o.hair ?? 0x2a221d), top: mat(o.top ?? 0x5a5040),
     bottom: mat(o.bottom ?? 0x3a332d), boots: mat(o.boots ?? 0x231e1a), eye: mat(0x14110f), white: mat(0xe2dccd),
@@ -21,7 +21,7 @@ export function buildPerson(o) {
     return mesh;
   };
   const T = (rt, rb, h, m, x = 0, y = 0, z = 0, seg = 6, sz = 1) => {
-    const g = new THREE.CylinderGeometry(rt, rb, h, seg);
+    const g = new THREE.CylinderGeometry(rt, rb, h, Math.max(seg,16));
     if (sz !== 1) g.scale(1, 1, sz);
     const mesh = new THREE.Mesh(g, m);
     mesh.position.set(x, y, z);
@@ -36,7 +36,7 @@ export function buildPerson(o) {
   body.add(hips);
   const torso = new THREE.Group();
   hips.add(torso);
-  torso.add(T(0.27 * W, 0.23 * W, 0.6, M.top, 0, 0.31, 0, 6, 0.64));
+  torso.add(T(0.245 * W, 0.212 * W, 0.454, M.top, 0, 0.237, 0, 6, 0.64));
   torso.add(T(0.24 * W, 0.24 * W, 0.08, M.extra, 0, 0.04, 0, 6, 0.7));
   // Kjortel eller lång dräkt nedanför bältet
   if (o.robe) hips.add(T(0.25 * W, 0.36 * W, 0.84, M.top, 0, -0.42, 0, 8, 0.75));
@@ -48,74 +48,32 @@ export function buildPerson(o) {
   }
   const head = new THREE.Group();
   head.position.y = 0.66;
-  head.add(T(0.07, 0.08, 0.12, M.skin, 0, 0.03, 0));
-  const skullGeo = new THREE.BoxGeometry(0.36, 0.38, 0.36, 2, 2, 2);
-  {
-    const p = skullGeo.attributes.position;
-    for (let i = 0; i < p.count; i++) {
-      const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
-      if (y < -0.1) { p.setX(i, x * 0.76); p.setZ(i, z * (z > 0 ? 0.9 : 0.8)); }
-    }
-    skullGeo.computeVertexNormals();
-  }
-  const skull = new THREE.Mesh(skullGeo, M.skin);
-  skull.position.y = 0.23;
-  head.add(skull);
-  for (const sx of [-1, 1]) {
-    head.add(B(0.08, 0.065, 0.02, M.white, 0.085 * sx, 0.235, 0.178));
-    head.add(B(0.04, 0.052, 0.02, M.eye, 0.08 * sx, 0.232, 0.185));
-    const brow = B(0.1, 0.025, 0.03, mat(o.beard ?? o.hair ?? 0x2a221d), 0.085 * sx, 0.29, 0.18);
-    brow.rotation.z = -0.1 * sx;
-    head.add(brow);
-    head.add(B(0.04, 0.09, 0.07, M.skin, 0.185 * sx, 0.22, 0));
-  }
-  const nose = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.08, 4), M.skin);
-  nose.rotation.x = Math.PI / 2 + 0.3;
-  nose.position.set(0, 0.18, 0.2);
-  head.add(nose);
-  head.add(B(0.08, 0.016, 0.02, M.lip, 0, 0.115, 0.172));
-  const hs = o.hairStyle ?? 'short';
-  if (hs !== 'bald' && hs !== 'hood') head.add(B(0.4, 0.12, 0.4, M.hair, 0, 0.43, -0.01));
-  if (hs === 'short' || hs === 'long' || hs === 'bun') {
-    head.add(B(0.4, 0.28, 0.1, M.hair, 0, 0.3, -0.16));
-    head.add(B(0.05, 0.2, 0.3, M.hair, -0.19, 0.34, -0.04));
-    head.add(B(0.05, 0.2, 0.3, M.hair, 0.19, 0.34, -0.04));
-    head.add(B(0.34, 0.07, 0.06, M.hair, 0, 0.37, 0.17));
-  }
-  if (hs === 'long') head.add(T(0.2, 0.24, 0.5, M.hair, 0, 0.08, -0.12, 6, 0.6));
-  if (hs === 'bun') head.add(place(new THREE.Mesh(new THREE.IcosahedronGeometry(0.1, 0), M.hair), 0, 0.42, -0.24));
-  if (hs === 'hood') {
-    const hm = mat(o.hood ?? 0x3a4256);
-    head.add(B(0.46, 0.14, 0.44, hm, 0, 0.45, -0.01));
-    head.add(B(0.46, 0.5, 0.12, hm, 0, 0.23, -0.2));
-    head.add(B(0.05, 0.44, 0.4, hm, -0.22, 0.23, -0.02));
-    head.add(B(0.05, 0.44, 0.4, hm, 0.22, 0.23, -0.02));
-    const peak = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.2, 4), hm);
-    peak.position.set(0, 0.48, -0.2);
-    peak.rotation.x = -0.9;
-    head.add(peak);
-  }
+  head.add(T(0.07, 0.08, 0.199, M.skin, 0, -0.009, 0));
+  mantle(torso,M,o,W);
+  const expression=face(head,M,o);
   if (o.beard) {
     const bm = mat(o.beard);
-    head.add(T(0.15, 0.1, 0.22, bm, 0, 0.07, 0.13, 6, 0.6));
-    head.add(B(0.14, 0.04, 0.04, bm, 0, 0.135, 0.18));
+    head.add(T(0.105, 0.059, 0.145, bm, 0, 0.018, 0.082, 6, 0.6));
+    head.add(B(0.087, 0.018, 0.028, bm, 0, 0.116, 0.15));
   }
   if (o.helmet) {
-    head.add(T(0.2, 0.23, 0.18, M.metal, 0, 0.43, 0, 8));
-    head.add(B(0.05, 0.12, 0.34, M.metal, 0, 0.56, 0));
-    head.add(B(0.04, 0.12, 0.04, M.metal, 0, 0.2, 0.2));
+    head.add(T(0.15, 0.18, 0.12, M.metal, 0, 0.342, 0, 8));
+    head.add(B(0.05, 0.12, 0.34, M.metal, 0, 0.44, 0));
+    head.add(B(0.04, 0.12, 0.04, M.metal, 0, 0.253, 0.17));
   }
   torso.add(head);
   const arm = (side) => {
     const g = new THREE.Group();
-    g.position.set(0.31 * W * side, 0.55, 0);
-    g.add(place(new THREE.Mesh(new THREE.IcosahedronGeometry(0.09 * W, 0), M.top), 0, -0.02, 0));
-    g.add(T(0.075 * W, 0.065 * W, 0.3, M.top, 0, -0.16, 0));
+    g.position.set(0.266 * W * side, 0.502, 0);
+    g.add(place(new THREE.Mesh(new THREE.IcosahedronGeometry(0.079 * W, 2), M.top), 0, -0.02, 0));
+    g.add(T(0.077 * W, 0.066 * W, 0.3, M.top, 0, -0.16, 0));
     const elbow = new THREE.Group();
     elbow.position.y = -0.3;
     g.add(elbow);
     elbow.add(T(0.062 * W, 0.054 * W, 0.24, o.robe ? M.top : M.skin, 0, -0.11, 0));
-    elbow.add(B(0.1, 0.11, 0.1, M.skin, 0, -0.27, 0.005));
+    elbow.add(place(new THREE.Mesh(new THREE.SphereGeometry(.055,10,7).scale(.84,1.15,.88),M.skin),0,-.268,.005));
+    for(let i=0;i<4;i++)elbow.add(place(new THREE.Mesh(new THREE.CapsuleGeometry(.011,.046,2,6),M.skin),-.014*side,-.316+.004*i,.035-i*.021));
+    elbow.add(T(.064*W,.062*W,.024,M.extra,0,-.214,0));
     torso.add(g);
     g.userData.elbow = elbow;
     return g;
@@ -129,7 +87,7 @@ export function buildPerson(o) {
     g.add(knee);
     knee.add(T(0.078 * W, 0.068 * W, 0.22, M.bottom, 0, -0.1, 0));
     knee.add(T(0.095, 0.09, 0.24, M.boots, 0, -0.29, 0));
-    knee.add(B(0.15, 0.1, 0.26, M.boots, 0, -0.4, 0.05));
+    knee.add(place(new THREE.Mesh(new THREE.SphereGeometry(.092,14,7).scale(.93,.68,1.51),M.boots),0,-.38,.05));
     hips.add(g);
     g.userData.knee = knee;
     return g;
@@ -161,7 +119,7 @@ export function buildPerson(o) {
   const legL = leg(-1), legR = leg(1);
   root.scale.setScalar(o.scale ?? 0.9);
   return {
-    root, body, hips, torso, head, armL, armR, legL, legR, item, M,
+    expression, root, body, hips, torso, head, armL, armR, legL, legR, item, M,
     elbowL: armL.userData.elbow, elbowR: armR.userData.elbow, kneeL: legL.userData.knee, kneeR: legR.userData.knee,
   };
 }
@@ -179,7 +137,7 @@ export class Npc {
     this.pose = def.pose ?? 'stand';
     // 0.13: look.sculpt = 'bybo' / 'maiden' ger en figur av Elias skulpturer (om modellpaketet finns)
     const sc = def.look?.sculpt;
-    this.model = sc && sculptAvailable(sc) ? sculptPerson(sc, def.look) : buildPerson(def.look ?? {});
+    this.model = sc && sculptAvailable(sc) ? sculptPerson(sc, {...def.look,id:def.id}) : buildPerson({...def.look,id:def.id});
     mergeRigid(this.model.root);
     scene.add(this.model.root);
     this.parentGroup = scene;
@@ -325,6 +283,7 @@ export class Npc {
 
     m.root.position.copy(this.pos);
     m.root.rotation.y = this.facing;
+    m.expression?.(this.t,pose,this.talking && !this.silent,dist,look);
     m.sync?.();
   }
 }

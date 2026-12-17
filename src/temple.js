@@ -434,6 +434,7 @@ export function buildTemple(B, areas, tp) {
       const kt = new Ketos(w.D, w.V(0, FY, 0), { radius: R, surface: () => pool.level });
       kt.clearId = 'ketos';
       kt.onEvent = (ev) => {
+        if(ev==='dying') w.game.story.film.bossScene(kt,'Ketos','',true);
         const g = w.game;
         if (ev === 'awake' && !w.hinted.ketos) { w.hinted.ketos = true; g.hud.toast('Ketos circles in the deep! Find a tide altar on the platforms, and plunge the trident to drain the throne.', 5200); }
         if (ev === 'stranded' && !w.hinted.strand) { w.hinted.strand = true; g.hud.toast('Ketos is stranded! Strike the purple curse on its head!', 3400); }
@@ -471,7 +472,7 @@ export function buildTemple(B, areas, tp) {
       if (!w.bossFight && inner && p.state !== 'dead') {
         w.bossFight = true;
         kt.wake();
-        g.hud.card('Ketos', 'The drowned beast of the sea god');
+        g.story.film.bossScene(kt,'Ketos', 'The drowned beast of the sea god');
         g.story.sea?.ketosWakes?.();
       }
     });

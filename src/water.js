@@ -98,8 +98,9 @@ const tex = () => { if (!NT) { NT = normalTex(); CT = colorTex(); KT = causticTe
 export function waterMaterial(o = {}) {
   const { NT: nt, CT: ct } = tex();
   const scale = o.scale ?? 0.12; // rutor per meter
-  const mat = new THREE.MeshPhongMaterial({
-    color: o.color ?? 0x3a8f9a, emissive: o.emissive ?? 0x062a30, specular: o.specular ?? 0xcfeeff, shininess: o.shininess ?? 90,
+  const mat = new THREE.MeshPhysicalMaterial({
+    clearcoat: .55, clearcoatRoughness: .12, ior: 1.333,
+    color: o.color ?? 0x3a8f9a, emissive: o.emissive ?? 0x062a30, roughness: 0.21,
     transparent: true, opacity: o.opacity ?? 0.8, depthWrite: false, side: THREE.DoubleSide,
     map: ct, normalMap: nt, normalScale: new THREE.Vector2(0.6, 0.6),
   });
@@ -124,7 +125,9 @@ export function waterMaterial(o = {}) {
         vec3 mapN2 = texture2D( normalMap, vWUv * 0.63 + vec2(-uTime * 0.021, uTime * 0.027) ).xyz * 2.0 - 1.0;
         mapN = normalize(vec3(mapN.xy + mapN2.xy, mapN.z * mapN2.z));
         mapN.xy *= normalScale;
-        normal = normalize( tbn * mapN );`);
+        normal = normalize( tbn * mapN );
+        float fresnel=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),4.);
+        diffuseColor.a=mix(diffuseColor.a*.83,.98,fresnel);`);
   };
   mat.customProgramCacheKey = () => `water-${amp}`;
   return mat;

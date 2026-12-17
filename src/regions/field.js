@@ -183,7 +183,7 @@ export function buildField(B, areas) {
   const stonePos = V3(X0 + 192, 0, 86);
   stonePos.y = H(stonePos.x, stonePos.z);
   const stoneRunes = new THREE.MeshBasicMaterial({ color: 0x2a3440 });
-  const plateMat = new THREE.MeshLambertMaterial({ color: 0x7a4c2e, emissive: 0x000000, flatShading: true });
+  const plateMat = new THREE.MeshStandardMaterial({ color: 0x7a4c2e, emissive: 0x000000, flatShading: true });
   {
     const g = new THREE.Group();
     g.position.copy(stonePos);
@@ -220,8 +220,8 @@ export function buildField(B, areas) {
   const gateIsl = B.island({ cx: X0 + 260, cz: 90, baseR: 9, rNoise: 1, seed: 329, amp: 0.25, keepAngles: [Math.PI], depth: 14, rings: 14, segs: 48, pads: [{ x: X0 + 260, z: 90, r: 8, h: 0.05 }], grass: 40, label: '' });
   const gy = gateIsl.H(X0 + 263, 90);
   const gx = X0 + 263.5;
-  const sunDiscMat = new THREE.MeshLambertMaterial({ color: 0xb08a3c, emissive: 0x2a1c06, flatShading: true });
-  const gatePlateMat = new THREE.MeshLambertMaterial({ color: 0x7a4c2e, emissive: 0x000000, flatShading: true });
+  const sunDiscMat = new THREE.MeshStandardMaterial({ color: 0xb08a3c, emissive: 0x2a1c06, flatShading: true });
+  const gatePlateMat = new THREE.MeshStandardMaterial({ color: 0x7a4c2e, emissive: 0x000000, flatShading: true });
   const leaves = [];
   {
     [-1.8, 1.8].forEach((dz) => B.solid(place(new THREE.Mesh(box(0.9, 4.6, 0.9, 1.5), M.marble), gx, gy + 2.3, 90 + dz)));

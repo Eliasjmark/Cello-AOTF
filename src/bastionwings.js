@@ -44,6 +44,17 @@ export function buildBastionWings(B, areas, bastion) {
     // ---------- salar ----------
     const D0 = w.room('D0', 'Stair Landing', -4, 4, 0, 10);
     const D1 = w.room('D1', 'Junction Hall', -16, 16, -30, -2);
+    // Kallt ljus från takgallren framhäver de två kopparbanorna.
+    for(const side of [-1,1]){
+      const x=side*6.25;
+      w.deco(box(3,.09,7,1),M.runes,x,6.34,-15);
+      for(let j=-3;j<=3;j++)w.deco(box(3.2,.12,.13,1),M.iron,x,6.23,-15+j);
+      B.lights.add({x:w.ox+x,y:5.82,z:-15,color:0x96ceff,power:148,range:19,flicker:0});
+      for(const z of [-8,-21]){
+        w.deco(box(.44,5.9,.45,1),M.brick,side*15.76,3,z);
+        for(const y of [.4,5.5])w.deco(box(.58,.29,.62,1),M.copper,side*15.76,y,z);
+      }
+    }
     const D2 = w.room('D2', 'Iron Gallery', -36, -18, -30, -16);
     const D4 = w.room('D4', 'Lantern Vault', -36, -18, -50, -32);
     const D3 = w.room('D3', 'Coil Gallery', 18, 40, -32, -10);
@@ -167,7 +178,7 @@ export function buildBastionWings(B, areas, bastion) {
     for (const [x, z] of [[-14, -4], [14, -4], [-14, -28], [14, -28], [-34, -18], [20, -12], [38, -30], [20, -30], [-6, -46], [6, -46], [-3, 8], [3, 8]]) w.brazier(x, z);
     for (const [x, z] of [[-10, -16], [10, -16], [-10, -6], [10, -6]]) w.pillar(x, z, 0.6);
     // Vattenrännor längs väggarna i växelsalen
-    const water = new THREE.MeshLambertMaterial({ color: 0x1c3444, emissive: 0x050c12, transparent: true, opacity: 0.85 });
+    const water = new THREE.MeshStandardMaterial({ color: 0x1c3444, emissive: 0x050c12, transparent: true, opacity: 0.85 });
     for (const x of [-15, 15]) w.deco(new THREE.BoxGeometry(1.2, 0.05, 24), water, x, 0.03, -16);
     for (const [x, z] of [[-14.5, -9], [14.4, -15], [-30, -48.5], [-19, -48.5], [38.5, -11.5], [6.6, -33.5], [-6.6, -33.5]]) B.pot(w.X(x), 0, z);
     // ---------- fiender ----------

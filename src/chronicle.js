@@ -63,7 +63,7 @@ export class Chronicle {
     };
     t.onImpact = (kind, pos) => {
       const d = pos.distanceTo(this.player.feet);
-      this.sfx.play('stomp', { vol: Math.max(0.3, 1 - d / 40) });
+      this.sfx.play('stomp', { at:pos, vol: Math.max(0.3, 1 - d / 40) });
       this.rig.shake(Math.max(0.15, 0.7 - d / 25));
       this.fx.burst('ash', pos.clone().setY(pos.y + 0.3), kind === 'slam' ? 26 : 14);
     };
@@ -94,7 +94,13 @@ export class Chronicle {
     P.facing = Math.atan2(this.raidHome.x - P.feet.x, this.raidHome.z - P.feet.z);
     this.rig.snap(P);
     this.sfx.play('thunder', { vol: 1 });
-    this.hud.card('The titans awaken', 'A shape falls out of the storm', 3600);
+    const base=this.raidHome;
+    story.film.play('willowmere',[{
+      length:2.24,title:'The titans awaken',text:'A shape falls out of the storm.',
+      from:[base.clone().add(V3(9,1,13)),base.clone().add(V3(6,1.6,9))],
+      to:[base.clone(),base.clone()],lens:[68,51],
+      act:(k,sec,pos,look)=>look.copy(t.pos).add(V3(0,3.8,0))
+    }],null);
     story.holdMusic('warlord', 60);
   }
 
@@ -141,7 +147,7 @@ export class Chronicle {
         r.serenCame = true;
         const to = P.feet.clone().add(V3(2.2, 0, 2.2));
         n.walkTo(to, 6.5);
-        this.hud.toast('Seren: "Cello! Keep it busy, I\'m coming!"', 3000);
+        this.hud.caption('Seren  ·  “Cello! Keep it busy, I’m coming!”',3000);
       }
       if (over || r.t > 26) {
         r.phase = 'end';
@@ -151,7 +157,7 @@ export class Chronicle {
         this.combat.unlock(true);
         const S = (txt) => ({ who: 'Seren', voice: 'seren', text: txt });
         story.dialog.start([
-          { who: '', text: 'Seren leaps onto the titan\'s arm and drives her blade into the crack in its shoulder. Cello\'s relics blaze all at once.' },
+          { who: '', rescue:true, text: 'Seren leaps onto the titan\'s arm and drives her blade into the crack in its shoulder. Cello\'s relics blaze all at once.' },
           { who: '', text: 'The titan reels. The storm above Willowmere opens like a mouth...' },
           { who: 'Kronos', voice: 'kronos', text: 'Run, then. Run to the wind, little spark. My brother Typhon is waiting for you there.' },
         ], { onEnd: () => this.endRaid() });

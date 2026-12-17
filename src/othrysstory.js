@@ -339,10 +339,11 @@ export class OthrysStory {
     story.cinematic = true;
     this.music.paused = false;
     story.holdMusic('hymn', 9999);
-    story.startFade(2.4, '', () => {
-      story.crawl.start(() => {
-        this.credits.start(() => this.afterCredits());
-      }, this.endingPages());
+    story.film.ending(this.endingPages(),()=>{
+      this.credits.start(()=>{
+        story.film.clear();
+        this.afterCredits();
+      });
     });
   }
 

@@ -35,7 +35,7 @@ def finish(m, H, tags, names, sk_def, cost_fn, locked_mask=None, iters=5, ok_pai
 # ---------------------------------------------------------------- Bybon
 BYBO_REGIONS = ['skin', 'cap', 'hair', 'beard', 'top', 'belt', 'skirt', 'boots']
 
-def bybo(target=14000, H=1.75):
+def bybo(target=25500, H=1.75):
     m = src('bybo', target)
     V = m.vertices; X, Y, Z = V.T
     n = len(V)
@@ -83,7 +83,7 @@ def bybo(target=14000, H=1.75):
 # ---------------------------------------------------------------- Flickan
 MAIDEN_REGIONS = ['skin', 'hair', 'gold', 'bodice', 'cloth', 'skirt', 'tights', 'boots', 'steel', 'leather']
 
-def maiden(target=16000, H=1.9):
+def maiden(target=32000, H=1.9):
     m = src('love', target)
     V = m.vertices; X, Y, Z = V.T
     n = len(V)
@@ -159,7 +159,7 @@ def maiden(target=16000, H=1.9):
 # ---------------------------------------------------------------- Dvärgen (Hrungnir)
 DWARF_REGIONS = ['skin', 'beard', 'iron', 'brass', 'fur', 'armor', 'leather', 'gold', 'coat', 'boots', 'stone']
 
-def dwarf(target=18000, H=5.6):
+def dwarf(target=52000, H=5.6):
     m = src('boss1', target)
     V = m.vertices; X, Y, Z = V.T
     n = len(V)
@@ -264,7 +264,7 @@ HYDRA_NECKS = [
     [(0.20, 0.10, 0.20), (0.40, 0.32, 0.18), (0.49, 0.50, 0.25), (0.43, 0.66, 0.35)],
 ]
 
-def hydra(target=20000, H=7.0):
+def hydra(target=46000, H=7.0):
     m = src('ormar', target)
     V = m.vertices; X, Y, Z = V.T
     n = len(V)
@@ -308,7 +308,7 @@ def hydra(target=20000, H=7.0):
 # ---------------------------------------------------------------- Spindelgolemen (The Brass Weaver, 0.14)
 WEAVER_REGIONS = ['bronze', 'iron', 'copper', 'stone']
 
-def weaver(target=14000, H=4.6):
+def weaver(target=35000, H=4.6):
     m = src('boss4', target)
     V = m.vertices; X, Y, Z = V.T
     n = len(V)

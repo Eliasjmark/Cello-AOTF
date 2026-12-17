@@ -43,8 +43,8 @@ export class Songs {
   // ---------- flöjten i Cellos händer ----------
   buildFlute() {
     const g = new THREE.Group();
-    const wood = new THREE.MeshLambertMaterial({ color: 0xb8925a, flatShading: true });
-    const dark = new THREE.MeshLambertMaterial({ color: 0x3a2a1a });
+    const wood = new THREE.MeshStandardMaterial({ color: 0xb8925a, flatShading: true });
+    const dark = new THREE.MeshStandardMaterial({ color: 0x3a2a1a });
     const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.032, 0.5, 6), wood);
     tube.rotation.z = Math.PI / 2;
     g.add(tube);
@@ -53,7 +53,7 @@ export class Songs {
       hole.position.set(-0.05 + i * 0.07, 0.03, 0);
       g.add(hole);
     }
-    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.03, 6), new THREE.MeshLambertMaterial({ color: 0x8c2a27 }));
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.03, 6), new THREE.MeshStandardMaterial({ color: 0x8c2a27 }));
     band.rotation.z = Math.PI / 2;
     band.position.x = -0.2;
     g.add(band);
@@ -74,7 +74,7 @@ export class Songs {
       g.position.copy(def.pos);
       g.rotation.y = def.face;
       a.root.add(g);
-      const stoneMat = new THREE.MeshLambertMaterial({ color: 0x3c3e48, flatShading: true });
+      const stoneMat = new THREE.MeshStandardMaterial({ color: 0x3c3e48, flatShading: true });
       const glyphMat = new THREE.MeshBasicMaterial({ color: 0x5aa8c8 });
       const slab = new THREE.Group();
       g.add(slab);
@@ -101,7 +101,7 @@ export class Songs {
         b.position.set(-0.36 + x * 0.075, 1.0 + y * 0.075, 0.285);
         slab.add(b);
       }
-      g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.05, 0.18, 8), new THREE.MeshLambertMaterial({ color: 0x55545a, flatShading: true })));
+      g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.05, 0.18, 8), new THREE.MeshStandardMaterial({ color: 0x55545a, flatShading: true })));
       let box = null;
       if (col) {
         col.building = def.area;

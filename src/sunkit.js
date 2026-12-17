@@ -290,7 +290,7 @@ export class SunWing extends Wing {
     const tex = sandTexture().clone();
     tex.needsUpdate = true;
     tex.repeat.set((x1 - x0) / 3, (z1 - z0) / 3);
-    const mat = new THREE.MeshLambertMaterial({ map: tex, color: 0xe0c08a });
+    const mat = new THREE.MeshStandardMaterial({ map: tex, color: 0xe0c08a });
     const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, 1, z1 - z0), mat);
     this.D.add(m);
     const pit = { id, x0: this.X(x0), x1: this.X(x1), z0, z1, yLow, yHigh, bottom, inverse: !!o.inverse, glass: o.glass, level: yLow, target: yLow, m, tex, box: null };
@@ -319,14 +319,14 @@ export class SunWing extends Wing {
     const turn = new THREE.Group();
     turn.position.y = 1.9;
     g.add(turn);
-    const glass = new THREE.MeshLambertMaterial({ color: 0xcfe6f0, transparent: true, opacity: 0.35, depthWrite: false });
+    const glass = new THREE.MeshStandardMaterial({ color: 0xcfe6f0, transparent: true, opacity: 0.35, depthWrite: false });
     const bulbA = new THREE.Mesh(new THREE.ConeGeometry(0.75, 1.3, 12), glass);
     bulbA.position.y = 0.65;
     bulbA.rotation.x = Math.PI;
     const bulbB = new THREE.Mesh(new THREE.ConeGeometry(0.75, 1.3, 12), glass);
     bulbB.position.y = -0.65;
     turn.add(bulbA, bulbB);
-    const sandMat = new THREE.MeshLambertMaterial({ color: 0xe0b878 });
+    const sandMat = new THREE.MeshStandardMaterial({ color: 0xe0b878 });
     const sandA = new THREE.Mesh(new THREE.ConeGeometry(0.6, 1, 12), sandMat);
     const sandB = new THREE.Mesh(new THREE.ConeGeometry(0.6, 1, 12), sandMat);
     turn.add(sandA, sandB);

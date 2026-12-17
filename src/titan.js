@@ -1,3 +1,4 @@
+import { basalt, fissures } from './basalt.js';
 // En försvagad titan: fortfarande enorm, men förkrympt efter kriget mot gudarna.
 // Utan reliker går den inte att skada. Brutna kedjor från fängelset djupt i jorden hänger kvar.
 import * as THREE from 'three';
@@ -37,12 +38,15 @@ const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const approach = (cur, target, rate, dt) => cur + (target - cur) * (1 - Math.exp(-rate * dt));
 
 export function buildTitan(o = {}) {
-  const lam = (c) => new THREE.MeshLambertMaterial({ color: c, flatShading: true });
+  const lam = (c) => new THREE.MeshStandardMaterial({ color: c, flatShading: true });
   const M = { stone: lam(o.stone ?? 0x3a3634), dark: lam(o.dark ?? 0x24211f), crown: lam(0x5e5238), chain: lam(0x55525a) };
+  fissures(M.stone);
+  M.chain.metalness=.88;M.chain.roughness=.39;
+  M.crown.metalness=.71;M.crown.roughness=.48;
   const glow = new THREE.MeshBasicMaterial({ color: 0xffa860 });
   const eye = new THREE.MeshBasicMaterial({ color: 0xfff0c0 });
   const B = (w, h, d, m, x = 0, y = 0, z = 0) => {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+    const mesh = new THREE.Mesh(m===M.stone||m===M.dark?basalt(w,h,d):new THREE.BoxGeometry(w,h,d), m);
     mesh.position.set(x, y, z);
     return mesh;
   };
@@ -65,16 +69,36 @@ export function buildTitan(o = {}) {
   torso.add(B(3.0, 2.4, 1.8, M.stone, 0, 1.2, 0));
   torso.add(B(2.4, 0.9, 1.4, M.dark, 0, 2.5, -0.3));
   [-1, 1].forEach((s) => torso.add(B(1.2, 0.6, 1.4, M.dark, 1.5 * s, 2.25, 0)));
-  torso.add(B(0.14, 1.5, 0.05, glow, -0.5, 1.2, 0.92));
-  torso.add(B(0.12, 1.0, 0.05, glow, 0.4, 1.4, 0.92));
-  torso.add(B(1.0, 0.12, 0.05, glow, 0, 1.8, 0.92));
-  torso.add(B(0.12, 1.2, 0.05, glow, 0.2, 1.1, -0.92));
+  const heart=new THREE.Mesh(new THREE.IcosahedronGeometry(.29,1),glow);
+  heart.position.set(0,1.58,.81);
+  torso.add(heart);
+  for(const side of [-1,1]){
+    for(let i=0;i<4;i++){
+      const rib=B(1.37-i*.083,.52,.62,M.dark,(.79-.071*i)*side,2.1-i*.46,.74);
+      rib.rotation.z=side*(.29-i*.08);
+      torso.add(rib);
+    }
+    for(let i=0;i<4;i++){
+      const crag=B(.71,.91+.2*i,.79,M.stone,side*(1.46+i*.18),2.35,.32-.26*i);
+      crag.rotation.z=-side*(.5+.18*i);
+      torso.add(crag);
+    }
+  }
   const head = new THREE.Group();
   head.position.set(0, 2.6, 0.6);
   head.add(B(1.1, 1.1, 1.1, M.stone, 0, 0.3, 0));
   head.add(B(0.9, 0.35, 0.5, M.dark, 0, -0.2, 0.35));
   head.add(B(0.22, 0.12, 0.04, eye, -0.25, 0.35, 0.56));
   head.add(B(0.22, 0.12, 0.04, eye, 0.25, 0.35, 0.56));
+  for(const side of [-1,1]){
+    const brow=B(.67,.18,.32,M.dark,side*.26,.48,.51);
+    brow.rotation.z=side*.28;
+    head.add(brow);
+    head.add(B(.4,.42,.3,M.dark,side*.39,.07,.45));
+    for(let i=0;i<3;i++)head.add(B(.097,.24,.14,M.stone,side*(i+.48)*.118,-.12,.6));
+  }
+  head.add(B(.16,.42,.32,M.stone,0,.21,.56));
+  eye.color.multiplyScalar(5);
   for (let i = 0; i < 5; i++) {
     const c = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.5, 4), M.crown);
     c.position.set(-0.4 + i * 0.2, 0.98 + (i === 2 ? 0.1 : 0), -0.1);
@@ -88,7 +112,13 @@ export function buildTitan(o = {}) {
     g.add(B(1.3, 1.2, 1.3, M.dark, 0, -3.0, 0));
     g.add(B(0.08, 1.2, 0.04, glow, 0.15 * s, -1.2, 0.49));
     // Brutna kedjor från fängelset
-    for (let k = 0; k < 3; k++) g.add(B(0.18, 0.28, 0.08, M.chain, 0.4 * s, -2.6 - k * 0.3, 0.45 + (k % 2) * 0.05));
+    for(let k=0;k<6;k++){
+      const link=new THREE.Mesh(new THREE.TorusGeometry(.113,.041,6,10),M.chain);
+      link.rotation.y=k%2?1.31:.12;link.scale.y=1.38;
+      link.position.set(s*.48,-2.16-k*.238,.68);
+      g.add(link);
+    }
+    for(let i=0;i<4;i++)g.add(B(.28,.65,.39,M.stone,(i-1.5)*.29,-3.39,.39));
     torso.add(g);
     return g;
   };
@@ -434,7 +464,7 @@ export class Titan {
     m.legL.rotation.x = approach(m.legL.rotation.x, -sw, 8, dt);
     m.legR.rotation.x = approach(m.legR.rotation.x, sw, 8, dt);
     const pulse = 0.75 + Math.sin(t * 2.4) * 0.15 + (a && a.t < a.wind ? 0.25 : 0);
-    m.glow.color.setRGB(1, 0.55 * pulse + 0.1, 0.25 * pulse);
+    m.glow.color.setRGB(4, .58*pulse+.23,.052*pulse);
     m.root.position.copy(this.pos);
     m.root.rotation.y = this.facing;
     if (this.waveT >= 0) {

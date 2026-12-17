@@ -156,16 +156,16 @@ export class Effects {
     this.sparks = new Pool(scene, 0.07, new THREE.MeshBasicMaterial({
       transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false,
     }));
-    this.ash = new Pool(scene, 0.15, new THREE.MeshLambertMaterial());
+    this.ash = new Pool(scene, 0.15, new THREE.MeshStandardMaterial());
     this.trail = new SwordTrail(scene);
     this.heartGeo = heartGeometry();
-    this.heartMat = new THREE.MeshLambertMaterial({ color: 0xd8352f, emissive: 0x6a0d0b });
+    this.heartMat = new THREE.MeshStandardMaterial({ color: 0xd8352f, emissive: 0x6a0d0b });
     // Skärvor (pengarna): gröna är värda 1, blå 5 och röda 20, som rupier
     this.shardGeo = new THREE.OctahedronGeometry(0.2, 0).scale(0.75, 1.5, 0.45);
     this.shardMats = {
-      1: new THREE.MeshLambertMaterial({ color: 0x4ad06a, emissive: 0x0e4a1a, flatShading: true }),
-      5: new THREE.MeshLambertMaterial({ color: 0x4a8ae0, emissive: 0x0e2a5a, flatShading: true }),
-      20: new THREE.MeshLambertMaterial({ color: 0xe04a4a, emissive: 0x5a0e0e, flatShading: true }),
+      1: new THREE.MeshStandardMaterial({ color: 0x4ad06a, emissive: 0x0e4a1a, flatShading: true }),
+      5: new THREE.MeshStandardMaterial({ color: 0x4a8ae0, emissive: 0x0e2a5a, flatShading: true }),
+      20: new THREE.MeshStandardMaterial({ color: 0xe04a4a, emissive: 0x5a0e0e, flatShading: true }),
     };
     this.hearts = [];
     this.onPickup = null;

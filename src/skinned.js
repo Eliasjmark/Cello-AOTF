@@ -133,7 +133,7 @@ export function modelGeometry(name, palette) {
 }
 
 export function modelMaterial() {
-  return new THREE.MeshLambertMaterial({ vertexColors: true });
+  return new THREE.MeshStandardMaterial({ vertexColors: true });
 }
 
 // En SkinnedMesh med benen. Returnerar { mesh, bones: { namn: Bone }, roots: [Bone], recolor(palett) }.
@@ -189,5 +189,5 @@ export function limb(profile, color, seg = 10, sz = 1) {
   const g = new THREE.LatheGeometry(pts.reverse(), seg);
   if (sz !== 1) g.scale(1, 1, sz);
   g.computeVertexNormals();
-  return new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color }));
+  return new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color }));
 }

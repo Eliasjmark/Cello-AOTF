@@ -102,7 +102,7 @@ export function buildGalecrown(B, areas) {
     // Ringar av vind runt toppen (moln)
     for (let k = 0; k < 7; k++) {
       const ang = (k / 7) * Math.PI * 2;
-      B.deco(new THREE.Mesh(new THREE.IcosahedronGeometry(9 + (k % 3) * 3, 1), new THREE.MeshLambertMaterial({ color: 0xb8c0cc, transparent: true, opacity: 0.8, flatShading: true })), SPIRE.x + Math.cos(ang) * 16, by + 150 + (k % 2) * 6, SPIRE.z + Math.sin(ang) * 16);
+      B.deco(new THREE.Mesh(new THREE.IcosahedronGeometry(9 + (k % 3) * 3, 1), new THREE.MeshStandardMaterial({ color: 0xb8c0cc, transparent: true, opacity: 0.8, flatShading: true })), SPIRE.x + Math.cos(ang) * 16, by + 150 + (k % 2) * 6, SPIRE.z + Math.sin(ang) * 16);
     }
     // Porten: mot stenvägen
     const dx = Math.cos(toSpire + Math.PI), dz = Math.sin(toSpire + Math.PI);
@@ -254,7 +254,7 @@ export function buildGalecrown(B, areas) {
   for (const [x, z] of [[78, 8], [78, -8], [40, 30], [-14, 26], [-38, -56], [10, -20]]) {
     const px = GX + x, pz = z, py = H(px, pz);
     B.solid(place(new THREE.Mesh(cyl(0.08, 0.1, 6, 5, 1), M.wood), px, py + 3, pz));
-    const flag = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.6, 8, 1), new THREE.MeshLambertMaterial({ color: 0xb83a2a, side: THREE.DoubleSide }));
+    const flag = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.6, 8, 1), new THREE.MeshStandardMaterial({ color: 0xb83a2a, side: THREE.DoubleSide }));
     flag.geometry.translate(1.3, 0, 0);
     flag.position.set(px, py + 5.5, pz);
     B.add(flag);

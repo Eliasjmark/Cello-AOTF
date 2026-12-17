@@ -10,11 +10,13 @@ float vnoise(vec2 p){
 float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 5; i++){ v += a * vnoise(p); p = p * 2.03 + vec2(1.7, 9.2); a *= .5; } return v; }
 `;
 
-export function createSky(scene) {
+export function createSky(scene, env) {
   const reducedMotion = matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const flashScale = reducedMotion ? 0.3 : 1;
 
   const u = {
+    clearPhoto:{value:env.clear}, stormPhoto:{value:env.storm},
+    horizonFog:{value:scene.fog.color}, sunVector:{value:new THREE.Vector3()}, weather:{value:new THREE.Vector3()},
     uTime: { value: 0 },
     uFlash: { value: 0 },
     uFlashDir: { value: new THREE.Vector3(1, 0.3, 0).normalize() },
@@ -35,6 +37,8 @@ export function createSky(scene) {
       varying vec3 vDir;
       void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
     fragmentShader: /* glsl */ `
+      uniform sampler2D clearPhoto,stormPhoto;
+      uniform vec3 weather,sunVector,horizonFog;
       uniform float uTime, uFlash, uNight; uniform vec3 uFlashDir, uZenith, uHorizon, uBelow, uGlow, uGlowDir, uMoonDir;
       varying vec3 vDir;
       ${NOISE}
@@ -68,6 +72,21 @@ export function createSky(scene) {
           float fd = max(dot(d, uFlashDir), 0.);
           col += vec3(0.7, 0.76, 1.0) * uFlash * (0.2 + cloud * 0.9) * (0.3 + pow(fd, 4.) * 1.6);
         }
+        float angle=atan(d.x,-d.z)-atan(sunVector.x,-sunVector.z);
+        vec2 st=vec2(.61+angle*.159155,.51+asin(clamp(h,-1.,1.))*.31831);
+        vec3 bright=texture2D(clearPhoto,st+vec2(.0006*uTime,0.)).rgb;
+        vec3 dark=texture2D(stormPhoto,st+vec2(.0017*uTime,.018)).rgb;
+        float day=weather.x, dusk=weather.y, wet=weather.z;
+        vec3 sky=mix(bright*vec3(1.,1.17,1.35),dark*vec3(.42,.55,.72),wet);
+        float mu=max(0.,dot(d,sunVector));
+        float scatter=.035*(1.+mu*mu);
+        float mie=.0037/pow(max(.018,1.74-1.72*mu),1.5);
+        sky=sky*mix(vec3(1.),vec3(1.45,.42,.25),dusk)+vec3(.32,.54,.93)*scatter;
+        sky+=mix(vec3(1.,.88,.59),vec3(1.,.36,.055),dusk)*(1.-wet)*(mie+smoothstep(.99976,.99988,mu)*5.+.38*dusk*pow(mu,12.));
+        sky=mix(col+dark*vec3(.022,.035,.075),sky,day);
+        sky+=uFlash*(.3+dark)*vec3(.48,.62,1.);
+        col=mix(col,sky,smoothstep(-.19,.01,h));
+        col=mix(col,horizonFog,(1.-smoothstep(.0,.13,abs(h)))*.68);
         gl_FragColor = vec4(col, 1.);
         #include <colorspace_fragment>
       }`,
@@ -150,10 +169,12 @@ export function createSky(scene) {
   const WARM = { zenith: new THREE.Color(0x5a6a7c), horizon: new THREE.Color(0xc9b28a), below: new THREE.Color(0x8a7a62), glow: new THREE.Color(0xffd29a), dark: new THREE.Color(0x5a544e), mid: new THREE.Color(0x9c8e76) };
   const glowStorm = new THREE.Vector3(-0.55, 0, -0.83).normalize(), glowSun = new THREE.Vector3(0.8, 0, -0.6).normalize();
   const api = {
+    sun: u.sunVector.value,
     onBolt: null,
     boltRate: 1, // vädret: fler blixtar i åskväder, färre när det är lugnt
     // day: 0–1 dagsljus · dusk: 0–1 gryning/skymning · over: 0–1 mulet (regn och dimma)
     setEnv(day, dusk, over = 0, warm = 0) {
+      u.weather.value.set(day,dusk,over);
       const n = 1 - day;
       for (const k of ['zenith', 'horizon', 'below', 'glow']) u[`u${k[0].toUpperCase()}${k.slice(1)}`].value.copy(DAY[k]).lerp(WARM[k], warm).lerp(NIGHT[k], n);
       u.uHorizon.value.lerp(DUSK.horizon, dusk * 0.55);

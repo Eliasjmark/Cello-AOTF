@@ -2,6 +2,7 @@
 // sculptPerson() ger samma delar som buildPerson i npcs.js (root, body, hips, torso, head, armar, ben ...),
 // så att Npc-klassen kan röra dem på samma sätt. Höfterna är en "fjärrkontroll": koden flyttar en tom grupp
 // som om figuren hade de byggda figurernas långa ben, och sync() för över rörelsen till skulpturens kortare ben.
+import { portrait } from './surfaces.js';
 import * as THREE from 'three';
 import { skinnedModel, rigidModel, hasModel } from './skinned.js';
 
@@ -37,6 +38,19 @@ function palette(kind, o) {
 
 export function sculptPerson(kind, o = {}) {
   const sk = skinnedModel(kind, palette(kind, o));
+  portrait(sk.mesh.material,32);
+  // Gör lokala formändringar på en kopia, aldrig på grundmodellens delade positioner.
+  if(kind==='bybo'){
+    const id=o.id||'',seed=[...id].reduce((n,c)=>n*31+c.charCodeAt(0)|0,9);
+    const p=sk.mesh.geometry.attributes.position.clone();
+    sk.mesh.geometry.setAttribute('position',p);
+    for(let i=0;i<p.count;i++){
+      const y=p.getY(i),jaw=Math.exp(-((y-1.42)**2)*130),belly=Math.exp(-((y-.85)**2)*12);
+      p.setX(i,p.getX(i)*(1+(o.width-1||0)*belly+jaw*(seed%9)*.018));
+      p.setZ(i,p.getZ(i)*(1+belly*(.12+(seed%7)*.036)+jaw*(o.beard?.07:.01)));
+    }
+    sk.mesh.geometry.computeVertexNormals();
+  }
   const B = sk.bones;
   const root = new THREE.Group();
   const body = new THREE.Group();
@@ -54,7 +68,7 @@ export function sculptPerson(kind, o = {}) {
   const handL = B.handL ?? elbowL, handR = B.handR ?? elbowR;
   // Saker i handen (spjut, hammare, rulle) från de byggda figurerna
   let item = null;
-  const M = { metal: new THREE.MeshLambertMaterial({ color: 0x7a7880 }), wood: new THREE.MeshLambertMaterial({ color: 0x5b3f2a }) };
+  const M = { metal: new THREE.MeshStandardMaterial({ color: 0x7a7880 }), wood: new THREE.MeshStandardMaterial({ color: 0x5b3f2a }) };
   if (o.item === 'spear' && B.handR) {
     item = new THREE.Group();
     const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 2.2, 6), M.wood);
@@ -86,8 +100,9 @@ export const DWARF_PALETTE = {
 };
 
 export function sculptTitanDwarf() {
-  const mat = new THREE.MeshLambertMaterial({ vertexColors: true });
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: true });
   const sk = skinnedModel('dwarf', DWARF_PALETTE, mat);
+  portrait(mat,12);
   const B = sk.bones;
   const root = new THREE.Group();
   const body = new THREE.Group();
@@ -99,7 +114,8 @@ export function sculptTitanDwarf() {
   const hips = new THREE.Group();
   hips.position.y = TITAN_HIP;
   // Hammaren i höger hand, huvudet nedåt längs armen
-  const hamMat = new THREE.MeshLambertMaterial({ vertexColors: true });
+  const hamMat = new THREE.MeshStandardMaterial({ vertexColors: true });
+  portrait(hamMat,18);
   const hammer = rigidModel('dwarfhammer', DWARF_PALETTE, hamMat);
   B.handR.add(hammer);
   hammer.rotation.set(-1.1, Math.PI / 2, 0, 'YXZ');
@@ -110,10 +126,13 @@ export function sculptTitanDwarf() {
   for (const sx of [-1, 1]) {
     const lens = new THREE.Mesh(new THREE.CircleGeometry(0.035 * H, 16), eye);
     lens.position.set(0.075 * sx * H, (0.80 - 0.74) * H, (0.14 - 0.02) * H);
+    lens.position.z+=.105;
     lens.rotation.x = -0.15;
+    const frame=new THREE.Mesh(new THREE.TorusGeometry(.205,.033,9,24),new THREE.MeshStandardMaterial({color:0x916337,metalness:.73,roughness:.45}));
+    frame.position.copy(lens.position);frame.rotation.x=-.15;B.head.add(frame);
     B.head.add(lens);
   }
-  const M = { stone: new THREE.MeshLambertMaterial({ color: 0x5d574f, flatShading: true }), dark: new THREE.MeshLambertMaterial({ color: 0x3a352f, flatShading: true }) };
+  const M = { stone: new THREE.MeshStandardMaterial({ color: 0x5d574f, flatShading: true }), dark: new THREE.MeshStandardMaterial({ color: 0x3a352f, flatShading: true }) };
   const sync = () => {
     B.hips.position.y = hipBind + (hips.position.y - TITAN_HIP) * k;
     B.hips.rotation.copy(hips.rotation);
@@ -132,8 +151,9 @@ export const HYDRA_PALETTE = { scale: 0x2a1c38, belly: 0x8a7458, spine: 0x5a2a4a
 export const HYDRA_H = 7.0;
 
 export function sculptHydra() {
-  const mat = new THREE.MeshLambertMaterial({ vertexColors: true });
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: true });
   const sk = skinnedModel('hydra', HYDRA_PALETTE, mat);
+  portrait(mat,15);
   const B = sk.bones;
   const root = new THREE.Group();
   root.add(sk.mesh);

@@ -4,6 +4,8 @@
 //
 // Statiska föremål läggs i områdets S-grupp och slås ihop per material när området är klart.
 // Det som Cello kan stå på eller krocka med läggs även i områdets kollisionsgrupp.
+import { flameSheet } from './fire.js';
+import { prepare } from './surfaces.js';
 import * as THREE from 'three';
 import { ImprovedNoise } from 'three/addons/math/ImprovedNoise.js';
 import { createTextures, mulberry } from './textures.js';
@@ -99,17 +101,22 @@ function segDist(px, pz, ax, az, bx, bz) {
 }
 
 // 0.13: gräset vajar i vinden. Toppen av varje tuva svajar (uv.y = höjden i tuvan), olika takt på olika ställen.
-export const WIND = { time: { value: 0 }, strength: { value: 1 } };
+export const WIND = { hero: { value: new THREE.Vector3() }, time: { value: 0 }, strength: { value: 1 } };
 function windy(mat) {
   mat.onBeforeCompile = (sh) => {
+    sh.uniforms.uHero = WIND.hero;
     sh.uniforms.uWindT = WIND.time;
     sh.uniforms.uWindS = WIND.strength;
     sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nuniform float uWindT;\nuniform float uWindS;')
+      .replace('#include <common>', '#include <common>\nuniform vec3 uHero; uniform float uWindT;\nuniform float uWindS;')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
         {
           vec4 wp = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
           float k = uv.y * uv.y;
+          vec3 away=wp.xyz-uHero;
+          float closeToHero=(1.-smoothstep(.15,.83,length(away)))*k;
+          transformed.xz+=(transpose(mat3(instanceMatrix))*away).xz*closeToHero*1.35;
+          transformed.y-=closeToHero*.4;
           float ph = uWindT * 1.7 + wp.x * 0.35 + wp.z * 0.27;
           float gust = 0.6 + 0.4 * sin(uWindT * 0.45 + wp.x * 0.05);
           transformed.x += (sin(ph) * 0.13 + sin(ph * 2.3) * 0.04) * k * uWindS * gust;
@@ -124,7 +131,7 @@ export function createBuilder(scene, lights) {
   const noise = new ImprovedNoise();
   const tex = createTextures();
   const rand = mulberry(7);
-  const lam = (o) => new THREE.MeshLambertMaterial(o);
+  const lam = (o) => new THREE.MeshStandardMaterial(o);
   const M = {
     grass: lam({ map: tex.grass, vertexColors: true }),
     cliff: lam({ map: tex.cliff, flatShading: true, vertexColors: true }),
@@ -137,7 +144,7 @@ export function createBuilder(scene, lights) {
     rope: lam({ color: 0x5e4f3a }),
     iron: lam({ color: 0x45434a, flatShading: true }),
     obsidian: lam({ color: 0x1c1b23, flatShading: true }),
-    tuft: windy(lam({ map: tex.tuft, alphaTest: 0.5 })),
+    tuft: windy(lam({ map: tex.tuft, alphaTest: 0.31 })),
     mosaic: lam({ map: tex.mosaic }),
     runes: lam({ map: tex.runes }),
     char: lam({ map: tex.charred, flatShading: true }),
@@ -187,14 +194,14 @@ export function createBuilder(scene, lights) {
     furBrown: lam({ color: 0x6a4a34, flatShading: true }),
     furDark: lam({ color: 0x2a2624, flatShading: true }),
     horn: lam({ color: 0x8a8070, flatShading: true }),
-    water: new THREE.MeshLambertMaterial({ map: tex.water, transparent: true, opacity: 0.82, depthWrite: false }),
+    water: new THREE.MeshStandardMaterial({ map: tex.water, transparent: true, opacity: 0.82, depthWrite: false }),
     // 0.7: öknen och pyramiden
     sand: lam({ map: tex.sand, vertexColors: true }),
     // 0.16: norr
     snow: lam({ map: tex.snow, vertexColors: true }),
     snowFlat: lam({ map: tex.snow }),
-    ice: new THREE.MeshPhongMaterial({ map: tex.ice, color: 0xcfeaf8, specular: 0xffffff, shininess: 90, emissive: 0x0a1a24 }),
-    iceClear: new THREE.MeshPhongMaterial({ map: tex.ice, color: 0xa8d8f0, specular: 0xffffff, shininess: 110, transparent: true, opacity: 0.72, emissive: 0x0a2030 }),
+    ice: new THREE.MeshStandardMaterial({ map: tex.ice, color: 0xcfeaf8, roughness: 0.21, emissive: 0x0a1a24 }),
+    iceClear: new THREE.MeshStandardMaterial({ map: tex.ice, color: 0xa8d8f0, roughness: 0.21, transparent: true, opacity: 0.72, emissive: 0x0a2030 }),
     sandRock: lam({ map: tex.sand, color: 0xa8865a, flatShading: true }),
     sandstone: lam({ map: tex.sandstone }),
     roadStone: lam({ map: tex.sandstone, color: 0xc0a078, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
@@ -207,6 +214,7 @@ export function createBuilder(scene, lights) {
     clothWhite: lam({ color: 0xd8ccb0, side: THREE.DoubleSide, flatShading: true }),
     clothTeal: lam({ color: 0x3a7a78, side: THREE.DoubleSide, flatShading: true }),
   };
+  prepare(M);
   tex.water.wrapS = tex.water.wrapT = THREE.RepeatWrapping;
 
   const flameMat = new THREE.MeshBasicMaterial({ color: 0xff8a33, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
@@ -537,7 +545,7 @@ export function createBuilder(scene, lights) {
   // ---------- grästuvor (en instansierad mesh per område, som går att skära) ----------
   // 0.13: tre korsade plan, högre tuvor som vajar i vinden (se M.tuft)
   const tuftGeo = (() => {
-    const w = 0.42, hgt = 0.95;
+    const w = 0.59, hgt = 0.46;
     const pos = [], uv = [], idx = [];
     for (let k = 0; k < 3; k++) {
       const a = (k / 3) * Math.PI, cx = Math.cos(a) * w, cz = Math.sin(a) * w, b = pos.length / 3;
@@ -613,14 +621,15 @@ export function createBuilder(scene, lights) {
   };
 
   // ---------- eld och rök ----------
+  const livingFire=flameSheet(WIND.time);
   function makeFire(x, y, z, size = 1, lightPower = 0, smokeCount = 6, smokeHeight = 4.5) {
     const group = new THREE.Group();
     A.root.add(group);
     const f = { pos: new THREE.Vector3(x, y, z), level: 1, flames: [], smoke: [], light: null, size, smokeHeight, group, area: A.id };
-    for (let i = 0; i < 4; i++) {
-      const m = new THREE.Mesh(new THREE.ConeGeometry((0.34 - i * 0.05) * size, (1.0 - i * 0.12) * size, 5), i % 2 ? flameMat2 : flameMat);
+    for (let i = 0; i < 2; i++) {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(1.48*size,1.9*size).translate(0,.84*size,0),livingFire);
       const a = i * 1.9;
-      m.position.set(x + Math.cos(a) * 0.25 * size * (i > 0), y + 0.45 * size, z + Math.sin(a) * 0.25 * size * (i > 0));
+      m.position.set(x + Math.cos(a) * 0.25 * size * (i > 0), y, z + Math.sin(a) * 0.08 * size * (i > 0));
       group.add(m);
       f.flames.push(m);
     }
@@ -630,6 +639,7 @@ export function createBuilder(scene, lights) {
       group.add(sp);
       f.smoke.push(sp);
     }
+    if(!lightPower && A.id==='village' && size>1.3)lightPower=55;
     if (lightPower > 0) f.light = lights.add({ x, y: y + 1.2 * size, z, color: 0xff8a3a, power: lightPower, range: 14 * size });
     fires.push(f);
     A.fires.push(f);
@@ -644,13 +654,13 @@ export function createBuilder(scene, lights) {
         const s = (1 + Math.sin(t * (9 + i * 3.1) + i + f.pos.x) * 0.18) * Math.max(0.05, lv);
         m.scale.set(1 / Math.sqrt(Math.max(0.2, s)), s, 1 / Math.sqrt(Math.max(0.2, s)));
         m.visible = lv > 0.12 && !f.noFlames;
-        m.rotation.y = t * (1 + i * 0.4);
+        m.rotation.y = i*Math.PI*.5 + Math.sin(t+f.pos.x)*.2;
       });
       if (f.light) f.light.level = Math.max(f.minLight ?? 0.12, lv);
       for (const sp of f.smoke) {
         sp.userData.t = (sp.userData.t + dt * (0.22 / (f.smokeHeight / 4.5) ** 0.5)) % 1;
         const k = sp.userData.t;
-        sp.position.set(f.pos.x + Math.sin(k * 5 + f.pos.z) * 0.4 * k * f.size, f.pos.y + 0.8 * f.size + k * f.smokeHeight * f.size, f.pos.z + k * 0.9 * f.size);
+        sp.position.set(f.pos.x + k*k*f.size*WIND.strength.value*1.6 + Math.sin(k * 5 + f.pos.z) * 0.4 * k * f.size, f.pos.y + 0.8 * f.size + k * f.smokeHeight * f.size, f.pos.z + k * 0.9 * f.size);
         sp.scale.setScalar((0.6 + k * 2.4) * f.size * (f.smokeHeight > 6 ? 1.8 : 1));
         sp.material.opacity = Math.sin(k * Math.PI) * 0.5 * Math.min(1, 0.3 + lv) * (f.smokeAlpha ?? 1);
       }
@@ -731,23 +741,72 @@ export function createBuilder(scene, lights) {
   };
 
   // ---------- träd och växter ----------
+  const needles=(()=>{
+    const c=document.createElement('canvas');
+    c.width=c.height=256;
+    const ctx=c.getContext('2d'), r=mulberry(745);
+    function shoot(x,y,len,angle,depth){
+      const dx=Math.sin(angle)*len,dy=Math.cos(angle)*len;
+      ctx.strokeStyle=depth?'#454631':['#435837','#63804e','#263e35','#364d30'][Math.floor(r()*4)];
+      ctx.lineWidth=depth?2.5:1.75;
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx,y+dy);ctx.stroke();
+      if(depth)for(let k=0;k<16;k++){
+        const f=k/18;
+        shoot(x+dx*f,y+dy*f,len*(.22+.25*r())*(1.-f*.62),angle+(k%2?1:-1)*(.46+r()*.72),depth-1);
+      }
+    }
+    shoot(128,0,228,0,3);
+    const map=new THREE.CanvasTexture(c);
+    map.colorSpace=THREE.SRGBColorSpace;
+    return new THREE.MeshStandardMaterial({map,side:THREE.DoubleSide,alphaTest:.23});
+  })();
   B.pine = (x, y, z, s = 1, collide = true) => {
     const trunk = new THREE.Mesh(cyl(0.18 * s, 0.26 * s, 1.6 * s, 6, 1), M.bark);
     if (collide) solid(place(trunk, x, y + 0.8 * s, z)); else deco(trunk, x, y + 0.8 * s, z);
-    [[1.4, 1.7, 1.7], [1.1, 1.5, 2.7], [0.75, 1.3, 3.6]].forEach(([r, h, yy], i) => {
-      deco(new THREE.Mesh(new THREE.ConeGeometry(r * s, h * s, 7), i % 2 ? M.pine : M.pineDark), x, y + yy * s, z);
-    });
+    // Barrklädda grenar med olika lutning runt en smal toppstam.
+    deco(new THREE.Mesh(cyl(.025*s,.16*s,3.3*s,6,1),M.bark),x,y+3*s,z);
+    for(let i=0;i<59;i++){
+      const k=i/59, a=i*2.4+x+z, reach=(1.68-1.42*k)*s*(.78+.38*hash2(i,x));
+      const branch=new THREE.Mesh(new THREE.PlaneGeometry(reach*1.48,reach*1.39),needles);
+      branch.rotation.order='YXZ';
+      branch.rotation.set(-.65-.67*hash2(i,z),a,(hash2(x,i)-.5)*.81);
+      deco(branch,x+Math.sin(a)*reach*.43,y+(.97+3.82*k)*s,z+Math.cos(a)*reach*.43);
+    }
   };
-  // Lövträd: stam, två grenar och en rund krona av klumpar
+  // Täta småblad på korsande kvistar. Kronorna slås ihop med områdets fasta geometri.
+  const sprig=(()=>{
+    const c=document.createElement('canvas');c.width=c.height=256;
+    const ctx=c.getContext('2d'),r=mulberry(457);
+    for(let i=0;i<600;i++){
+      const a=i*2.4,x=127+Math.cos(a)*109*r()**.59,y=126+Math.sin(a)*110*r()**.56;
+      ctx.fillStyle=['#354827','#536731','#708437','#8e9845','#505c2a'][Math.floor(r()*5)];
+      ctx.beginPath();ctx.ellipse(x,y,4+5*r(),9+7*r(),a,0,Math.PI*2);ctx.fill();
+    }
+    const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;
+    return lam({map,alphaTest:.38,side:THREE.DoubleSide});
+  })();
+  const foliage=new Map([[M.leaf,sprig]]);
   B.oak = (x, y, z, s = 1, mat = M.leaf, collide = true) => {
+    if(!foliage.has(mat)){
+      const tinted=sprig.clone();
+      tinted.color.copy(mat.color).lerp(new THREE.Color(0xffffff),.57);
+      foliage.set(mat,tinted);
+    }
     const k = hash2(x, z);
     const trunk = new THREE.Mesh(cyl(0.22 * s, 0.34 * s, 2.4 * s, 7, 1), M.bark);
     if (collide) solid(place(trunk, x, y + 1.2 * s, z)); else deco(trunk, x, y + 1.2 * s, z);
     const blobs = [[0, 3.2, 0, 1.55], [0.9, 2.8, 0.3, 1.1], [-0.8, 2.9, -0.4, 1.15], [0.2, 2.7, -0.9, 1.0], [-0.3, 3.9, 0.3, 1.0]];
     blobs.forEach(([bx, by, bz, r], i) => {
-      const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r * s, 0), i === 4 ? M.leafLight : mat);
-      m.rotation.set(k * 3 + i, k * 5, i);
-      deco(m, x + bx * s, y + by * s, z + bz * s);
+      const bx0=x+bx*s,by0=y+by*s,bz0=z+bz*s;
+      const branch=new THREE.Mesh(cyl(.043*s,.14*s,s*Math.hypot(bx,by-1.6,bz),8,1),M.bark);
+      branch.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(bx,by-1.6,bz).normalize());
+      deco(branch,(bx0+x)/2,(by0+y+1.6*s)/2,(bz0+z)/2);
+      for(let j=0;j<10;j++){
+        const a=j*2.4+i*3.1+k*4,span=r*s*(1.15+.81*hash2(j,i));
+        const m=new THREE.Mesh(new THREE.PlaneGeometry(span,span),foliage.get(mat));
+        m.rotation.set(hash2(j,x)*2.1,a,a*4,'YXZ');
+        deco(m,bx0+Math.cos(a)*r*s*.47,by0+(hash2(j,i)-.5)*r*s,bz0+Math.sin(a)*r*s*.47);
+      }
     });
   };
   // Hängpil: krona som en kupol och långa hängande slingor
@@ -985,6 +1044,16 @@ export function createBuilder(scene, lights) {
     put(g, new THREE.Mesh(box(dw - 0.1, dh, 0.1, 1), M.wood), dx, 0.2 + dh / 2, d / 2 - 0.08);
     put(g, new THREE.Mesh(box(0.08, 0.08, 0.06, 1), M.iron), dx + 0.35, 0.2 + 1.05, d / 2 + 0.0);
     put(g, new THREE.Mesh(box(dw + 0.5, 0.18, 0.7, 1), M.rock), dx, 0.05, d / 2 + 0.35);
+    // Portens karmar, gångjärn, plankfogar och smidda draghandtag.
+    const front=(geo,m,lx,ly,depth)=>put(g,new THREE.Mesh(geo,m),dx+lx,.2+ly,d/2+depth);
+    for(const side of [-1,1])front(box(.13,dh+.12,.22,1),trim,side*.602,dh*.5,.035);
+    front(box(1.47,.16,.25,1),trim,0,dh+.04,.031);
+    for(let j=-2;j<=2;j++)front(box(.011,dh-.06,.02,1),M.woodDark,.183*j,dh*.5,-.029);
+    for(const iy of [.34,dh-.33]){
+      front(box(.47,.055,.038,1),M.iron,-.363,iy,.009);
+      for(const x of [-.51,-.32,-.17])front(new THREE.SphereGeometry(.021,6,4),M.iron,x,iy,.031);
+    }
+    front(new THREE.TorusGeometry(.064,.013,6,16),M.iron,.354,.994,.045);
     // Tak
     const rh = (d / 2) * Math.tan(pitch);
     const L = (d / 2 + 0.5) / Math.cos(pitch);
@@ -993,6 +1062,15 @@ export function createBuilder(scene, lights) {
       r.rotation.x = s * pitch;
       put(g, r, 0, 0.2 + h + rh - (L / 2) * Math.sin(pitch) + 0.08, s * (L / 2) * Math.cos(pitch));
     });
+    for(const side of [-1,1]){
+      const eave=.2+h+rh-L*Math.sin(pitch)+.031;
+      put(g,new THREE.Mesh(box(w+.883,.145,.154,1),trim),0,eave,side*(d/2+.5));
+      for(let i=0;i<=Math.floor(w/.53);i++){
+        const batten=new THREE.Mesh(box(.084,.145,.84,1),trim);
+        batten.rotation.x=side*pitch;
+        put(g,batten,(i/Math.floor(w/.53)-.5)*w,eave+.031,side*(d/2+.274));
+      }
+    }
     put(g, new THREE.Mesh(box(w + 0.9, 0.18, 0.24, 1), trim), 0, 0.2 + h + rh + 0.12, 0);
     // Gavlar
     const tri = new THREE.Shape();
@@ -1013,6 +1091,15 @@ export function createBuilder(scene, lights) {
       wg.position.set(lx, ly, lz);
       wg.rotation.y = face;
       g.add(wg);
+      for(const side of [-1,1]){
+        put(wg,new THREE.Mesh(box(.057,.69,.095,1),trim),side*.323,0,.056);
+        for(const y of [-.216,.216]){
+          const hinge=new THREE.Mesh(box(.252,.033,.052,1),M.iron);hinge.rotation.y=side*.5;
+          put(wg,hinge,.513*side,y,.157);
+        }
+      }
+      put(wg,new THREE.Mesh(box(.635,.037,.036,1),trim),0,.012,.048);
+      put(wg,new THREE.Mesh(box(.917,.077,.279,1),M.brick),0,-.418,.093);
       put(wg, new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.62), o.dark ? M.obsidian : M.window), 0, 0, 0.02);
       put(wg, new THREE.Mesh(box(0.74, 0.08, 0.08, 1), trim), 0, 0.34, 0.04);
       put(wg, new THREE.Mesh(box(0.74, 0.08, 0.12, 1), trim), 0, -0.34, 0.06);
@@ -1125,16 +1212,24 @@ export function createBuilder(scene, lights) {
     }
     // Kollision för stammens nedre del
     hidden(new THREE.CylinderGeometry(0.3 * s, 0.3 * s, 2.2 * s, 6), x, y + 1.1 * s, z);
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2 + hash2(x, i) * 0.3;
-      for (let k = 0; k < 2; k++) {
-        const frond = new THREE.Mesh(new THREE.BoxGeometry(0.42 * s * (1 - k * 0.3), 0.03, 1.2 * s), M.palm);
-        const r0 = 0.55 * s + k * 1.05 * s;
-        frond.position.set(px + Math.cos(a) * r0, py + 0.15 * s - k * 0.45 * s, Math.sin(a) * r0);
-        frond.rotation.set(0, -a + Math.PI / 2, 0);
-        frond.rotateX(0.25 + k * 0.6);
-        g.add(frond);
+    for(let j=0;j<15;j++){
+      const a=j*2.4,reach=(1.68+hash2(j,z))*s,lift=(.65+hash2(j,x)*1.5)*s;
+      const P=[],uv=[],I=[];
+      for(let i=0;i<23;i++){
+        const t=i/23,w=s*(.036+.29*Math.sin(t*Math.PI)**.62);
+        const point=(k,l)=>{
+          P.push(l, lift*k-2.11*s*k*k-Math.abs(l)*.65,reach*k);uv.push(k,l);
+        };
+        for(const side of [-1,1]){
+          const n=P.length/3;
+          point(t,0);point(t+.047,0);point(t+.12,w*side);point(t+.078,w*side);
+          I.push(n,n+1,n+2,n,n+2,n+3);
+        }
       }
+      const geo=new THREE.BufferGeometry();
+      geo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+      geo.setIndex(I);geo.computeVertexNormals();M.palm.side=THREE.DoubleSide;
+      const palmLeaf=new THREE.Mesh(geo,M.palm);palmLeaf.rotation.y=a;put(g,palmLeaf,px,py,0);
     }
     for (let i = 0; i < 3; i++) put(g, new THREE.Mesh(new THREE.IcosahedronGeometry(0.13 * s, 0), M.woodDark), px + Math.cos(i * 2.1) * 0.2 * s, py - 0.15 * s, Math.sin(i * 2.1) * 0.2 * s);
     return g;

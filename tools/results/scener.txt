@@ -1,0 +1,29 @@
+choice1 ['village', 'prologue', False, 'move', True, [4.6, -0.15862611186079664, 13.75], True, None]
+lyra ['village', 'free', False, 'move', True, [0, 0, -75.4], True, 'saved']
+hammer ['village', 'free', True, 'itemget', True, [0, 0, -75.4], False, 'saved']
+Relik hammer
+Relik prism
+Relik scales
+Relik sandals
+Relik trident
+Relik mask
+Val 2 1 slain
+Val 2 0 spared
+Val 3 1 pearl
+Val 3 0 freed
+Val 4 1 refused
+Val 4 0 trusted
+choice5 ['othrone', 'free', True, 'move', True, [34600, 0, 6], True, 'saved']
+taken ['othrone', 'free', True, 'move', True, [34600, 0, 6], True, 'saved']
+Val 5 1 taken
+shattered ['othrone', 'free', True, 'move', True, [34600, 0, 6], True, 'saved']
+Val 5 0 shattered
+dawn ['house', 'free', True, 'move', True, [7097.950000000001, 2.980232227667301e-09, -1.8], False, 'saved']
+ashes ['house', 'free', True, 'move', True, [7097.950000000001, 2.980232227667301e-09, -1.8], False, 'saved']
+crowned ['house', 'free', True, 'move', True, [7097.950000000001, 2.980232227667301e-09, -1.8], False, 'saved']
+Slut och val godkända
+vision-sea ['sea', 'free', True, 'move', True, [20999.8, 0.6999999880790712, -190.6], True, 'saved']
+vision-frost ['frost', 'free', True, 'move', True, [26009.4, 0.6000000238418579, 121.6], True, 'saved']
+willowmere ['willowmere', 'free', True, 'move', True, [3982, 0.5787962968808822, -5], False, 'saved']
+seren ['willowmere', 'free', True, 'move', True, [3982, 0.5787962968808822, -5], True, 'saved']
+Willowmere godkänd

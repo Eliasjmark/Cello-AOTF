@@ -545,6 +545,7 @@ export function buildNecropolis(B, areas, nec) {
       const am = new Ammit(w.D, w.V(C.x, 0, C.z), pillars, w.groundAt, { radius: 13.2 });
       w.bosses.push(am);
       am.onEvent = (ev) => {
+        if(ev==='dying') w.game.story.film.bossScene(am,'Ammit','',true);
         const g = w.game;
         am.realm = g.realm;
         if (ev === 'armored' && !w.hinted.armored) {
@@ -591,7 +592,7 @@ export function buildNecropolis(B, areas, nec) {
         w.bossFight = true;
         w.setBars('t_in', true);
         am.wake();
-        g.hud.card('Ammit', 'Devourer of hearts');
+        g.story.film.bossScene(am,'Ammit', 'Devourer of hearts');
       }
     });
     w.afterNecro = () => {

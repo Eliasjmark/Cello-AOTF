@@ -274,7 +274,7 @@ function buildCave(B, areas) {
   }
   // Taket: ett mörkt valv med droppstenar
   {
-    const roof = new THREE.Mesh(new THREE.PlaneGeometry(100, 180), new THREE.MeshLambertMaterial({ color: 0x141312, side: THREE.DoubleSide }));
+    const roof = new THREE.Mesh(new THREE.PlaneGeometry(100, 180), new THREE.MeshStandardMaterial({ color: 0x141312, side: THREE.DoubleSide }));
     roof.rotation.x = Math.PI / 2;
     roof.position.set(X0, 9.5, -14);
     B.add(roof);

@@ -26,17 +26,17 @@ export function buildFrost(B, areas) {
   a.waterFog = 0x2a4a5a;
   B.begin(a);
   B.bounds(FX - 230, FX + 230, -230, 240);
-  const mat = (c, o = {}) => new THREE.MeshLambertMaterial({ color: c, flatShading: true, ...o });
+  const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, flatShading: true, ...o });
   const FM = {
-    wood: new THREE.MeshLambertMaterial({ map: M.wood.map, color: 0x7a5a42 }),
+    wood: new THREE.MeshStandardMaterial({ map: M.wood.map, color: 0x7a5a42 }),
     woodDark: M.woodDark,
     roofSnow: mat(0xeef2f8),
     pine: mat(0x2a4a3a), snowCap: mat(0xf2f6fb),
-    giant: new THREE.MeshLambertMaterial({ map: M.ice.map, color: 0x9ab8cc, flatShading: true }),
+    giant: new THREE.MeshStandardMaterial({ map: M.ice.map, color: 0x9ab8cc, flatShading: true }),
     giantDark: mat(0x5a7088),
     tooth: mat(0xe8eef4),
     fur: M.fur, furBrown: M.furBrown,
-    rime: new THREE.MeshPhongMaterial({ color: 0xbfe8ff, emissive: 0x2a5a7a, specular: 0xffffff, shininess: 80, transparent: true, opacity: 0.85 }),
+    rime: new THREE.MeshStandardMaterial({ color: 0xbfe8ff, emissive: 0x2a5a7a, roughness: 0.21, transparent: true, opacity: 0.85 }),
     glow: new THREE.MeshBasicMaterial({ color: 0x9fe4ff }),
   };
 

@@ -3,7 +3,7 @@
 // Esc hoppar över eftertexterna.
 
 const CSS = `
-.credits { position: absolute; inset: 0; z-index: 41; overflow: hidden; background: #07060a; opacity: 0; transition: opacity 1.6s ease; pointer-events: auto; }
+.credits { position: absolute; inset: 0; z-index: 41; overflow: hidden; background: linear-gradient(90deg,rgba(3,5,10,.5),rgba(3,5,10,.82),rgba(3,5,10,.5)); opacity: 0; transition: opacity 1.6s ease; pointer-events: auto; }
 .credits.on { opacity: 1; }
 .credits-roll { position: absolute; left: 50%; top: 0; width: min(36rem, calc(100% - 32px)); transform: translate(-50%, 100vh); text-align: center; font-family: var(--font-display, Georgia, serif); color: var(--ink, #efe6d2); }
 .credits-roll h2 { margin: 0 0 .4em; font-size: clamp(1.8rem, 5vw, 2.8rem); letter-spacing: .14em; text-transform: uppercase; color: var(--gold, #d8b25a); text-shadow: 0 2px 0 #000; }

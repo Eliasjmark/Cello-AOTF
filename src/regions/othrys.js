@@ -32,11 +32,11 @@ export function buildOthrys(B, areas) {
   });
   B.begin(a);
   B.bounds(OX - 200, OX + 170, -170, 170);
-  const mat = (c, o = {}) => new THREE.MeshLambertMaterial({ color: c, flatShading: true, ...o });
+  const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, flatShading: true, ...o });
   const OM = {
-    slate: new THREE.MeshLambertMaterial({ map: M.rock.map, color: 0x8a8094, flatShading: true }),
+    slate: new THREE.MeshStandardMaterial({ map: M.rock.map, color: 0x8a8094, flatShading: true }),
     dark: mat(0x2e2834),
-    statue: new THREE.MeshLambertMaterial({ map: M.marble.map, color: 0x9a94a0 }),
+    statue: new THREE.MeshStandardMaterial({ map: M.marble.map, color: 0x9a94a0 }),
     bronze: mat(0x6a5a3a),
     vein: new THREE.MeshBasicMaterial({ color: 0xb070ff }),
     cage: mat(0x3a3440),

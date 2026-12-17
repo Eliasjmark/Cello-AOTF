@@ -67,7 +67,7 @@ export class HomeHouse {
     }
     const pot = new THREE.Mesh(new THREE.SphereGeometry(0.26, 10, 7, 0, Math.PI * 2, Math.PI * 0.25, Math.PI * 0.75), M.iron);
     this.add(pot, hx, 0.62, hz);
-    const stew = new THREE.Mesh(new THREE.CircleGeometry(0.19, 10), new THREE.MeshLambertMaterial({ color: 0x8a5a2a, emissive: 0x2a1404 }));
+    const stew = new THREE.Mesh(new THREE.CircleGeometry(0.19, 10), new THREE.MeshStandardMaterial({ color: 0x8a5a2a, emissive: 0x2a1404 }));
     stew.rotation.x = -Math.PI / 2;
     this.add(stew, hx, 0.8, hz);
     this.stew = stew;

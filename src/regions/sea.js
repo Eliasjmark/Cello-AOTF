@@ -28,18 +28,18 @@ export function buildSea(B, areas) {
   a.waterFar = 34;
   B.begin(a);
   B.bounds(SX - 260, SX + 260, -290, 260);
-  const mat = (c, o = {}) => new THREE.MeshLambertMaterial({ color: c, flatShading: true, ...o });
+  const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, flatShading: true, ...o });
   const SM = {
-    marble: new THREE.MeshLambertMaterial({ map: M.marble.map, color: 0xd8e0dc }),
-    marbleGreen: new THREE.MeshLambertMaterial({ map: M.marble.map, color: 0x8aa8a0 }),
+    marble: new THREE.MeshStandardMaterial({ map: M.marble.map, color: 0xd8e0dc }),
+    marbleGreen: new THREE.MeshStandardMaterial({ map: M.marble.map, color: 0x8aa8a0 }),
     bronze: mat(0x5a8a7a), // ärgad brons
     coralP: mat(0xd86a8a), coralO: mat(0xe0904a), coralV: mat(0x8a5ab0), coralY: mat(0xd8c060),
-    kelp: new THREE.MeshLambertMaterial({ color: 0x4a6a3a, side: THREE.DoubleSide, flatShading: true }),
-    net: new THREE.MeshLambertMaterial({ color: 0x8a7a5a, side: THREE.DoubleSide, transparent: true, opacity: 0.8 }),
-    shell: mat(0x6a6070), pearl: new THREE.MeshLambertMaterial({ color: 0x2a2838, emissive: 0x241a3a }),
-    hull: new THREE.MeshLambertMaterial({ map: M.wood.map, color: 0x6a5240 }),
-    sail: new THREE.MeshLambertMaterial({ color: 0xc8bca0, side: THREE.DoubleSide, flatShading: true }),
-    whiteStone: new THREE.MeshLambertMaterial({ map: M.marble.map, color: 0xe8e4d8 }),
+    kelp: new THREE.MeshStandardMaterial({ color: 0x4a6a3a, side: THREE.DoubleSide, flatShading: true }),
+    net: new THREE.MeshStandardMaterial({ color: 0x8a7a5a, side: THREE.DoubleSide, transparent: true, opacity: 0.8 }),
+    shell: mat(0x6a6070), pearl: new THREE.MeshStandardMaterial({ color: 0x2a2838, emissive: 0x241a3a }),
+    hull: new THREE.MeshStandardMaterial({ map: M.wood.map, color: 0x6a5240 }),
+    sail: new THREE.MeshStandardMaterial({ color: 0xc8bca0, side: THREE.DoubleSide, flatShading: true }),
+    whiteStone: new THREE.MeshStandardMaterial({ map: M.marble.map, color: 0xe8e4d8 }),
     redBand: mat(0xa83a2a),
     glass: new THREE.MeshBasicMaterial({ color: 0x5a4a30 }),
   };
@@ -143,7 +143,7 @@ export function buildSea(B, areas) {
   buoy.position.copy(BUOY);
   buoy.add(place(new THREE.Mesh(new THREE.SphereGeometry(0.6, 10, 8), SM.redBand), 0, 0.1, 0));
   buoy.add(place(new THREE.Mesh(cyl(0.05, 0.05, 1.4, 4, 1), M.woodDark), 0, 0.9, 0));
-  buoy.add(place(new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.3, 0.04), new THREE.MeshLambertMaterial({ color: 0xe8d8a0 })), 0.25, 1.4, 0));
+  buoy.add(place(new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.3, 0.04), new THREE.MeshStandardMaterial({ color: 0xe8d8a0 })), 0.25, 1.4, 0));
   B.add(buoy);
   a.buoy = { pos: BUOY, g: buoy };
 
@@ -167,7 +167,7 @@ export function buildSea(B, areas) {
     B.solid(place(new THREE.Mesh(cyl(2.4, 3.0, 14, 12, 2), SM.whiteStone), LH.x, y + 7, LH.z));
     for (const k of [0, 1, 2]) B.deco(new THREE.Mesh(new THREE.CylinderGeometry(2.55 - k * 0.15, 2.65 - k * 0.15, 1.2, 12), SM.redBand), LH.x, y + 3 + k * 4, LH.z);
     B.deco(new THREE.Mesh(new THREE.CylinderGeometry(2.8, 2.8, 0.4, 12), M.iron), LH.x, y + 14.2, LH.z);
-    const lamp = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 1.8, 10), new THREE.MeshLambertMaterial({ color: 0x5a4a30, emissive: 0x000000 }));
+    const lamp = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 1.8, 10), new THREE.MeshStandardMaterial({ color: 0x5a4a30, emissive: 0x000000 }));
     lamp.position.set(LH.x, y + 15.3, LH.z);
     B.add(lamp);
     B.deco(new THREE.Mesh(new THREE.ConeGeometry(1.9, 1.6, 10), SM.redBand), LH.x, y + 17, LH.z);

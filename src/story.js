@@ -189,7 +189,7 @@ export class Story {
     };
     this.titan.onImpact = (kind, pos) => {
       const d = pos.distanceTo(this.player.feet);
-      this.sfx.play('stomp', { vol: Math.max(0.3, 1 - d / 40) });
+      this.sfx.play('stomp', { at:pos, vol: Math.max(0.3, 1 - d / 40) });
       this.rig.shake(Math.max(0.15, 0.7 - d / 25));
       this.fx.burst('ash', pos.clone().setY(pos.y + 0.3), kind === 'slam' ? 26 : 14);
     };
@@ -299,6 +299,7 @@ export class Story {
 
   // ---------- spelets början ----------
   newGame(silent = false) {
+    this.film?.cancel();
     this.state = freshState();
     this.cinematic = false;
     this.rig.cinematic = null;
@@ -397,62 +398,12 @@ export class Story {
     P.setState('sleep');
     this.rig.cinematic = { pos: V(bed.x + 2.6, 2.5, bed.z + 3.1), look: V(bed.x, 0.75, bed.z + 0.2), speed: 0.35 };
     this.rig.snap?.(P);
-    this.crawl.start(() => this.wakeUp());
-  }
-
-  wakeUp() {
-    const P = this.player, H = this.world.interiors.house, bed = H.bed;
-    this.holdMusic('quiet', 9999);
-    // Kameran glider sakta närmare medan den svarta bakgrunden tonar bort
-    this.rig.cinematic = { pos: V(bed.x + 1.5, 1.8, bed.z + 1.6), look: V(bed.x, 0.7, bed.z - 0.1), speed: 0.7 };
-    this.after(0.9, () => this.sfx.play('huff', { vol: 0.35, rate: 0.8 }));
-    this.after(3.0, () => {
-      // BOM: något exploderar i byn
-      this.holdMusic(null);
-      this.introAlarm = true;
-      this.sfx.play('thunder', { vol: 1 });
-      this.sfx.play('slam', { vol: 0.9 });
-      this.after(0.25, () => this.sfx.play('roar', { vol: 0.45 }));
-      this.crawl.flash();
-      this.rig.shake(1);
-      this.fx.burst('ash', V(bed.x + 1.5, 3.2, bed.z + 1.5), 26);
-      this.fx.burst('ash', V(bed.x + 4.5, 3.2, bed.z + 3.0), 18);
-      // Cello far upp ur sängen
-      P.setState('move');
-      P.teleport(V(bed.x + 1.35, 0, bed.z + 0.7));
-      P.facing = Math.PI * 0.85;
-      P.vel.set(0, 3.2, 0);
-      this.sfx.play('hup', { vol: 0.8 });
-      this.rig.cinematic = { pos: V(bed.x + 3.6, 1.7, bed.z + 3.4), look: V(bed.x + 1.0, 1.1, bed.z + 0.2), speed: 2.2 };
-      this.rig.cinematic.cut = true;
-    });
-    this.after(4.3, () => {
-      this.sfx.speak('maren', 9);
-      this.hud.caption('"HELP! Somebody... please, help us!"', 3200);
-    });
-    this.after(5.6, () => {
-      // Han går fram till fönstret och tittar ut mot byn
-      this.rig.cinematic = { pos: V(H.window.x + 1.4, 1.75, H.window.z + 3.2), look: V(H.window.x, 1.6, H.window.z), speed: 0.9 };
-      P.autoWalk = { yaw: Math.atan2(H.window.x - P.feet.x, H.window.z - P.feet.z), speed: 0.45 };
-    });
-    this.after(6.7, () => { P.autoWalk = null; P.vel.set(0, P.vel.y, 0); });
-    this.after(7.0, () => {
-      this.sfx.play('roar', { vol: 0.3, rate: 0.85 });
-      this.rig.shake(0.3);
-      this.hud.caption('An orange glow flickers in the window. The scream came from Hollowbrook.', 3800);
-    });
-    this.after(10.6, () => {
-      this.rig.cinematic = null;
-      this.cinematic = false;
-      this.opening = false;
-      P.facing = Math.PI;
-      this.rig.snap(P);
-      this.hud.toast('Something is terribly wrong in Hollowbrook! Hurry outside, and follow the path north.', 5200);
-    });
+    this.film.opening();
   }
 
   // Öppningen avbryts (ett sparat spel laddas)
   stopOpening() {
+    this.film?.cancel();
     if (this.crawl.active) this.crawl.cancel();
     if (!this.opening) return;
     this.opening = false;
@@ -587,7 +538,7 @@ export class Story {
 
   save(silent = false, entry = null) {
     // På startmenyn finns inget spel att spara (byn i bakgrunden är bara en kuliss)
-    if (!this.hud.started) return false;
+    if (!this.hud.started||this.preview) return false;
     const s = this.state;
     s.bastion = this.bastion.state;
     s.pyramid = this.pyramid.state;
@@ -1073,6 +1024,11 @@ export class Story {
     const lyra = this.npcs.lyra, L = (t) => this.line(lyra, t);
     this.arriving = true;
     this.cinematic = true;
+    const p=this.player.feet.clone(), aim=p.clone().add(V(0,1.1,0));
+    this.film.play('aetheria',[{
+      length:3.1, title:'Aetheria',from:[p.clone().add(V(-3.3,1.2,-4)),p.clone().add(V(-2.2,1.55,-2.1))],
+      to:[aim,aim],lens:[54,44],enter:()=>this.sfx.play('huff',{vol:.33})
+    }],null);
     lyra.walkTo(this.player.feet.clone().add(V(0.6, 0, -1.6)), 5, () => {
       this.talk(lyra, [
         L('Maren? Lay her down here, gently.'),
@@ -1207,7 +1163,7 @@ export class Story {
     this.music?.duckFor(2.2, 0.12);
     this.fx.burst('spark', mesh.position.clone(), 16, 0xfff0b0);
     this.lights.flash(mesh.position, 0xfff0c0, 18, 6, 1.4);
-    this.after(1.25, () => {
+    const reveal = () => {
       this.grantItem(kind);
       this.read(ITEM_TEXT[kind], () => {
         this.clearShown();
@@ -1226,7 +1182,8 @@ export class Story {
           this.hud.toast(key ? `The prism lies on ${key}. Stand in the light, raise it, and lock on (Q) to aim.` : 'Press Tab and put the prism on a button. Then stand in the light, raise it, and lock on (Q) to aim.', 5600);
         }
       });
-    });
+    };
+    if(!this.film.relic(kind,reveal))this.after(1.25,reveal);
   }
 
   placeShown() {
@@ -1517,7 +1474,7 @@ export class Story {
         this.cinematic = false;
         lyra.pose = 'read';
         lyra.facing = this.lyraStoneFace;
-        this.hud.toast('More of the realm opens in the next version of the game.', 4200);
+        this.hud.toast('The old stones are quiet again.', 4200);
         this.save(true);
       });
     });
@@ -1614,7 +1571,7 @@ export class Story {
     if (hw && here === 'house') {
       const fire = this.phase === 'intro' && this.introAlarm;
       this.windowT = (this.windowT ?? 0) + dt;
-      if (fire) hw.color.setHex(0xff7a2a).multiplyScalar(0.75 + 0.25 * Math.sin(this.windowT * 7.3) * Math.sin(this.windowT * 3.1 + 1));
+      if (fire) hw.color.setHex(0xff7a2a).multiplyScalar(3.2 + 0.76 * Math.sin(this.windowT * 7.3) * Math.sin(this.windowT * 3.1 + 1));
       else hw.color.setHex(0x6a7488);
     }
 
@@ -1773,25 +1730,7 @@ export class Story {
 
   // Cello kommer fram till byns södra port: kameran visar den brinnande byn
   villageReveal() {
-    const P = this.player, W = this.world;
-    this.cinematic = true;
-    this.combat.unlock(true);
-    P.vel.set(0, 0, 0);
-    this.rig.cinematic = { pos: W.intro.vantage.clone(), look: W.intro.look.clone(), glide: true, speed: 1.4 };
-    this.holdMusic('fieldsdawn', 1);
-    this.after(0.8, () => this.hud.caption('The village is burning.', 3000));
-    this.after(2.2, () => this.titan.roar());
-    this.after(4.4, () => {
-      this.hud.caption('"Help...! Is anyone there?"', 3200);
-      this.sfx.speak('maren', 9);
-    });
-    this.after(7.4, () => {
-      this.rig.cinematic = null;
-      this.cinematic = false;
-      this.phase = 'prologue';
-      this.rig.snap(P);
-      this.hud.toast('Someone is calling for help among the burned houses.', 4200);
-    });
+    this.film.village();
   }
 
   // Ljud och musik beror på var Cello är

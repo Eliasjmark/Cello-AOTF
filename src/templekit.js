@@ -30,7 +30,7 @@ export function templeMats() {
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.magFilter = THREE.LinearFilter;
   t.anisotropy = 8;
-  const lam = (o) => new THREE.MeshLambertMaterial(o);
+  const lam = (o) => new THREE.MeshStandardMaterial(o);
   TM = {
     stone: lam({ map: t }),
     stoneDark: lam({ map: t, color: 0x6a8078 }),
@@ -413,7 +413,7 @@ function buildCrab() {
     sp.rotation.set(Math.sin(a) * 0.5, 0, -Math.cos(a) * 0.5);
     body.add(sp);
   }
-  const belly = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0xe8c8a0, flatShading: true }));
+  const belly = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xe8c8a0, flatShading: true }));
   belly.scale.set(1.9, 0.5, 1.4);
   belly.position.y = 1.35;
   body.add(belly);
@@ -718,8 +718,8 @@ export class Karkinos {
 // =====================================================================
 function buildKetos() {
   const M = templeMats();
-  const skin = new THREE.MeshLambertMaterial({ color: 0x2a5a6a, flatShading: true });
-  const belly = new THREE.MeshLambertMaterial({ color: 0x8aa8a0, flatShading: true });
+  const skin = new THREE.MeshStandardMaterial({ color: 0x2a5a6a, flatShading: true });
+  const belly = new THREE.MeshStandardMaterial({ color: 0x8aa8a0, flatShading: true });
   const root = new THREE.Group();
   const segs = [];
   const N = 18;

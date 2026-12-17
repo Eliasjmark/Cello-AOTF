@@ -388,6 +388,7 @@ export function buildMaw(B, areas, mw) {
       const th = new Thrym(w.D, w.V(0, 0, 0), w.V(0, 0, -R + 6), B.M);
       th.clearId = 'thrym';
       th.onEvent = (ev) => {
+        if(ev==='dying') w.game.story.film.bossScene(th,'Thrym','',true);
         const g = w.game;
         if (ev === 'awake') g.story.frost?.thrymWakes?.();
         if (ev === 'stuck' && !w.hinted.stuck) { w.hinted.stuck = true; g.hud.toast('Thrym smashed the shadow! His club is stuck in the ice, and his crown is in reach. Strike the crystal!', 4200); }
@@ -412,7 +413,7 @@ export function buildMaw(B, areas, mw) {
         w.bossFight = true;
         w.setBars('t_in', true);
         th.wake();
-        g.hud.card('Thrym', 'King of the frost giants, ridden by Kronos');
+        g.story.film.bossScene(th,'Thrym', 'King of the frost giants, ridden by Kronos');
       }
     });
     w.chest({ id: 'fHeart', x: 0, y: 1, z: -R + 2.5, face: 0, big: true, item: 'heart', hidden: () => !!w.state.cleared.thrym && !!w.game?.story.state.choice4 });

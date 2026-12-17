@@ -1,7 +1,8 @@
+import { Acoustics } from './acoustics.js';
 // Ljudeffekterna (Web Audio). Musiken är riktiga inspelningar (music.js).
 // 0.18: de flesta ljud är nu inspelningar ur ljudpaketet Elias skickade (sounds/sfx.json, se tools/audio/build_sfx.py).
 // Ljud utan inspelning skapas med kod, som förut. Röster i textrutorna är ett mumlande av korta röstklipp
-// (stavelser), uppspelade i varje figurs tonläge, i stil med de gamla LEGO-spelen.
+// (stavelser), uppspelade i varje figurs tonläge.
 // Röster för textrutorna: grundton, vågform och formanter (vokalfärg)
 export const VOICES = {
   maren: { f: 290, wave: 'triangle', form: [[650, 4], [1300, 5]], breath: 0.5 },
@@ -191,6 +192,7 @@ export class Sfx {
       this.fx = c.createGain();
       this.fx.gain.value = this.fxLevel ?? 1;
       this.fx.connect(this.master);
+      this.space=new Acoustics(c,this.fx);
       const white = c.createBuffer(1, c.sampleRate * 1.5, c.sampleRate);
       const w = white.getChannelData(0);
       for (let i = 0; i < w.length; i++) w[i] = Math.random() * 2 - 1;
@@ -382,7 +384,7 @@ export class Sfx {
   }
 
   // Spelar ett klipp. Returnerar källan (eller null om klippet inte finns).
-  sample(key, { vol = 1, rate = 1, delay = 0, dest = this.fx, filter = null } = {}) {
+  sample(key, { at, vol = 1, rate = 1, delay = 0, dest = this.fx, filter = null } = {}) {
     const b = this.buf?.[key];
     if (!b) return null;
     const c = this.ctx, t = c.currentTime + delay;
@@ -394,7 +396,7 @@ export class Sfx {
     let node = src;
     if (filter) { node.connect(filter); node = filter; }
     node.connect(g);
-    g.connect(dest);
+    if(!at||!this.space?.locate(at,src,g))g.connect(dest);
     src.start(t);
     return src;
   }
@@ -403,7 +405,7 @@ export class Sfx {
     const pick = (a) => a[Math.floor(Math.random() * a.length)];
     const one = (sp, extraDelay = 0) => {
       const rate = (sp.rate ?? 1) * (opt.rate ?? 1) * (1 + (Math.random() - 0.5) * 2 * (sp.jit ?? 0.03));
-      return this.sample(pick(sp.s), { vol: (sp.vol ?? 1) * v, rate, delay: (opt.delay || 0) + (sp.delay || 0) + extraDelay });
+      return this.sample(pick(sp.s), { at:opt.at, vol: (sp.vol ?? 1) * v, rate, delay: (opt.delay || 0) + (sp.delay || 0) + extraDelay });
     };
     const ok = one(spec);
     for (const a of spec.also ?? []) one(a);
@@ -526,7 +528,7 @@ export class Sfx {
       if (name === 'step' && opt.surface && STEPS_ON[opt.surface]) {
         const base = STEPS_ON[opt.surface];
         this.stepK = ((this.stepK ?? 0) + 1 + Math.floor(Math.random() * 2)) % 4;
-        if (this.sample(`${base}${this.stepK + 1}`, { vol: 0.45 * v, rate: 1 + (Math.random() - 0.5) * 0.12 })) return;
+        if (this.sample(`${base}${this.stepK + 1}`, { at:opt.at, vol: 0.45 * v, rate: 1 + (Math.random() - 0.5) * 0.12 })) return;
       }
       const spec = SAMPLES[name];
       if (spec && this.playSpec(spec, v, opt) && !spec.synth) return;

@@ -331,6 +331,7 @@ export function buildCrown(B, areas, cr) {
       kr.connect(c);
       kr.clearId = 'kronos';
       kr.onEvent = (ev, b, core) => {
+        if(ev==='dying') w.game.story.film.bossScene(kr,'Kronos','',true);
         const g = w.game;
         if (ev === 'awake') g.story.othrys?.kronosWakes?.();
         if (ev === 'core' && !w.hinted[`core${core.kind}`]) {
@@ -361,7 +362,7 @@ export function buildCrown(B, areas, cr) {
         w.bossFight = true;
         w.setBars('t_in', true);
         kr.wake();
-        g.hud.card('Kronos', 'King of the Titans, Lord of Time');
+        g.story.film.bossScene(kr,'Kronos', 'King of the Titans, Lord of Time');
       }
     });
     w.interactions.push({

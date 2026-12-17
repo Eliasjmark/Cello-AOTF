@@ -1,0 +1,21 @@
+/* Band, namnskylt och repliker. Valen använder spelets ordinarie knappar. */
+body.in-film .hud > :not(.dialog,.fade,.credits),body.in-film .bossbar,body.in-film .pause-btn,body.in-film .topright { visibility:hidden!important }
+body.in-film .bars::before,body.in-film .bars::after {height:9vh}
+#film{position:fixed;inset:0;pointer-events:none;z-index:16;color:#fff4da;background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 25%,transparent 59%,rgba(0,0,0,.72) 92%)}
+#film[hidden],.film-dialog #film-line,.film-choice #film-keys,.film-dialog #film-title{display:none}
+#film-title,#film-line{position:absolute;left:50%;transform:translateX(-50%);text-align:center;text-wrap:balance;text-shadow:0 2px 6px #000,0 1px 3px #000}
+#film-title{bottom:24%;font:600 clamp(2rem,4.6vw,4.6rem) var(--font-display);letter-spacing:.18em;color:#ffe5a7}
+#film-line,body.in-film .dialog{width:min(46rem,87vw);bottom:12vh;text-align:center}
+#film-line span,body.in-film .dialog-text{font:500 clamp(1.02rem,2.1vw,1.48rem)/1.34 var(--font-ui);text-wrap:balance;color:#fff8e9;min-height:0}
+#film-line b,body.in-film .dialog-name{display:block;position:static;background:none;color:#ffd583;font:700 clamp(.87rem,1.5vw,1.1rem) var(--font-display);letter-spacing:.21em;margin:0 auto .32em}
+body.in-film .dialog-name[hidden]{display:none}
+body.in-film .dialog{background:transparent;box-shadow:none;border:0;text-shadow:0 2px 6px #000,0 1px 3px #000;z-index:18;padding:0}
+body.in-film .dialog-next{display:none}
+body.in-film .hud:has(.dialog:not([hidden])){z-index:17}
+body.film-choice .dialog{bottom:11vh;max-height:68vh;overflow:auto}
+body.film-choice .dialog-choices{margin:1rem auto 0;width:min(34rem,100%)}
+body.film-choice .dialog-choices li{padding:.75em 1em;text-align:left;background:rgba(7,11,17,.91);color:#dadce2;border:1px solid #49515d}
+body.film-choice .dialog-choices li.sel{background:linear-gradient(90deg,#51371d,#100e12ed);border-color:#e6bc6d;color:#fff1c7}
+#film-keys{position:absolute;right:2vw;bottom:1.2vh;display:flex;gap:.9rem}
+#film-keys button{pointer-events:auto;font:500 clamp(.8rem,1.6vw,1rem) var(--font-ui);color:#e2d9c8;background:none;padding:.55em .28em;border:none;cursor:pointer;letter-spacing:.08em}
+@media(max-height:460px){#film-keys{bottom:0}#film-title{bottom:30%}#film-keys button{padding:.25em}}

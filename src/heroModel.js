@@ -48,3 +48,26 @@ export async function loadHero(url = 'models/cello-hero.bin') {
   if (!res.ok) throw new Error(`Hero model: ${res.status}`);
   return parseHero(await res.arrayBuffer());
 }
+
+// Mätpunkter i titelskulpturens egna koordinater.
+export function addEyes(mesh) {
+  const eyes=[];
+  for(const [x,y,z,angle] of [[-3.78,43.53,-2.36,-.43],[-.91,43.54,-2.46,.22]]) {
+    const eye=new THREE.Group();
+    eye.position.set(x,y,z);
+    eye.rotation.y=angle;
+    const layer=(size,h,d,offset,color)=>{
+      const part=new THREE.Mesh(new THREE.SphereGeometry(1,16,10),new THREE.MeshStandardMaterial({color,roughness:.33}));
+      part.scale.set(size,h,d);part.position.z=offset;
+      eye.add(part);
+      return part;
+    };
+    layer(.64,.26,.26,-.04,0xa18e7b);
+    layer(.225,.24,.085,.167,0x382114);
+    layer(.13,.15,.06,.218,0x110e0c);
+    const glint=layer(.045,.044,.035,.26,0xfff0cc);
+    glint.position.x=-.06;glint.position.y=.095;
+    mesh.add(eye);eyes.push(eye);
+  }
+  return eyes;
+}

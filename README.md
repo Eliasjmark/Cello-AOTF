@@ -2,7 +2,79 @@
 
 Ett 3D-äventyr i världen The Shattered Realm, flytande öar i en evig storm, byggt med [Three.js](https://threejs.org) och spelbart direkt i webbläsaren.
 
-**Version:** prototyp 0.21.3 · The Crown of Othrys (spelets final: Mount Othrys, den sista fängelsehålan, Kronos och slutet; 0.21.1: spelet står på egna ben, utan lån från andra spel)
+**Version:** prototyp 0.24 · The Crown of Othrys
+
+## Vad är nytt i 0.24
+
+Cello använder samma riggade kropp i spelet, i mellansekvenserna och på titelskärmen. Pannbandet, tunikan, bröstpansaret och den runda träskölden följer Elias design. Berättelsen, musiken, valen och sparformat v2 är oförändrade.
+
+- **Cello** har nya ögonlock, iris, bryn, öron, läppar, rörliga hårslingor, en veckad krage, axelskydd, spännen och sömmar. Träskölden har ådring, metallbeslag och ett grepp som följer vänsterhanden. Två markprov anpassar knävinklar och stövlar på små höjdskillnader vid låg fart. Spelarens kollisionskapsel är kvar.
+- **Modellen** kommer från Elias skulptur i tools/models/src/hero.ply. Verktygen skapar ett förenklat triangelnät med UV-öar, nio ben och tre kartor på 2 048 × 2 048 pixlar för färg, tangentnormaler och packad ocklusion, grovhet och metallhalt. Bakningen väger samman normaler från de sex närmaste hörnen på källskulpturen. Ett varmt kantljus imiterar ljusspridning i hud. Ansiktet delar atlas med kroppen.
+- **Detaljnivåer** väljs efter grafikprofil och kameraavstånd. Kroppen har 43 329, 24 696 eller 13 430 trianglar efter att den sammansmälta sköldarmen tagits bort. I helkroppsprovet syns totalt 80 996 trianglar på nära håll inklusive kläder, ansiktsdelar, lemmar och utrustning. Kroppen använder meshopt och KTX2. GitHub-versionen läser fem delar av samma GLB-fil parallellt. För en separat fil i terminalen kan du köra `cat models/cello.glb.part0* > cello.glb`. Ben, sköldarm och många detaljer sätts ihop i spelet. GLB-filen ensam visar därför bara en del av Cello. Modellpaketet finns som reserv.
+- **Invånarna** har nya ansiktsprofiler, iris, hår, klädesveck och munrörelser. Maren har fräknar och kopparbrunt hår. Lyra har en smalare käke och en fodrad huva. Flera andra delar fortfarande grundfigur. Modellerna från bybo, love, boss1, boss4 och ormar har fått högre triangelbudget. Källan water.ply är bevarad men används inte i detta steg.
+- **Varelser och miljö** har fått fler detaljer. Asklingarna har ojämn basalt med glödande sprickor och fäller aska. Hrungnir har nya glasögonbågar, ett slipat stenhjärta och ett mildare ljus vid entrén. Grumble har böjda horn och ragg. Flera gårdsdjur har rundare kroppar. Huset har nya karmar, gångjärn, takbjälkar och fönsterbleck. Granar, lövkronor, palmblad och gräs har fått nya former. Kallt ljus faller över kopparbanorna i Junction Hall.
+- **Kontroller** finns i [testprotokollet](TESTER.md). Kör bildprovet med `python tools/check.py http://127.0.0.1:8080/ bilder --portraits`. Kör riggprovet med `--rig`. Båda använder en tillfällig webbläsarprofil. För en egen före-jämförelse, kör `npm run build:artifact -- --v023` och använd samma bildprov med adressen `http://127.0.0.1:8080/build-0.23/` och en annan bildkatalog.
+
+### Bygg om Cellos modell
+
+Den färdiga webbversionen finns i build. För att spela lokalt räcker `npm start` följt av [den lokala adressen](http://127.0.0.1:8080/). Den som bara spelar behöver inga modellverktyg.
+
+Kör följande från projektroten för att skapa modellerna på nytt. Använd en separat Pythonmiljö och ha programmet basisu på sökvägen. Den här versionen byggdes med Basis Universal 1.16.3 och meshoptimizer 0.24. Kör projektionssteget före bakningen och använd bara den lokalt skapade mellanfilen atlas.pkl.
+
+```bash
+python -m pip install numpy scipy trimesh fast-simplification xatlas Pillow networkx
+python tools/models/project.py arbetsmapp
+python tools/models/bake.py arbetsmapp
+node tools/models/packHero.mjs arbetsmapp
+python tools/models/build_models.py
+npm run build:artifact
+```
+
+[Ateljén](src/atelier.js) laddar kroppen och växlar triangellista. [Detaljerna](src/details.js) följer skelettet. [Ansiktena](src/face.js) får sin form av djupfunktioner. [Bildprovet](tools/portraits.py) låser kamera, animation och ljus.
+
+### Material och licenser i 0.24
+
+Elias skulpturer, de bearbetade modellerna och de kodgenererade mönstren ingår i projektet. Ingen separat fri licens för Elias material har antagits. Sköldens trä är samma Rough Wood som används i världen, från Poly Haven under CC0 1.0. Se [bildkällorna](BILDSTIL.md). Inga nya externa karaktärer, röster eller musikstycken ingår.
+
+- Three.js med GLTFLoader, KTX2Loader och SkeletonUtils har [MIT-licens](lib/three/LICENSE).
+- meshoptimizer av Arseny Kapoulkine har [MIT-licens](lib/three/addons/libs/LICENSE.md). Den gäller även kodaren i tools/models.
+- Basis Universal av Binomial använder [Apache License 2.0](lib/three/addons/libs/basis/LICENSE).
+- [ktx-parse](lib/three/addons/libs/LICENSE-ktx-parse) och [zstddec](lib/three/addons/libs/LICENSE-zstddec) har MIT-licens. Zstandard har BSD-licens i den senare filen.
+
+## Vad är nytt i 0.23
+
+- Spelet klipper mellan åkningar, närbilder och miljöbilder i realtid. Tidslinjen styr objekt, repliker, musik, effekter, ljus, bildvinkel och fokus. Öppningens 16 bilder går från öarna till explosionen hemma hos Cello. Gudarna antyds med stigande ljus. Texten är hämtad från det ursprungliga bildmanuset.
+- Hollowbrook har en ny entré för titanen, med oregelbundna basaltblock och glödande sprickor. Kameran följer Maren, valet vid templet och mötet med Lyra i Aetheria. Flera av de ledade byborna har nya ansikten med blinkningar, ögonbryn och enkla munrörelser.
+- Sju bossar har namn, egna kameraparametrar och ljud vid entrén samt en sekvens vid fallet. Kameran följer deras befintliga rörelser. Alla sex reliker har en egen färg och ljudsignal. Willowmere visar Serens språng och de senare kapitlen visar Kronos över havet och isen.
+- Alla fem val väntar på spelaren. Ljuset reagerar på svaren och kronan syns när Cello väljer dess öde. De tre sluten använder de tidigare texterna och konsekvenserna i olika bildföljder. Resan fortsätter i bakgrunden under eftertexterna, innan Cello vaknar hemma.
+- Inspelade fotsteg, vattenstänk och utvalda effekter i filmscenerna använder HRTF med högst tio samtidiga källor. Fyra stereosvar för efterklang skapas med kod. Under vattnet dämpas också diskanten i dessa ljud. Inga nya externa ljud eller modeller har lagts till.
+- Tre ankomstpunkter har flyttats. Vid ranchen står Cello mitt på en sten. Hemma har han plats att gå innan han når bordet. På väg tillbaka från pyramidens topp börjar han före den smala hyllan vid sandgropen.
+- Se [testprotokollet](TESTER.md) för täckning och begränsningar. Sparformatet är fortfarande v2.
+
+### Styrning och förhandsvisning
+
+Enter går till nästa replik eller klipp. Esc hoppar över den aktiva sekvensen fram till ett eventuellt val. Där fungerar de vanliga valknapparna. Pekskärmar har knappar i det nedre bildbandet.
+
+Lägg till exempel `?scene=opening&shot=13` efter spelets webbadress för explosionen. Bildnumren börjar vid noll. Förhandsvisningen startar en separat spelsituation och avaktiverar sparning. Ta bort frågedelen och ladda om för vanligt spel.
+
+| Innehåll | Värden för scene |
+|---|---|
+| Inledning | opening, hollowbrook, maren, aetheria, lyra, willowmere |
+| Bossar | hrungnir, apophis, ammit, typhon, ketos, thrym, kronos |
+| Reliker | hammer, prism, scales, sandals, trident, mask |
+| Epiloger | dawn, ashes, crowned |
+
+För den första etappen, kör `npm run build:artifact -- --v022` och öppna `/build-0.22/` på samma server. Den hämtar kod och modellpaket ur versions/0.22 och delar ljud, bibliotek och bildmaterial med den nya versionen. Undvik att jämföra på en sparplats som du vill behålla.
+
+## Vad är nytt i 0.22
+
+- Startskärmen och spelvärlden delar nu en linjär renderingskedja med ACES Filmic, sRGB, FXAA, glöd, djupbaserad omgivningsskuggning, ljusstrålar i bildplanet och diskret filmkorn. Tuschlinjer och rörelseoskärpa är valbara. Vid brist på stöd för flyttalsbuffert används en enklare färgbuffert.
+- De tidigare Lambert- och Phong-ytorna har bytts till fysiskt baserade material. Ljusbilder, magi och gränssnitt behåller självlysande material. Två fotohimlar ger förfiltrerade reflektioner. Solvinkel, exponering, dis och våta ytor följer klockan och vädret. Skuggorna använder en följande skuggkamera. Ultra tillåter dessutom en skuggkastande punktljuskälla.
+- Nio materialpaket med bland annat normaler, grovhet och ocklusion laddas när områden behöver dem. Höjderna följer samma trianglar som tidigare. Nytt gräs böjer sig för Cello, granarna har individuella grenar och eldarna har stigande, genomskinliga lågor.
+- Båda inställningsmenyerna har Low, Medium, High och Ultra samt enskilda reglage. Automatiken väljer ett startvärde efter antal logiska kärnor och pekdon. Adaptiv upplösning kan sänka skalan under spel.
+- Kollisionsträden sparas för högst två besökta områden åt gången. Underindelningen har en djupgräns som ärvs av barnen i den lokala kopian av Octree.js. Alla trianglar finns kvar.
+- Se [bildstil och källor](BILDSTIL.md) för fotografier och material från Poly Haven (CC0 1.0). De befintliga typsnitten Cinzel och Barlow Semi Condensed levereras lokalt via Fontsource under SIL Open Font License 1.1, se licensfilerna i fonts/. Musik av Treblo och övrigt ljud är kvar. Inga nya externa röster eller karaktärsmodeller ingår.
+- Den befintliga sparfilen med format v2 används fortfarande. Verktyget tools/check.py tar jämförelsebilder och provar en äldre testfil. Kör tester i en separat webbläsarkontext.
 
 Spelet är på engelska. Kommentarerna i koden och den här filen är på svenska.
 
@@ -11,17 +83,28 @@ Spelet är på engelska. Kommentarerna i koden och den här filen är på svensk
 Spelet behöver ingen installation, bara en enkel webbserver (webbläsare tillåter inte moduler från `file://`).
 
 ```bash
-npm start            # startar en server på http://localhost:8080
+npm start            # startar en server på http://127.0.0.1:8080
 ```
 
 Alternativt: aktivera **GitHub Pages** för repot (Settings → Pages → Deploy from branch → `main` / root), så går spelet att spela på `https://<användarnamn>.github.io/<repo>/`.
 
-En fristående version (en enda HTML-fil med all kod) byggs med:
+För en separat webbversion, kör `npm run build:artifact` med Node 18 eller senare. Ingen paketinstallation behövs. Publicera hela katalogen `build/` på en webbserver. Både index.html och play.html fungerar där. Behåll relativa sökvägar. Enbart HTML-filen räcker inte längre.
+
+### Webbläsartester
+
+Starta servern med `npm start`. Kör sedan i ett eget terminalfönster med Python 3, Playwright och Chromium.
 
 ```bash
-npm install          # en gång, hämtar esbuild
-npm run build:artifact   # → build/play.html
+python -m pip install playwright
+python -m playwright install chromium
+python tools/check.py http://127.0.0.1:8080/ bilder
+python tools/check.py http://127.0.0.1:8080/ bilder --walk
+python tools/check.py http://127.0.0.1:8080/ bilder --scenes
+python tools/check.py http://127.0.0.1:8080/ bilder --bosses
+python tools/measure.py http://127.0.0.1:8080/ 120 2
 ```
+
+Jämförelsetestet styr klockan, vädret, kameran och slumpfröet samt använder testförflyttningar mellan platser. Ingångarna kontrolleras med fem lodräta strålar vardera mot statiska trianglar. Vid byn provas även den höjbara vägen. Gångprovet använder spelarens egen kollision. Mätverktyget kör den vanliga bildslingan vid hemmet i 960 × 540 med fast intern upplösning. Sista argumentet väljer grafikprofil från 0 till 3. Kontrollera vilken grafikprocessor det rapporterar.
 
 ### Bygga om modellerna
 
@@ -121,7 +204,7 @@ Nästan alla ljud är nu riktiga inspelningar ur ljudpaketet Elias skickade (*40
 - **Världen**: fotsteg efter underlaget (gräs, snö, trä, grus, sten), dörrar, lås och nycklar, kistor, krukor, vatten, tändstickor, sten som skrapar, is och glas.
 - **Jinglar**: föremål, hjärtan, sparande, vila vid elden, uppdrag (nya och klara), sånger och när Cello faller.
 
-Röstklippen ur *LEGO Star Wars: The Skywalker Saga* används inte: de är inspelningar ur ett köpt spel, och får inte läggas in i ett spel som delas. Mumlet görs i stället av röstklippen i ljudpaketet.
+Mumlet görs av röstklippen i ljudpaketet.
 
 ## 0.17.1: Cellos sköld
 
@@ -485,6 +568,11 @@ På mobil styr vänster halva av skärmen Cello och höger halva kameran; knappa
 
 | Fil | Innehåll |
 | --- | --- |
+| `src/cinema.js`, `src/sequences.js`, `src/visions.js` | Tidslinje, scener och Kronos syner |
+| `src/preview.js`, `src/film.css` | Scenval för testning och textning i bild |
+| `src/acoustics.js` | Rumsligt ljud och efterklang |
+| `src/face.js`, `src/basalt.js` | Bybornas ansikten och titanens glödande sprickor |
+| `src/surfaces.js`, `src/quality.js` | Kartor, miljöljus och delade grafikinställningar |
 | `src/main.js` | Startar allt, spelslingan, avståndsgallring av saker långt bort |
 | `src/areas.js` | Områdena: var och en har sin egen grupp, sitt kollisionsträd, ingångar och utgångar |
 | `src/build.js` | Byggverktygen alla områden använder: öar, vägar, broar, hus, ladan, träd, staket, eldar, dimma vid gränserna |

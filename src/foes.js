@@ -78,7 +78,7 @@ export function applyTiers(list) {
 }
 
 // ---------------------------------------------------------------- utseendet
-const lam = (c, extra = {}) => new THREE.MeshLambertMaterial({ color: c, flatShading: true, ...extra });
+const lam = (c, extra = {}) => new THREE.MeshStandardMaterial({ color: c, flatShading: true, ...extra });
 const MATS = {};
 const mat = (k, f) => (MATS[k] ??= f());
 const at = (mesh, x, y, z) => { mesh.position.set(x, y, z); return mesh; };
@@ -219,7 +219,7 @@ export function dressFoe(e, trait) {
     }
   } else if (trait === 'frost') {
     recolor(e, 0x7a9ab8, 0x3a5470, 0x9fe4ff, 0xe8fbff);
-    const rime = mat('rime', () => new THREE.MeshPhongMaterial({ color: 0xbfe8ff, emissive: 0x2a5a7a, shininess: 80, flatShading: true }));
+    const rime = mat('rime', () => new THREE.MeshStandardMaterial({ color: 0xbfe8ff, emissive: 0x2a5a7a, roughness: 0.21, flatShading: true }));
     // Istaggar längs ryggen, och en klubba med ett isblock
     for (let k = 0; k < 6; k++) {
       const sp = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.34 - k * 0.03, 5), rime);

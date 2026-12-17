@@ -29,8 +29,8 @@ export class SideQuests {
 
   bearModel() {
     const g = new THREE.Group();
-    const fur = new THREE.MeshLambertMaterial({ color: 0x9a6a3a, flatShading: true });
-    const dark = new THREE.MeshLambertMaterial({ color: 0x2a1a10 });
+    const fur = new THREE.MeshStandardMaterial({ color: 0x9a6a3a, flatShading: true });
+    const dark = new THREE.MeshStandardMaterial({ color: 0x2a1a10 });
     g.add(place(new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), fur), 0, 0.2, 0));
     g.add(place(new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 6), fur), 0, 0.46, 0.02));
     for (const s of [-1, 1]) {
@@ -40,19 +40,19 @@ export class SideQuests {
       g.add(place(new THREE.Mesh(new THREE.SphereGeometry(0.02, 4, 3), dark), s * 0.05, 0.5, 0.15));
     }
     // Knappen: ett rött öga av tyg (därav namnet)
-    g.add(place(new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.02, 8).rotateX(Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0xc03030 })), 0.05, 0.5, 0.15));
+    g.add(place(new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.02, 8).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xc03030 })), 0.05, 0.5, 0.15));
     g.rotation.x = -0.5;
     return g;
   }
 
   crateModel() {
     const g = new THREE.Group();
-    const wood = new THREE.MeshLambertMaterial({ color: 0x8a6a42, flatShading: true });
-    const dark = new THREE.MeshLambertMaterial({ color: 0x4a3420 });
+    const wood = new THREE.MeshStandardMaterial({ color: 0x8a6a42, flatShading: true });
+    const dark = new THREE.MeshStandardMaterial({ color: 0x4a3420 });
     g.add(place(new THREE.Mesh(box(0.9, 0.6, 0.6, 1), wood), 0, 0.3, 0));
     for (const y of [0.1, 0.5]) g.add(place(new THREE.Mesh(box(0.92, 0.06, 0.62, 1), dark), 0, y, 0));
     // Två flaskor som har rullat ut
-    const glass = new THREE.MeshLambertMaterial({ color: 0xc89a3a, transparent: true, opacity: 0.8 });
+    const glass = new THREE.MeshStandardMaterial({ color: 0xc89a3a, transparent: true, opacity: 0.8 });
     g.add(place(new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.26, 8).rotateZ(Math.PI / 2), glass), 0.7, 0.08, 0.3));
     g.add(place(new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.26, 8).rotateZ(Math.PI / 2 + 0.5), glass), 0.9, 0.08, -0.1));
     g.rotation.y = 0.5;

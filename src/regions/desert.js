@@ -376,7 +376,7 @@ export function buildDesert(B, areas) {
   const necroY = H(NECRO.x, NECRO.z);
   {
     const x = NECRO.x, z = NECRO.z, y = necroY;
-    const ND = new THREE.MeshLambertMaterial({ color: 0x23282a, flatShading: true });
+    const ND = new THREE.MeshStandardMaterial({ color: 0x23282a, flatShading: true });
     B.solid(place(new THREE.Mesh(box(9, 3.6, 7, 2), ND), x, y + 1.6, z + 1.5));
     B.solid(place(new THREE.Mesh(box(7.6, 1.2, 5.6, 2), ND), x, y + 4.0, z + 1.5));
     const dark = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 3.0), new THREE.MeshBasicMaterial({ color: 0x030505, fog: false }));

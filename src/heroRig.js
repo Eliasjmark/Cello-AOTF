@@ -1,6 +1,9 @@
 // Cello som skulptur (0.13): Elias hjältemodell med skelett, nya ben och skulpturens svärd.
 // Bygger om delarna som player.js animerar (body, hips, torso, head, armar, ben, svärd ...), så att
 // all rörelsekod fungerar som förut. Sakerna som Cello bär (hammaren, prisman, lyktan) flyttas till de nya benen.
+import { sculpture, distances } from './atelier.js';
+import { craftFace, tailor } from './details.js';
+import { portrait } from './surfaces.js';
 import * as THREE from 'three';
 import { skinnedModel, rigidModel, limb, hasModel } from './skinned.js';
 
@@ -15,7 +18,8 @@ export const heroAvailable = () => hasModel('cello') && hasModel('celloblade');
 // p: delarna från de byggda figuren (player.js buildModel). Returnerar nya delar.
 export function sculptHero(p) {
   const root = p.root;
-  const sk = skinnedModel('cello', HERO_PALETTE);
+  const sk = sculpture() || skinnedModel('cello', HERO_PALETTE);
+  if(!sk.wind)portrait(sk.mesh.material,30);
   const B = sk.bones;
   cutLeftUpperArm(sk.mesh);
   const body = new THREE.Group();
@@ -26,7 +30,7 @@ export function sculptHero(p) {
   const hips = B.hips, torso = B.torso, head = B.head;
 
   // Benen: mjuka, svarvade lår och smalben, höga läderstövlar
-  const pants = 0x4a3c30, boot = 0x5c3e26, cuff = 0x7a5634;
+  const pants = 0x4a3c30, boot = 0x42281b, cuff = 0x634028;
   const leg = (side) => {
     const g = new THREE.Group();
     g.position.set(0.1 * side, -0.02, 0);
@@ -36,7 +40,7 @@ export function sculptHero(p) {
     knee.position.y = -0.42;
     g.add(knee);
     // knät: en rund led, så att det inte blir ett glapp när benet böjs
-    knee.add(new THREE.Mesh(new THREE.SphereGeometry(0.071, 12, 8), new THREE.MeshLambertMaterial({ color: pants })));
+    knee.add(new THREE.Mesh(new THREE.SphereGeometry(0.071, 12, 8), new THREE.MeshStandardMaterial({ color: pants })));
     knee.add(limb([[0.02, 0.07], [-0.05, 0.074], [-0.12, 0.078]], pants, 14));
     knee.add(limb([[-0.09, 0.086], [-0.12, 0.092], [-0.17, 0.088], [-0.28, 0.072], [-0.36, 0.066], [-0.39, 0.066]], boot, 14));
     knee.add(limb([[-0.085, 0.094], [-0.125, 0.097]], cuff, 14));
@@ -46,7 +50,7 @@ export function sculptHero(p) {
     foot.scale.set(1.05, 1, 0.6);
     foot.position.set(0, -0.385, -0.02);
     knee.add(foot);
-    return { g, knee };
+    return { g, knee, foot };
   };
   const lL = leg(-1), lR = leg(1);
 
@@ -59,11 +63,11 @@ export function sculptHero(p) {
   blade.position.y = bladeY;
   blade.userData.solo = true;
   sword.add(blade);
-  const gripMat = new THREE.MeshLambertMaterial({ color: SWORD_PALETTE.grip });
+  const gripMat = new THREE.MeshStandardMaterial({ color: SWORD_PALETTE.grip });
   const gripMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.021, 0.2, 8), gripMat);
   gripMesh.position.y = -0.0;
   sword.add(gripMesh);
-  const pommel = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 8), new THREE.MeshLambertMaterial({ color: SWORD_PALETTE.gold }));
+  const pommel = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 8), new THREE.MeshStandardMaterial({ color: SWORD_PALETTE.gold }));
   pommel.position.y = 0.11;
   sword.add(pommel);
   const tip = new THREE.Object3D();
@@ -74,27 +78,7 @@ export function sculptHero(p) {
   jag.scale.set(0.5, 0.8, 1.1);
   sword.add(jag);
 
-  // Ögonen: skulpturen har ögonhålor men inga ögon. Små målade ögon (vitor och iris) på huvudet,
-  // på ytan i hålorna (uppmätt på skulpturen; huvudet är vridet lite åt höger). De blinkar som förut.
-  const eyes = [], lids = [];
-  const white = new THREE.MeshLambertMaterial({ color: 0xeee6d8 });
-  const irisM = new THREE.MeshLambertMaterial({ color: 0x3a2a1c });
-  // (skulpturen är speglad i X, se tools/models/hero.py)
-  for (const [x, y, z, nx] of [[0.069, 0.158, 0.079, 0.55], [0.004, 0.157, 0.103, 0.22]]) {
-    const lid = new THREE.Group();
-    lid.position.set(x, y, z);
-    lid.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(nx, 0, Math.sqrt(1 - nx * nx)));
-    const w = new THREE.Mesh(new THREE.CircleGeometry(0.0155, 16), white);
-    w.scale.set(1, 0.55, 1);
-    lid.add(w);
-    const iris = new THREE.Mesh(new THREE.CircleGeometry(0.0082, 14), irisM);
-    iris.position.set(0.001, -0.0005, 0.0008);
-    lid.add(iris);
-    head.add(lid);
-    lids.push(lid);
-    eyes.push(iris);
-  }
-
+  const {eyes,lids,hair,face}=craftFace(head,sk.mesh);
   // Sakerna Cello bär
   const move = (o, parent, x, y, z) => { o.removeFromParent(); parent.add(o); o.position.set(x, y, z); return o; };
   move(p.hammerHand, B.handR, 0, 0.02, 0).scale.setScalar(1.0);
@@ -118,7 +102,8 @@ export function sculptHero(p) {
   const scarf = [new THREE.Group(), new THREE.Group(), new THREE.Group()];
   tail.add(scarf[0]); scarf[0].add(scarf[1]); scarf[1].add(scarf[2]);
 
-  const recolor = (kind) => sk.recolor({
+  tailor(B,lL,lR,shieldArm.sh,sword);
+  const recolor = (kind) => sk.wind?sk.recolor(kind):sk.recolor({
     ...HERO_PALETTE,
     tunic: kind === 'vengeful' ? 0x2e3440 : HERO_PALETTE.tunic,
     band: kind === 'vengeful' ? 0x3a1212 : kind === 'heroic' ? 0xb8302a : HERO_PALETTE.band,
@@ -126,7 +111,9 @@ export function sculptHero(p) {
 
   return {
     ...p, root, body, hips, torso, head, tail, scarf, armL: B.armL, armR: B.armR, elbowL: B.elbowL, elbowR: B.elbowR,
-    legL: lL.g, legR: lR.g, kneeL: lL.knee, kneeR: lR.knee, skirt, sword, shield, eyes, lids,
+    footL:lL.foot,footR:lR.foot,legL: lL.g, legR: lR.g, kneeL: lL.knee, kneeR: lR.knee, skirt, sword, shield, eyes, lids,
+    detail:distances(sk,face),
+    wind:(t,s,look,state)=>{hair(t,s,look,state);sk.wind?.(t,s)},
     blade, tip, jag, bladeY, recolor, sculpt: true, skinned: sk.mesh, shieldMesh: shieldArm.sh, updateShield: shieldArm.update,
   };
 }
@@ -175,22 +162,21 @@ function cutLeftUpperArm(mesh) {
 }
 
 // Sköldens läge i skulpturen (spelets enheter, kroppens ram), mätt av tools/models/hero.py
-const SHIELD = { center: [-0.2565, 1.0111, -0.0432], normal: [-0.9843, -0.0063, -0.1764], radius: 0.3264 };
+const SHIELD = { radius: 0.3264 };
 
 function buildShieldArm(B, body, torso) {
-  const lam = (color) => new THREE.MeshLambertMaterial({ color, flatShading: false });
-  const skin = lam(HERO_PALETTE.skin), bracer = lam(HERO_PALETTE.bracer), leather = lam(HERO_PALETTE.leatherDark);
+  const lam = (color) => new THREE.MeshStandardMaterial({ color, flatShading: false });
+  const skin = lam(0xc38965), bracer = lam(HERO_PALETTE.bracer), leather = lam(HERO_PALETTE.leatherDark);
   const wood = lam(HERO_PALETTE.wood), woodDark = lam(0x5e3e24), iron = lam(HERO_PALETTE.iron), boss = lam(HERO_PALETTE.boss);
   const el = B.elbowL, hand = B.handL;
   body.updateWorldMatrix(true, true);
-  const toLocal = (arr) => el.worldToLocal(body.localToWorld(new THREE.Vector3(...arr)));
   // 0.20.1: överarmen, från axeln till armbågen: bar hud och en läderskiva på axeln (som högra armen)
   {
     const up = new THREE.Group(), elPos = el.position.clone(), ulen = elPos.length();
     up.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), elPos.clone().normalize());
     B.armL.add(up);
-    const c = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.05, ulen, 14), skin);
-    c.position.y = -ulen / 2;
+    const c = limb([[0,.062],[-.07,.066],[-.145,.058],[-.204,.061],[-.267,.051],[-ulen,.047]],0xc18a6c,22);
+    c.position.y = 0;
     up.add(c);
     const sh = new THREE.Mesh(new THREE.SphereGeometry(0.066, 14, 10), skin);
     sh.scale.set(1, 0.95, 1);
@@ -199,7 +185,7 @@ function buildShieldArm(B, body, torso) {
     pad.position.y = -0.01;
     pad.scale.set(1, 0.9, 1.05);
     up.add(pad);
-    const strap = new THREE.Mesh(new THREE.TorusGeometry(0.058, 0.011, 6, 18), leather);
+    const strap = new THREE.Mesh(new THREE.TorusGeometry(0.059, 0.008, 6, 18), leather);
     strap.rotation.x = Math.PI / 2;
     strap.position.y = -ulen * 0.42;
     up.add(strap);
@@ -223,9 +209,13 @@ function buildShieldArm(B, body, torso) {
   for (const k of [0.4, 0.62, 0.84]) seg(0.058, 0.058, len * k, len * k + 0.012, leather);
   // Handen: en knuten näve runt sköldens handtag
   const fist = new THREE.Mesh(new THREE.SphereGeometry(0.048, 12, 10), skin);
-  fist.scale.set(0.95, 1.1, 1.25);
+  fist.scale.set(0.9, 1, 1.05);
   fist.position.y = -len - 0.02;
   fore.add(fist);
+  for(let i=0;i<4;i++){
+    const finger=new THREE.Mesh(new THREE.CapsuleGeometry(.012,.036-i*.002,3,7),skin);
+    finger.rotation.z=1.48;finger.position.set(-.022,-len-.043+i*.003,.032-i*.021);fore.add(finger);
+  }
   const thumb = new THREE.Mesh(new THREE.CapsuleGeometry(0.015, 0.035, 4, 8), skin);
   thumb.position.set(0.035, -len - 0.005, 0.03);
   thumb.rotation.z = 0.6;
@@ -276,9 +266,16 @@ function buildShieldArm(B, body, torso) {
     strap.position.set(0, y, -T / 2 - 0.006);
     face.add(strap);
   }
-  // Läget: samma som skölden hade i skulpturen, räknat i underarmens ram
-  const c = toLocal(SHIELD.center);
-  const n = toLocal(SHIELD.center.map((v, i) => v + SHIELD.normal[i])).sub(c).normalize();
+  // Sköldens läge följer underarmen och handtaget vilar mot knogarna.
+  const c = handPos.clone().multiplyScalar(.82);
+  const n = new THREE.Vector3(-.91,-.06,.41).normalize();
+  c.addScaledVector(n,.084);
+  const grip=new THREE.Mesh(new THREE.CylinderGeometry(.017,.017,.19,10),leather);
+  grip.position.set(.03,-.045,-.065);face.add(grip);
+  for(const s of [-1,1]){
+    const lug=new THREE.Mesh(new THREE.BoxGeometry(.035,.024,.062),iron);
+    lug.position.set(.03,-.045+s*.094,-.044);face.add(lug);
+  }
   sh.position.copy(c);
   sh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n);
   el.add(sh);

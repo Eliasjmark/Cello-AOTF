@@ -15,7 +15,7 @@ export function mulberry(seed) {
 const clamp255 = (v) => Math.max(0, Math.min(255, Math.round(v)));
 
 // 0.13+: texturerna ritas som förut i låg upplösning, men förstoras sedan mjukt till fyra gånger storleken
-// och får ett fint korn ovanpå. Då försvinner de skarpa pixelrutorna (Minecraft-känslan) och ytorna ser
+// och får ett fint korn ovanpå. Då försvinner de skarpa pixelrutorna och ytorna ser
 // målade ut. Med upprepning (wrap) ritas kanterna så att mönstret går ihop.
 export function soften(src, { scale = 4, grain = 7, wrap = true, seed = 7 } = {}) {
   const w = src.width, h = src.height;
@@ -173,25 +173,26 @@ export function createTextures() {
   // 0.13: högre, tätare tuvor med ljusare toppar
   const tuft = (() => {
     const c = document.createElement('canvas');
-    c.width = 32;
-    c.height = 64;
+    c.width = 128;
+    c.height = 256;
     const g = c.getContext('2d');
+    g.scale(4,4);
     const r = mulberry(79);
     const cols = [[78, 98, 50], [62, 82, 42], [100, 116, 60], [54, 70, 38], [118, 120, 66]];
-    for (let i = 0; i < 16; i++) {
-      const x0 = 3 + r() * 26, xt = x0 + (r() - 0.5) * 14, yt = 2 + r() * 26;
+    for (let i = 0; i < 63; i++) {
+      const x0 = 1 + r() * 30, xt = x0 + (r() - 0.5) * 18, yt = 2 + r() * 26;
       const cc = cols[i % cols.length];
       const gr = g.createLinearGradient(0, 64, 0, yt);
       gr.addColorStop(0, `rgb(${cc[0] * 0.55 | 0},${cc[1] * 0.55 | 0},${cc[2] * 0.55 | 0})`);
       gr.addColorStop(1, `rgb(${Math.min(255, cc[0] * 1.25) | 0},${Math.min(255, cc[1] * 1.2) | 0},${cc[2]})`);
       g.fillStyle = gr;
       g.beginPath();
-      g.moveTo(x0 - 1.7, 64);
+      g.moveTo(x0 - .235, 64);
       g.quadraticCurveTo((x0 + xt) / 2 + (r() - 0.5) * 4, (64 + yt) / 2, xt, yt);
-      g.lineTo(x0 + 1.7, 64);
+      g.lineTo(x0 + .235, 64);
       g.fill();
     }
-    const t = new THREE.CanvasTexture(soften(c, { scale: 2, grain: 0, wrap: false }));
+    const t = new THREE.CanvasTexture(c);
     t.magFilter = THREE.LinearFilter;
     t.minFilter = THREE.LinearMipmapLinearFilter;
     t.colorSpace = THREE.SRGBColorSpace;

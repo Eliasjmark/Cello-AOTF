@@ -58,7 +58,19 @@ function buildAnimal(kind, M) {
   const body = new THREE.Group();
   g.add(body);
   const legs = [];
-  const B = (w, h, d, m, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); return b; };
+  // Runda muskler och hovar men behåll fotpunkterna och ledernas rotationscentrum.
+  const B=(w,h,d,m,x,y,z)=>{
+    const leg=h>3.1*w && y<=h*.53 && y>0;
+    const geo=leg?new THREE.CapsuleGeometry(w*.52,Math.max(0,h-w*1.04),3,9):new THREE.SphereGeometry(1,14,9).scale(w*.585,h*.58,d*.592);
+    const b=new THREE.Mesh(geo,m);b.position.set(x,y,z);
+    if(leg&&kind!=='chicken'){
+      const hoof=new THREE.Mesh(new THREE.SphereGeometry(1,10,6).scale(w*.6,w*.44,d*.68),M.furDark);
+      hoof.position.set(0,-h/2+w*.44,d*.128);b.add(hoof);
+      const thigh=new THREE.Mesh(new THREE.SphereGeometry(1,10,6).scale(w*.84,h*.31,d*.94),m);
+      thigh.position.set(0,h*.36,0);b.add(thigh);
+    }
+    return b;
+  };
   if (kind === 'horse') {
     // Brindle: brun med en vit bläs, lång hals, man och svans
     const coat = M.furBrown, dark = M.furDark;
@@ -133,6 +145,7 @@ function buildAnimal(kind, M) {
     const s = goat ? 0.75 : 1.25;
     body.add(B(0.5 * s, 0.45 * s, 0.95 * s, fur, 0, 0.75 * s, 0));
     const head = new THREE.Group();
+    const neck=B(.291*s,.411*s,.313*s,fur,0,.861*s,.405*s);neck.rotation.x=.59;body.add(neck);
     head.position.set(0, 0.95 * s, 0.52 * s);
     body.add(head);
     head.add(B(0.3 * s, 0.3 * s, 0.38 * s, fur, 0, 0, 0.12 * s));
@@ -143,7 +156,7 @@ function buildAnimal(kind, M) {
       horn.position.set(0.09 * sx * s, 0.2 * s, -0.02 * s);
       horn.rotation.set(goat ? -0.7 : 0, 0, sx * (goat ? 0.2 : 1.1));
       head.add(horn);
-      head.add(B(0.04 * s, 0.04 * s, 0.02 * s, M.furDark, 0.1 * sx * s, 0.05 * s, 0.31 * s));
+      head.add(B(0.04 * s, 0.04 * s, 0.02 * s, M.furDark, 0.114 * sx * s, 0.05 * s, 0.276 * s));
     }
     if (goat) head.add(B(0.06 * s, 0.14 * s, 0.05 * s, M.fur, 0, -0.2 * s, 0.24 * s));
     if (kind === 'cow') body.add(B(0.2 * s, 0.12 * s, 0.22 * s, M.white, 0, 0.5 * s, -0.12 * s));

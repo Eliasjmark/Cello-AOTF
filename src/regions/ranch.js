@@ -198,7 +198,7 @@ export function buildRanch(B, areas) {
   B.enemy(VV(38, -44), [VV(32, -46), VV(44, -42)]);
 
   a.entries = {
-    south: { pos: V3(X0, 0, 72), facing: Math.PI },
+    south: { pos: V3(X0, 0, 73.1), facing: Math.PI },
     north: { pos: V3(X0, DECK, -73), facing: 0 },
     rest: { pos: V3(fireAt.x + 1.8, H(fireAt.x + 1.8, fireAt.z + 1.5), fireAt.z + 1.5), facing: -2.4 },
   };

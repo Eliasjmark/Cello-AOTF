@@ -40,7 +40,7 @@ function noise(g, s, r, [R, G, B], k) {
 let MATS = null;
 export function necroMats() {
   if (MATS) return MATS;
-  const lam = (o) => new THREE.MeshLambertMaterial(o);
+  const lam = (o) => new THREE.MeshStandardMaterial(o);
   // Basalt: mörka huggna block med gröna fläckar av mossa
   const basalt = tex(32, 1201, (g, s, r) => {
     noise(g, s, r, [38, 42, 44], 8);
@@ -97,7 +97,7 @@ export function necroMats() {
     linen: lam({ color: 0xb8ab88, flatShading: true }), gold: lam({ color: 0xb8923a, emissive: 0x2a1c06, flatShading: true }),
     jackal: lam({ color: 0x141418, flatShading: true }),
     spiritFire: new THREE.MeshBasicMaterial({ color: 0x6af0d4 }),
-    water: new THREE.MeshLambertMaterial({ map: water, color: 0x8ad8c4, transparent: true, opacity: 0.82, depthWrite: false, emissive: 0x0a2a24 }),
+    water: new THREE.MeshStandardMaterial({ map: water, color: 0x8ad8c4, transparent: true, opacity: 0.82, depthWrite: false, emissive: 0x0a2a24 }),
     waterTex: water,
   };
   return MATS;
@@ -224,7 +224,7 @@ export class JackalWarden extends IronWarden {
 // ====================================================================
 function buildAmmit() {
   const NM = necroMats();
-  const lam = (c) => new THREE.MeshLambertMaterial({ color: c, flatShading: true });
+  const lam = (c) => new THREE.MeshStandardMaterial({ color: c, flatShading: true });
   const M = {
     croc: lam(0x2f4a36), crocDark: lam(0x1c2c22), mane: lam(0x8a6a2a), lion: lam(0xa07a3c), hippo: lam(0x5a4a4a),
     teeth: lam(0xe8e0c8), eye: new THREE.MeshBasicMaterial({ color: 0xffd040 }),

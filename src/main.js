@@ -1,4 +1,8 @@
 // Cello: Ashes of the Fallen – prototyp 0.7: öknen The Ember Wastes, The Sun-Scorched Pyramid och Ra's Shattered Prism.
+import { loadSculpture } from './atelier.js';
+import { atmosphere, streamArea, wetness } from './surfaces.js';
+import { preview } from './preview.js';
+import { Cinema } from './cinema.js';
 import * as THREE from 'three';
 import { WorldCollider } from './collide.js';
 import { buildWorld } from './world.js';
@@ -45,20 +49,28 @@ import { SunShadows, markShadows } from './shadows.js';
 const PIXEL_LINES = 360; // Retroläget: spelet ritas i ungefär så här många rader
 const FLASH = new THREE.Color(0x8d98b4);
 
-function start(saved = {}) {
+async function start(saved = {}) {
   const canvas = document.getElementById('game');
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   } catch (err) {
+    document.getElementById('loadingWorld')?.remove();
     document.getElementById('nogl').hidden = false;
     document.getElementById('start').hidden = true;
     return;
   }
   renderer.setPixelRatio(1);
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  const [env]=await Promise.all([atmosphere(renderer),loadSculpture(renderer)]);
 
   const scene = new THREE.Scene();
   const post = new Post(renderer);
+  scene.environment=env.day;
+  const settings=loadSettings();
+  post.settings=settings;
+  let adaptive=1, frames=0, frameSeconds=0;
   scene.fog = new THREE.Fog(0x323843, 34, 260);
   const fogBase = new THREE.Color(0x323843);
   const camera = new THREE.PerspectiveCamera(62, 1, 0.1, 1500);
@@ -78,7 +90,7 @@ function start(saved = {}) {
     nightFog: new THREE.Color(0x0b0e18), duskFog: new THREE.Color(0x5a3b30), fogGrey: new THREE.Color(0x6a7078), haze: new THREE.Color(0x9a7a52), snowFog: new THREE.Color(0xd4dce6),
   };
 
-  const sky = createSky(scene);
+  const sky = createSky(scene,env);
   const clock = new Clock();
   const lights = new LightPool(scene, 8);
   const world = buildWorld(scene, lights);
@@ -157,6 +169,7 @@ function start(saved = {}) {
   pots.build(collider);
   const combat = new Combat({ scene, player, enemies, rig, fx, sfx, hud, world: collider, camera });
   const story = new Story({ scene, world, player, enemies, combat, rig, hud, dialog, sfx, fx, groundAt, lights, music, clock, weather });
+  const film=story.film=new Cinema(story);
   story.chats = new Chats({ story, sfx, hud });
   // Blixten i åskväder behöver veta var Cello och fienderna är
   weather.game = {
@@ -220,6 +233,7 @@ function start(saved = {}) {
   // 0.14: krönikan (titanerna vaknar, Seren, valet efter Typhon, sidouppdragen)
   const chronicle = new Chronicle({ story, world, areas, player, hud, sfx, fx, rig, folk, inventory, combat, music });
   // 0.15: havet (Seren följer med, simlektionen, pärlorna, fyren, templet och det tredje valet)
+  story.chronicle=chronicle;
   const seaStory = new SeaStory({ story, world, areas, player, hud, sfx, fx, rig, folk, inventory, combat, music });
   // 0.16: norr (Rimeholt, renarna, fiskaren, gapet, Loke och det fjärde valet) och Lokis skugga
   const frostStory = new FrostStory({ story, world, areas, player, hud, sfx, fx, rig, folk, inventory, combat, music });
@@ -291,13 +305,15 @@ function start(saved = {}) {
     cullS.t = 0.2;
     cullS.runs++;
     const here = areas.id;
-    for (const c of culled) c.obj.visible = (!c.area || c.area === here) && c.pos.distanceToSquared(camera.position) < c.r2;
+    for (const c of culled) c.obj.visible = (!c.area || c.area === (film.other?.id||here)) && c.pos.distanceToSquared(camera.position) < c.r2;
   };
 
   // ---------- när Cello kommer till ett nytt område ----------
   // Ute under himlen: där syns dygnet och vädret (inte i hus, grottor och fängelsehålor)
   const outdoorArea = (a) => !!a && !a.indoor && !world.dungeonAt(a.id);
   areas.onActivate = (a) => {
+    a.ready=streamArea(a.root);
+    if(a.grass)a.grass.mesh.count=Math.round(a.grass.count*settings.vegetation/100);
     scene.fog.color.set(a.fog.color);
     fogBase.set(a.fog.color);
     scene.fog.near = base.near = a.fog.near;
@@ -328,7 +344,7 @@ function start(saved = {}) {
 
   // Bakom startmenyn väntar den brinnande byn (spelets första bild)
   story.newGame(true);
-  const settings = loadSettings();
+
   let pixel = saved.pixel ?? settings.pixel;
   const unlockAudio = () => {
     sfx.init();
@@ -339,7 +355,11 @@ function start(saved = {}) {
     Object.assign(settings, s);
     music.setVolume(0.75 * settings.music / 8);
     sfx.setFxLevel(settings.sound / 8);
-    if (settings.pixel !== pixel) {
+    if (areas.cur?.grass) areas.cur.grass.mesh.count=Math.round(areas.cur.grass.count*settings.vegetation/100);
+    const target=settings.scale+':'+settings.adaptive;
+    if (settings.pixel !== pixel||post.resolution!==target) {
+      post.resolution=target;
+      adaptive=1;
       pixel = settings.pixel;
       resize();
     }
@@ -348,7 +368,7 @@ function start(saved = {}) {
   addEventListener('keydown', unlockAudio);
   // Startmenyn (0.9): Cello i stormen, två sparfiler, inställningar
   const title = new TitleScreen({
-    renderer, sfx, music, input, settings, unlockAudio,
+    renderer, sfx, music, input, settings, unlockAudio, post, env,
     areaName: (id) => areas.get(id)?.name,
     onSettings: (s) => applySettings(s),
     onStart: (mode, slot) => hud.begin(false, mode, slot),
@@ -358,10 +378,10 @@ function start(saved = {}) {
     sfx, music, settings, story, hud, input,
     apply: (S) => { applySettings(S); storeSettings(S); },
     areaName: () => areas.cur?.name ?? '',
-    canPause: () => hud.started && !title.active && !story.crawl.active && !othrysStory.credits.active,
+    canPause: () => hud.started && !title.active && !story.crawl.active && !film.active && !othrysStory.credits.active,
     quit: () => location.reload(),
   });
-  input.onLockLost = () => { if (hud.started && !title.active && !inventory.open && !hud.mapOpen && !dialog.active && !songs.active) pause.show(); };
+  input.onLockLost = () => { if(film.active){film.skip();return;} if (hud.started && !title.active && !inventory.open && !hud.mapOpen && !dialog.active && !songs.active) pause.show(); };
   hud.onBegin = (mode, slot) => {
     unlockAudio();
     title.close();
@@ -371,7 +391,7 @@ function start(saved = {}) {
     story.slot = slot ?? (sv ? continueSlot() : null) ?? 1;
     if (sv) story.loadGame(sv);
     else story.newGame();
-    setLastSlot(story.slot);
+    if(!story.preview)setLastSlot(story.slot);
     rig.snap(player);
     inventory.refresh();
   };
@@ -396,7 +416,7 @@ function start(saved = {}) {
     if (typeof g === 'number' && player.feet.y > g + 0.35) return 'wood';
     return 'grass';
   };
-  player.onStep = (k) => (k < 0 ? sfx.play('heavystep', { vol: 0.8 }) : sfx.play('step', { vol: 0.5 + k * 0.5, surface: surfaceAt() }));
+  player.onStep = (k) => (k < 0 ? sfx.play('heavystep', { vol: 0.8 }) : sfx.play('step', { at:player.feet, vol: 0.5 + k * 0.5, surface: surfaceAt() }));
   player.onAttack = (i) => {
     sfx.play('swing', { vol: i === 2 ? 1.2 : 1 });
     sfx.play(i === 2 ? 'hyah' : 'hah');
@@ -441,7 +461,7 @@ function start(saved = {}) {
   player.iceLane = (p) => (areas.cur?.ices.length ? areas.cur.iceRegion(p) : null);
   player.bubbleAt = (p) => !!areas.cur?.airAt(p);
   player.onSplash = (fall) => {
-    sfx.play('splash', { vol: Math.min(1, 0.35 + fall / 14) });
+    sfx.play('splash', { at:player.feet, vol: Math.min(1, 0.35 + fall / 14) });
     const y = player.waterY ?? player.feet.y + 1;
     fx.burst('spark', player.feet.clone().setY(y + 0.05), 10 + Math.min(20, fall * 2), 0xcfeff8);
   };
@@ -563,7 +583,7 @@ function start(saved = {}) {
     const w = innerWidth, h = innerHeight;
     // Startmenyn ritas alltid i full upplösning, så att Cello syns ordentligt
     const px = pixel && !title.active;
-    const s = px ? Math.min(1, PIXEL_LINES / h) : Math.min(devicePixelRatio || 1, title.active ? 1.5 : 2);
+    const s = px ? Math.min(1, PIXEL_LINES / h) : Math.min(devicePixelRatio || 1, title.active ? 1.5 : 2)*(title.active?1:settings.scale/100*adaptive);
     renderer.setSize(Math.max(1, Math.round(w * s)), Math.max(1, Math.round(h * s)), false);
     canvas.classList.toggle('smooth', !px);
     title.resize(w, h);
@@ -709,14 +729,23 @@ function start(saved = {}) {
       return;
     }
     if (!window.__realm?.hold) update(dt, input.poll(dt));
-    post.enabled = settings.outlines !== false;
+    if(settings.adaptive&&!pixel&&dt>0){
+      frameSeconds+=dt;
+      if(++frames===90){
+        const fps=frames/frameSeconds;
+        const next=Math.min(1,Math.max(.66,adaptive+(fps<47?-.08:fps>58?.035:0)));
+        if(next!==adaptive){ adaptive=next; resize(); }
+        frames=frameSeconds=0;
+      }
+    }
     post.render(scene, camera, { pixel: pixel && !title.active });
   }
 
   // All spellogik för en bildruta (utan ritning), så att den även går att testa snabbt
   function update(dt, inp) {
     // 0.19: Esc eller P öppnar pausmenyn (om ingen annan meny är öppen; då stänger Esc den)
-    if ((inp.pausePress || (inp.cancel && !inventory.open && !hud.mapOpen && !songs.active && !dialog.active)) && hud.started) {
+    if(film.handle(inp))inp=input.empty;
+    if (!film.active && (inp.pausePress || (inp.cancel && !inventory.open && !hud.mapOpen && !songs.active && !dialog.active)) && hud.started) {
       if (hud.mapOpen) toggleMap(false);
       if (inventory.open) inventory.toggle(false);
       pause.show();
@@ -792,14 +821,18 @@ function start(saved = {}) {
         }
         shadow.update(sim, areas.id);
         goat.update(sim);
-        if (!talking && !story.shown) enemies.update(sim, world2);
+        if (!talking && !story.shown && !film.active) enemies.update(sim, world2);
         statusEffects(sim);
         combat.update(sim, pin);
         cutGrass();
         pots.update(sim, player);
         story.update(sim, blocked ? input.empty : inp);
         folk.update(sim, blocked);
-        if (dg) dg.update(sim, t, talking || !!story.shown || !!story.fade);
+        if (dg) {
+          const q=film.sequence;
+          const freeze=q?.opts.boss&&!q.opts.dying&&q.t+q.index*1.48>(['Typhon','Ketos','Kronos','Thrym'].includes(film.boss?.name)?3.45:1.9);
+          dg.update(sim,t,talking||!!story.shown||!!story.fade||!!freeze);
+        }
         inventory.update(sim);
         fx.update(sim, player);
       }
@@ -840,11 +873,18 @@ function start(saved = {}) {
         }
         if (respawn.t > 1.3) respawn = null;
       }
+      film.update(dt);
+      if(othrysStory.credits.active)film.journey(othrysStory.credits.t);
+      const viewArea=film.other||areas.cur;
+      sky.setIndoor(!!viewArea.indoor);
+      lights.area=viewArea.id;
       rig.indoor = (inDungeon() && areas.id === 'bastion' && player.feet.z < -150) || !!areas.cur?.indoor;
       sun.setEnabled(settings.shadows !== false);
-      sun.update(player.feet, !outdoorArea(areas.cur) || !!areas.cur?.indoor, 1);
+      sun.update(film.other?camera.position:player.feet, !outdoorArea(viewArea), 1);
       rig.extra = areas.id === 'fthrone' && world.maw.wingAt('fthrone')?.bossFight ? 4.5 : areas.id === 'othrone' && world.crown.wingAt('othrone')?.bossFight ? 5.5 : 0;
       rig.update(dt, blocked ? input.empty : inp, player);
+      player.model.detail?.(camera.position.distanceTo(player.feet),settings.quality);
+      film.returnCamera(dt);
       bars.update(dt, enemies.list, player, combat.lock, areas.id);
       {
         // 0.17: pollen, eldflugor, glöd eller damm i luften
@@ -853,10 +893,10 @@ function start(saved = {}) {
         motes.setKind(!a ? 'none' : !out ? (a.id.startsWith('t') && world.templeIds?.has(a.id) ? 'none' : 'dust')
           : wet || a.id === 'frost' ? 'none' : a.id === 'desert' || (a.id === 'village' && story.phase !== 'free') ? 'embers'
           : clock.isNight ? 'fireflies' : 'pollen');
-        motes.update(dt, camera.position, settings.outlines !== false);
+        motes.update(dt, camera.position, settings.quality>0);
       }
       bossBar.update(dt, combat.extra, player, story.phase === 'free' && !story.cinematic);
-      player.model.root.visible = (rig.cur > 0.95 || rig.fallLock || !!rig.cinematic) && player.visibleBlink;
+      player.model.root.visible = !film.other && (rig.cur > 0.95 || rig.fallLock || !!rig.cinematic) && player.visibleBlink;
       hud.setDungeon(inRooms()?.state ?? null);
     } else {
       // Startskärmen: kameran glider långsamt runt den brinnande byn
@@ -875,18 +915,24 @@ function start(saved = {}) {
     seaStory.update(dt);
     frostStory.update(dt);
     othrysStory.update(dt);
-    if (hud.started) barks.update(dt, player, camera);
+    if (hud.started && !film.active) barks.update(dt, player, camera);
     const flash = sky.update(dt, t, camera) * base.flash;
     applyEnv(flash);
     applyWater(dt);
     applyCold(dt);
     world.update(t, dt);
     // 0.13: gräset vajar, mer i regn och åska
+    WIND.hero.value.copy(player.feet);
     WIND.time.value = t;
     WATER.time.value = t;
     WIND.strength.value = 1 + (weather.cur?.over ?? 0) * 1.4;
     cull(dt);
-    lights.update(dt, t, hud.started ? player.feet : camera.position);
+    if(film.sequence?.name==='opening'&&film.sequence.index<6)for(const fire of world.villageFires)fire.group.visible=false;
+    lights.update(dt, t, hud.started && !rig.cinematic ? player.feet : camera.position);
+    const near=lights.lights[0];
+    near.castShadow=settings.shadows && settings.quality===3 && near.intensity>0;
+    near.shadow.mapSize.set(256,256);
+    near.shadow.normalBias=.035;
     fx.airAsh.update(dt, camera.position);
     sfx.ambience(dt, story.ambienceState());
     updateMusic(dt);
@@ -928,6 +974,8 @@ function start(saved = {}) {
     const a = areas.cur, P = player;
     const wy = a && hud.started ? a.waterAt(camera.position.x, camera.position.z) : null;
     const under = wy != null && camera.position.y < wy - 0.05;
+    post.under=under;
+    sfx.space?.update(camera,film.other||a,under);
     hud.setUnderwater(under);
     if (under) {
       scene.fog.color.set(a.waterFog ?? 0x1e5f72);
@@ -1006,10 +1054,14 @@ function start(saved = {}) {
   // Ljuset, dimman och himlen efter tid på dygnet och väder
   const _c = new THREE.Color();
   function applyEnv(flash) {
-    const out = outdoorArea(areas.cur) && hud.started;
+    const out = outdoorArea(film.other||areas.cur) && hud.started;
     const wx = weather.cur;
-    const day = out ? clock.daylight : 1, dusk = out ? clock.dusk : 0;
-    const over = out ? wx.over : 0, fog = out ? wx.fog : 0, haze = out ? wx.haze || 0 : 0;
+    const memory=film.other;
+    const storm=memory?.id==='othrys'||(memory?.id==='village'&&story.opening);
+    const alarm=areas.id==='village'&&story.phase!=='free'&&!memory;
+    const day=memory?(storm?.32:1):alarm?Math.min(clock.daylight,.38):out?clock.daylight:1;
+    const dusk=memory?(storm?.24:.44):out?clock.dusk:0;
+    const over = memory?(storm?.9:.12):alarm?.87:out ? wx.over : 0, fog = out ? wx.fog : 0, haze = out ? wx.haze || 0 : 0;
     const n = 1 - day, dim = 1 - over * 0.28;
     hemi.intensity = (base.hemi * (0.46 + 0.54 * day) * dim) + flash * 1.8;
     moon.intensity = (base.moon * (0.5 + 0.5 * day) * (1 - over * 0.4)) + flash * 1.4;
@@ -1031,6 +1083,36 @@ function start(saved = {}) {
     sky.setEnv(day, dusk, Math.max(over, fog * 0.6), warm);
     // 0.17: med skuggor kommer mer av ljuset från solen och mindre från himlen, så att skuggorna syns
     if (sun.enabled) { moon.intensity *= 1.32; hemi.intensity *= 0.84; }
+    const hour=clock.hour;
+    const elevation=Math.max(.13,Math.sin((hour-6)*Math.PI/13));
+    const angle=(hour-12)*.215;
+    if(out&&day>.06) sun.dir.set(-Math.sin(angle),elevation*1.35,-.73).normalize();
+    else sun.dir.set(-.56,.86,.46).normalize();
+    sky.sun.copy(sun.dir);
+    scene.environment=over>.55||!out||day<.23?env.grey:env.day;
+    scene.environmentIntensity=out ? (.085+.56*day)*(1-.32*over) : (base.hemi<.9?.245:.14);
+    scene.environmentRotation.y=angle;
+    wetness(out?Math.min(1,wx.rain||0):0);
+    post.exposure=out ? (areas.id==='desert'?.92:1.13)+n*.28+over*.14 : 1.36;
+    post.sun=sun.dir;
+    post.time=t;
+    post.power=out?.48*day*(1-over):0;
+    post.values.tint.copy(moon.color);
+    if(out) {
+      hemi.color.lerp(_c.set(0xa6c8ee),.69*day);
+      moon.intensity*=1.24;
+      moon.color.lerp(_c.set(0xff9a47),dusk*.82);
+      scene.fog.color.lerp(_c.set(areas.id==='desert'?0xffdda6:0x9db3c7),.53*day*(1-dusk));
+      scene.fog.color.lerp(_c.set(0xf79864),dusk*.48);
+      scene.fog.near*=.45;
+      if(areas.id==='frost'&&wx.snow>1)scene.fog.far=Math.min(scene.fog.far,55);
+    }
+    if(alarm)scene.fog.color.set(0x474153);
+    if(memory){
+      scene.fog.near=8;scene.fog.far=storm?128:250;
+      scene.fog.color.set(storm?0x4a5269:0xa5abb2);
+      moon.intensity=storm?1.42:3.34;hemi.intensity=1.36;
+    }
     // Klockan och vädret uppe till vänster
     clockT -= 1;
     if (clockT <= 0) {
@@ -1042,12 +1124,15 @@ function start(saved = {}) {
 
   // Handtag för felsökning i webbläsarens konsol
   window.__realm = {
-    player, rig, world, areas, input, hud, scene, camera, enemies, post, sun, bars, bossBar, pause, combat, fx, sfx, story, dialog, bastion, pyramid, lights, collider, renderer,
+    film, settings, applySettings, player, rig, world, areas, input, hud, scene, camera, enemies, post, sun, bars, bossBar, pause, combat, fx, sfx, story, dialog, bastion, pyramid, lights, collider, renderer,
     culled, cullS, music, pots, inventory, folk, goat, title, THREE, clock, weather, sky, songs, realm, necropolis: world.necropolis, spire: world.spire, chronicle, temple: world.temple, seaStory, maw: world.maw, frostStory, shadow, crown: world.crown, othrysStory,
     tick: (dt, inp) => update(dt, { ...input.empty, ...inp }),
   };
   // 0.17: skuggor på allt som är byggt (figurer, hus, träd, stenar, väggar) och konturer över bilden
   markShadows(scene);
+  const query=new URLSearchParams(location.search);
+  if(query.has('scene'))preview(window.__realm,query.get('scene'),Number(query.get('shot')));
+  document.getElementById('loadingWorld')?.remove();
   requestAnimationFrame(frame);
 }
 

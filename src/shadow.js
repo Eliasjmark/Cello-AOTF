@@ -10,8 +10,8 @@ function buildShadow() {
   const g = new THREE.Group();
   const dark = new THREE.MeshBasicMaterial({ color: 0x1c0f2c, transparent: true, opacity: 0.78, depthWrite: false });
   const edge = new THREE.MeshBasicMaterial({ color: 0x5a3a8a, transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending });
-  const gold = new THREE.MeshLambertMaterial({ color: 0xc9a24f, emissive: 0x3a2a08, flatShading: true });
-  const green = new THREE.MeshLambertMaterial({ color: 0x2f7a4a, emissive: 0x0a2a14, flatShading: true });
+  const gold = new THREE.MeshStandardMaterial({ color: 0xc9a24f, emissive: 0x3a2a08, flatShading: true });
+  const green = new THREE.MeshStandardMaterial({ color: 0x2f7a4a, emissive: 0x0a2a14, flatShading: true });
   const eye = new THREE.MeshBasicMaterial({ color: 0x9dff9a });
   const body = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.34, 1.0, 10), dark);
   body.position.y = 0.95;

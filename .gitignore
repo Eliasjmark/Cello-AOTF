@@ -1,3 +1,8 @@
 node_modules/
 build/
 .DS_Store
+
+build-0.22/
+__pycache__/
+*.pyc
+build-0.23/

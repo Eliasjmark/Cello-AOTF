@@ -72,7 +72,7 @@ export function spireMats() {
   const cloud = tex(32, 905, (g, s, r) => {
     noise(g, s, r, [168, 176, 190], 12);
   });
-  const lam = (o) => new THREE.MeshLambertMaterial(o);
+  const lam = (o) => new THREE.MeshStandardMaterial(o);
   MATS = {
     marble: lam({ map: marble }), flag: lam({ map: flag }), bronze: lam({ map: bronze }), feather: lam({ map: feather }),
     cloud: lam({ map: cloud }), gold: lam({ color: 0xd8b04a, emissive: 0x2a1c06 }),
@@ -208,7 +208,7 @@ function buildWeaverFallback() {
   const root = new THREE.Group();
   const body = new THREE.Group();
   root.add(body);
-  const m = new THREE.MeshLambertMaterial({ color: 0xb08040, flatShading: true });
+  const m = new THREE.MeshStandardMaterial({ color: 0xb08040, flatShading: true });
   body.add(place(new THREE.Mesh(new THREE.SphereGeometry(1.4, 10, 8), m), 0, 1.6, -0.6));
   const torso = new THREE.Group();
   torso.position.set(0, 2.4, 0.4);
@@ -231,7 +231,7 @@ function buildWeaverFallback() {
 
 function buildWeaver() {
   if (!hasModel('weaver')) return buildWeaverFallback();
-  const mat = new THREE.MeshLambertMaterial({ vertexColors: true });
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: true });
   const sk = skinnedModel('weaver', WEAVER_PALETTE, mat);
   const root = new THREE.Group();
   const body = new THREE.Group();
@@ -486,13 +486,13 @@ export class BrassWeaver {
 // =====================================================================
 function buildTyphon() {
   const M = {
-    storm: new THREE.MeshLambertMaterial({ color: 0x3a4250, flatShading: true }),
-    stormHi: new THREE.MeshLambertMaterial({ color: 0x5a6474, flatShading: true }),
-    cloud: new THREE.MeshLambertMaterial({ color: 0x8a92a0, transparent: true, opacity: 0.85, flatShading: true }),
+    storm: new THREE.MeshStandardMaterial({ color: 0x3a4250, flatShading: true }),
+    stormHi: new THREE.MeshStandardMaterial({ color: 0x5a6474, flatShading: true }),
+    cloud: new THREE.MeshStandardMaterial({ color: 0x8a92a0, transparent: true, opacity: 0.85, flatShading: true }),
     eye: new THREE.MeshBasicMaterial({ color: 0x9fe8ff }),
     rune: new THREE.MeshBasicMaterial({ color: 0x4a6a8a }),
     heart: new THREE.MeshBasicMaterial({ color: 0x3a5a7a, transparent: true, opacity: 0.95 }),
-    crown: new THREE.MeshLambertMaterial({ color: 0x2a2e36, flatShading: true }),
+    crown: new THREE.MeshStandardMaterial({ color: 0x2a2e36, flatShading: true }),
   };
   const root = new THREE.Group();
   const body = new THREE.Group();

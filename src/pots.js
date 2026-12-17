@@ -21,8 +21,8 @@ export class Pots {
     this.scene = scene;
     this.geo = potGeometry();
     this.bandGeo = new THREE.CylinderGeometry(0.335, 0.335, 0.06, 8, 1, true);
-    this.mat = new THREE.MeshLambertMaterial({ color: 0x8a5a3c, flatShading: true });
-    this.bandMat = new THREE.MeshLambertMaterial({ color: 0x4a2e22, flatShading: true, side: THREE.DoubleSide });
+    this.mat = new THREE.MeshStandardMaterial({ color: 0x8a5a3c, flatShading: true });
+    this.bandMat = new THREE.MeshStandardMaterial({ color: 0x4a2e22, flatShading: true, side: THREE.DoubleSide });
     this.mesh = null;
     this.collider = null;
     this.onBreak = null; // (kruka) – ljud och effekter kopplas i main.js
