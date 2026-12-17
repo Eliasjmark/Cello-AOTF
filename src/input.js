@@ -174,6 +174,7 @@ export class Input {
           lookX += rx * 2.6 * dt; lookY += ry * 1.7 * dt;
           const b = (i) => !!g.buttons[i]?.pressed;
           const edge = (name, now) => { const e = now && !this.padPrev[name]; this.padPrev[name] = now; return e; };
+          pad.fastSwim=b(10);
           pad.jumpHeld = b(0);
           pad.jump = edge('a', b(0));
           pad.dodge = edge('b', b(1));
@@ -221,6 +222,7 @@ export class Input {
       shield: this.mouseShield || k.has('KeyR') || pad.shield || v.shield,
       dodge: p.has('ShiftLeft') || p.has('ShiftRight') || pad.dodge || v.dodge,
       // 0.15: Shift hålls nere = dyk nedåt under vattnet
+      fastSwim: k.has('ControlLeft') || pad.fastSwim || v.diveHeld && v.jumpHeld,
       diveHeld: k.has('ShiftLeft') || k.has('ShiftRight') || !!pad.diveHeld || !!v.diveHeld,
       lock: this.clicks.lock || p.has('KeyQ') || pad.lock || v.lock,
       pausePress: p.has('KeyP'),

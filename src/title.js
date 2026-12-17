@@ -806,7 +806,7 @@ export class TitleScreen {
         <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Run</dd></div>
         <div><dt><kbd>Mouse</kbd></dt><dd>Camera</dd></div>
         <div><dt><kbd>Space</kbd></dt><dd>Jump</dd></div>
-        <div><dt><kbd>Shift</kbd></dt><dd>Roll (in water: dive)</dd></div>
+        <div><dt><kbd>Shift</kbd></dt><dd>Tap to roll, hold to sprint. Dive in water. Ctrl swims faster.</dd></div>
         <div><dt><kbd>Click</kbd></dt><dd>Sword</dd></div>
         <div><dt><kbd>Right-click</kbd></dt><dd>Shield</dd></div>
         <div><dt><kbd>Q</kbd></dt><dd>Lock on</dd></div>

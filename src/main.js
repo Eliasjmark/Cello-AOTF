@@ -9,6 +9,7 @@ import { buildWorld } from './world.js';
 import { createSky } from './sky.js';
 import { Player } from './player.js';
 import { CameraRig } from './cameraRig.js';
+import { energyDisplay } from './feel.js';
 import { Input } from './input.js';
 import { Hud } from './hud.js';
 import { Sfx } from './audio.js';
@@ -400,6 +401,8 @@ async function start(saved = {}) {
   // Ljud och effekter kopplade till Cellos händelser
   player.onJump = () => sfx.play('hup');
   player.onAutoJump = () => sfx.play('hup', { vol: 0.7 });
+  const showEnergy=energyDisplay();
+  player.onTired=()=>sfx.play('pant');
   player.onLand = (impact) => { if (impact > 6) sfx.play(player.heavy ? 'heavystep' : 'land', { vol: Math.min(1, impact / 18) }); };
   // 0.18: fotstegen låter efter underlaget (gräs, snö, trä, grus, sten)
   const surfaceAt = () => {
@@ -785,6 +788,7 @@ async function start(saved = {}) {
     }
     t += dt;
 
+    showEnergy(player,camera,!hud.started||story.cinematic||dialog.active||title.active);
     let sim = dt;
     if (fx.hitstop > 0) {
       fx.hitstop -= dt;
@@ -799,6 +803,7 @@ async function start(saved = {}) {
       if (songs.active) songs.update(dt, inp);
       const blocked = talking || story.cinematic || !!story.fade || !!respawn || songs.active;
       const pin = blocked ? input.empty : inventory.actions(inp);
+      if(blocked)player.runPressed=false;
       if (sim > 0) {
         const dg = dungeon();
         combat.extra = story.combatTargets().concat(dg ? dg.combatTargets() : []).concat(folk.combatTargets()).concat(enemies.extraTargets());

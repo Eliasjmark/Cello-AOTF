@@ -2,7 +2,11 @@
 
 Ett 3D-äventyr i världen The Shattered Realm, flytande öar i en evig storm, byggt med [Three.js](https://threejs.org) och spelbart direkt i webbläsaren.
 
-**Version:** prototyp 0.24.1 · The Crown of Othrys
+**Version:** prototyp 0.25.0 · The Crown of Othrys
+
+## Vad är nytt i 0.25.0
+
+Håll Shift eller B för sprint, tryck kort för rullning. Ringen vid Cello visar uthållighet och blir röd vid utmattning. Även blockering, väggspring och snabbsimning kostar kraft. Ctrl eller vänster spakknapp ger extra fart i vattnet. Sparformatet är oförändrat.
 
 ## Vad är nytt i 0.24.1
 

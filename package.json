@@ -1,6 +1,6 @@
 {
   "name": "the-shattered-realm",
-  "version": "0.24.1",
+  "version": "0.25.0",
   "private": true,
   "type": "module",
   "description": "Ett 3D-äventyr bland flytande öar i en evig storm, byggt med Three.js.",

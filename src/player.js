@@ -1,6 +1,7 @@
 // Cello: rörelse, hopp, svärd, sköld, undanmanöver, skada, Mjölnirs skärva och en klossfigur.
 import * as THREE from 'three';
 
+import { feel, resetEnergy, effort, spend } from './feel.js';
 import { Capsule } from 'three/addons/math/Capsule.js';
 import { buildHammer, buildTrident, ITEM_MATS } from './items.js';
 import { mergeRigid } from './geom.js';
@@ -329,6 +330,7 @@ function makeShadow() {
 export class Player {
   // world: kollisionsvärlden (WorldCollider: Octree plus rörliga lådor)
   constructor(scene, world, spawn, facing) {
+    resetEnergy(this);
     this.scene = scene;
     this.world = world;
     this.carried = null;
@@ -453,6 +455,7 @@ export class Player {
   }
 
   respawn() {
+    resetEnergy(this);
     this.drowning = false;
     this.stopSwim();
     this.breath = this.breathMax;
@@ -463,6 +466,7 @@ export class Player {
   }
 
   revive(p, facing) {
+    resetEnergy(this);
     this.drowning = false;
     this.stopSwim();
     this.breath = this.breathMax;
@@ -583,7 +587,7 @@ export class Player {
     const dx = from.x - this.feet.x, dz = from.z - this.feet.z;
     const len = Math.hypot(dx, dz) || 1;
     const ang = Math.abs(wrap(Math.atan2(dx, dz) - this.facing));
-    if (this.shielding && ang < 1.3 && !opt.unblockable) {
+    if (this.shielding && ang < 1.3 && !opt.unblockable && spend(this,feel.block*Math.min(2,dmg),true)) {
       this.vel.x = (-dx / len) * 4.5;
       this.vel.z = (-dz / len) * 4.5;
       this.blockT = 0.25;
@@ -665,7 +669,7 @@ export class Player {
     this.coyote = this.grounded ? COYOTE : Math.max(0, this.coyote - dt);
     this.jumpBuf = input.jump ? JUMP_BUFFER : Math.max(0, this.jumpBuf - dt);
     this.attackBuf = input.attack ? 0.25 : Math.max(0, this.attackBuf - dt);
-    this.dodgeBuf = input.dodge ? 0.15 : Math.max(0, this.dodgeBuf - dt);
+    this.dodgeBuf = effort(this,input,dt) ? 0.15 : Math.max(0, this.dodgeBuf - dt);
     this.slamBuf = input.slam ? 0.2 : Math.max(0, this.slamBuf - dt);
     if (input.heavy && this.hasHammer && !this.carried && !this.mount && (this.state === 'move' || this.state === 'attack')) {
       this.heavy = !this.heavy;
@@ -724,7 +728,7 @@ export class Player {
         // 0.15: simning. Shift dyker, Space vid en kant klättrar upp, under vattnet: Space upp och Shift ned
         if (this.swimming) {
           this.shielding = false;
-          const sp = this.swim.mode === 'dive' ? DIVE_SPEED : this.swift ? SWIM_SPEED_SWIFT : SWIM_SPEED;
+          const sp = this.sprinting ? SWIM_SPEED_SWIFT : this.swim.mode === 'dive' ? DIVE_SPEED : this.swift ? SWIM_SPEED_SWIFT : SWIM_SPEED;
           tvx = this.wish.x * sp * mag;
           tvz = this.wish.z * sp * mag;
           accel = SWIM_ACCEL;
@@ -784,7 +788,7 @@ export class Player {
         const heavySpeed = this.gloves ? HEAVY_SPEED_GLOVES : HEAVY_SPEED;
         const speed = carrying ? 3.6 : this.heavy ? Math.min(heavySpeed, this.shielding ? SHIELD_SPEED : heavySpeed)
           : this.prismUp ? PRISM_SPEED : this.shielding ? SHIELD_SPEED : this.lockTarget ? LOCK_SPEED : input.walk ? WALK_SPEED
-          : this.swift ? SWIFT_SPEED : RUN_SPEED;
+          : this.swift ? SWIFT_SPEED : this.sprinting ? feel.sprint : this.exhausted ? 4.5 : RUN_SPEED;
         // 0.17: en Rimelings slag gör Cello långsam en stund
         const chill = this.slowT > 0 ? 0.58 : 1;
         tvx = this.wish.x * speed * mag * chill;
@@ -977,6 +981,8 @@ export class Player {
   }
 
   startDodge(mag) {
+    this.dodgeBuf=0;
+    if(!spend(this,feel.dodge))return;
     const fx = Math.sin(this.facing), fz = Math.cos(this.facing);
     let kind = 'roll', dx = fx, dz = fz;
     if (this.lockTarget && mag > 0.2) {
@@ -1408,6 +1414,8 @@ export class Player {
     };
     let rate = 16;
 
+    if(this.sprinting){P.torsoX+=.17;P.headX-=.1;P.elbowR-=.21;P.elbowL-=.21;}
+    if(this.exhausted){P.torsoX+=.22+.076*Math.sin(a.t*11);P.headX+=.11;}
     // Sköld uppe
     if (a.shield > 0.01) {
       P.elbowL = P.elbowL * (1 - a.shield) - 1.1 * a.shield;
