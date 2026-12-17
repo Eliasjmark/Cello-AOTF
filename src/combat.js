@@ -119,9 +119,9 @@ export class Combat {
           if (ang > sw.arc && d > 0.5) continue;
         }
         sw.hit.add(e);
-        const res = e.hurt(sw.dmg, p.feet, { player: p, director: this.enemies, fx: this.fx, sfx: this.sfx });
+        const res = e.hurt(sw.dmg, p.feet, { kind:sw.kind, player: p, director: this.enemies, fx: this.fx, sfx: this.sfx });
         const at = e.chest.clone().lerp(p.swordTip, e.canSwordHit ? 0.75 : 0.4);
-        if (!e.noWear) {
+        if (!e.noWear && sw.kind!=='bash') {
           if (res === 'blocked' || res === 'immune') p.wearSword(2);
           else if (res) p.wearSword(1);
         }
@@ -142,6 +142,9 @@ export class Combat {
           continue;
         }
         if (!res) continue;
+        if(sw.kind==='plunge'&&!sw.bounced&&!p.grounded){
+          p.vel.y=6;sw.bounced=true;
+        }
         const killed = res === 'killed' || res === true;
         const dir=e.pos.clone().sub(p.feet).normalize();
         this.fx.burst('spark', at, sw.dmg > 1 ? 16 : 10, 0xffe2a0,dir);
@@ -155,7 +158,7 @@ export class Combat {
         this.rig.shake(killed ? 0.35 : sw.dmg > 1 ? 0.28 : 0.18);
       }
     }
-    if (sw && (sw.active || p.stateT < ATTACK_TRAIL_END(sw))) this.fx.trail.push(p.swordBase, p.swordTip, sw.dmg > 1);
+    if (sw && sw.kind!=='bash' && (sw.active || p.stateT < ATTACK_TRAIL_END(sw))) this.fx.trail.push(p.swordBase, p.swordTip, sw.dmg > 1);
 
     // Markörer: gul pil över låst fiende, svag pil över den som går att låsa
     const lm = this.lockMarker, hm = this.hintMarker;

@@ -422,7 +422,8 @@ async function start(saved = {}) {
   };
   player.onStep = (k) => (k < 0 ? sfx.play('heavystep', { vol: 0.8 }) : sfx.play('step', { at:player.feet, vol: 0.5 + k * 0.5, surface: surfaceAt() }));
   player.onAttack = (i) => {
-    sfx.play('swing', { vol: i === 2 ? 1.2 : 1 });
+    if(player.swing.dmg>2)sfx.play('impact',{vol:.52});
+    sfx.play('swing', { vol: player.swing.dmg>=2 ? 1.2 : 1 });
     sfx.play(i === 2 ? 'hyah' : 'hah');
   };
   player.onDodge = (kind) => sfx.play(kind === 'roll' ? 'roll' : 'hup', { vol: 0.8 });
@@ -806,7 +807,13 @@ async function start(saved = {}) {
       if (songs.active) songs.update(dt, inp);
       const blocked = talking || story.cinematic || !!story.fade || !!respawn || songs.active;
       const pin = blocked ? input.empty : inventory.actions(inp);
-      if(blocked)player.runPressed=false;
+      if(blocked){player.runPressed=false;player.charge=0;}
+      if(!blocked&&player.state==='move'&&!player.mount&&!player.swimming&&!player.carried&&!player.heavy){
+        player.finishTarget=enemies.list.find(e=>e.targetable&&e.state==='stagger'&&e.pos.distanceToSquared(player.feet)<4&&combat.lineOfSight(e));
+        if(player.finishTarget&&(pin.interact||pin.strong)){
+          pin.finish=true;pin.strong=pin.interact=inp.interact=false;
+        }
+      }
       for(const key of ['attack','strong','dodge','jump']){
         if(blocked)delayed[key]=false;
         else if(!sim)delayed[key] ||= pin[key];

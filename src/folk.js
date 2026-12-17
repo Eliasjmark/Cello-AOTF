@@ -365,6 +365,8 @@ export class Folk {
           dummy.dir = Math.atan2(dp.x - from.x, dp.z - from.z);
           this.sfx.play('hit', { vol: 0.6 });
           dummy.hits++;
+          if(dummy.hits===1)this.hud.toast('Hold Shift to sprint. Watch the green ring. Tap Shift to roll.',3500);
+          if(dummy.hits===3)this.hud.toast('Press X for a heavy blow. Hold Sword for a second, then release.',3400);
           if (dummy.hits === 4 && story.phase === 'intro') this.hud.toast('Good swings. But the smoke over the village...', 2600);
           return 'hit';
         },

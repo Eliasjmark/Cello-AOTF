@@ -45,6 +45,13 @@ with sync_playwright() as pw:
  assert run("poll(60);return P.state==='move'&&P.grounded")
  print('Sprint, vila och rullning godkända')
  run('resetPose()')
+ if stage==0 or stage>=4:
+    k.press('x')
+    assert run("poll(1);return P.swing?.kind==='heavy'")
+    assert run("poll(85);r.input.press('attack');poll(63);r.input.press('attack',false);poll(1);return P.swing?.kind==='spin'")
+    assert run("poll(68);return P.state==='move'")
+    print('Tungt slag och virvelhugg godkända')
+    run('resetPose()')
  tests=pathlib.Path(__file__).with_name('motion.js')
  if tests.exists():run(tests.read_text()+f'\nprepare({stage});')
  if stage:

@@ -557,7 +557,8 @@ class Askling {
       this.cooldown = Math.min(this.cooldown, 0.3);
       return 'immune';
     }
-    if (this.hasShield && !w.unblockable) {
+    const breaks=['heavy','spin','bash'].includes(w.kind);
+    if (this.hasShield && !w.unblockable && !breaks) {
       const a = Math.atan2(from.x - this.pos.x, from.z - this.pos.z);
       if (Math.abs(wrap(a - this.facing)) < 1.3 && this.state !== 'stagger') {
         this.cooldown = Math.min(this.cooldown, 0.25);
@@ -599,7 +600,7 @@ class Askling {
       this.flash = 0.14;
       return 'hit';
     }
-    this.setState(wasAsleep ? 'stagger' : 'hurt');
+    this.setState(wasAsleep||breaks ? 'stagger' : 'hurt');
     if (wasAsleep) this.exclT = 0.9;
     return 'hit';
   }

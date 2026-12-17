@@ -2,7 +2,11 @@
 
 Ett 3D-äventyr i världen The Shattered Realm, flytande öar i en evig storm, byggt med [Three.js](https://threejs.org) och spelbart direkt i webbläsaren.
 
-**Version:** prototyp 0.25.2 · The Crown of Othrys
+**Version:** prototyp 0.25.3 · The Crown of Othrys
+
+## Vad är nytt i 0.25.3
+
+X, höger spakknapp eller Heavy ger ett tungt slag. Håll svärdsknappen i en sekund för virvelhugg. Anfall i språng, sprint, efter rullning eller med höjd sköld. E ger ett avslut mot en yr fiende, på pekskärm används Heavy. Lätta slag är gratis.
 
 ## Vad är nytt i 0.25.2
 

@@ -807,10 +807,11 @@ export class TitleScreen {
         <div><dt><kbd>Mouse</kbd></dt><dd>Camera</dd></div>
         <div><dt><kbd>Space</kbd></dt><dd>Jump</dd></div>
         <div><dt><kbd>Shift</kbd></dt><dd>Tap to roll, hold to sprint. Dive in water. Ctrl swims faster.</dd></div>
-        <div><dt><kbd>Click</kbd></dt><dd>Sword</dd></div>
+        <div><dt><kbd>Click</kbd></dt><dd>Sword · hold 1 s and release to spin</dd></div>
+        <div><dt><kbd>X</kbd></dt><dd>Heavy strike · shield + click to bash</dd></div>
         <div><dt><kbd>Right-click</kbd></dt><dd>Shield</dd></div>
         <div><dt><kbd>Q</kbd></dt><dd>Lock on</dd></div>
-        <div><dt><kbd>E</kbd></dt><dd>Talk, open</dd></div>
+        <div><dt><kbd>E</kbd></dt><dd>Talk, open, finish a staggered foe</dd></div>
         <div><dt><kbd>F</kbd> <kbd>G</kbd> <kbd>V</kbd></dt><dd>Items</dd></div>
         <div><dt><kbd>Tab</kbd></dt><dd>Item menu</dd></div>
         <div><dt><kbd>K</kbd></dt><dd>Map</dd></div>
@@ -819,7 +820,7 @@ export class TitleScreen {
       <p class="panel-sub">Swimming: hold <kbd>Space</kbd> to swim up and <kbd>Shift</kbd> to swim down. Swim into a ledge to climb out.</p>
       <p class="panel-sub">In the cold north, keep your lantern lit or stay near a fire. On glide ice Cello slides until something stops him. Loki's Mask throws your shadow ahead: press again to swap places with it.</p>
       <p class="panel-sub">The deeper you go, the tougher the Ashlings: Brutes with iron clubs, poisonous Venomfangs, charging Ramhorns, spear-wielding Tide Reavers and freezing Rimelings. A potion or a rest by the fire cures poison. Outlines and shadows can be turned off in Options.</p>
-      <p class="panel-sub">The first click captures the mouse, <kbd>Esc</kbd> releases it. <kbd>Esc</kbd> or <kbd>P</kbd> opens the pause menu (save, options, quit). <kbd>M</kbd> sound, <kbd>N</kbd> music. Gamepad: A jump, X sword, B roll, RT shield, LT lock on, Y talk, RB, LB and D-pad right items, Start item menu, Back map.</p>
+      <p class="panel-sub">The first click captures the mouse, <kbd>Esc</kbd> releases it. <kbd>Esc</kbd> or <kbd>P</kbd> opens the pause menu (save, options, quit). <kbd>M</kbd> sound, <kbd>N</kbd> music. Gamepad: A jump, X sword, right stick press heavy, B roll / sprint, RT shield, LT lock on, Y talk, RB, LB and D-pad right items, Start item menu, Back map.</p>
       <div class="panel-back" id="title-howto"></div>`, 'panel-howto');
     this.list(document.getElementById('title-howto'), [{ label: 'Back', cls: 'back-btn', run: () => this.back() }]);
   }

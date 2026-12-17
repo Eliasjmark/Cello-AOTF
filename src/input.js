@@ -45,6 +45,7 @@ export class Input {
     });
     addEventListener('keyup', (e) => this.keys.delete(e.code));
     addEventListener('blur', () => {
+      this.mouseAttack=false;
       this.keys.clear();
       this.dragging = false;
       this.mouseShield = false;
@@ -55,7 +56,7 @@ export class Input {
       if (!mouseOk()) return;
       if (e.button === 0) {
         // Första klicket låser musen; därefter är vänsterklick ett svärdsslag
-        if (this.locked) this.clicks.attack = true;
+        if (this.locked) this.mouseAttack=this.clicks.attack = true;
         else {
           this.requestLock();
           this.dragging = true;
@@ -65,7 +66,7 @@ export class Input {
       if (e.button === 2) this.mouseShield = true;
     });
     addEventListener('mouseup', (e) => {
-      if (e.button === 0) this.dragging = false;
+      if (e.button === 0) this.mouseAttack=this.dragging = false;
       if (e.button === 2) this.mouseShield = false;
     });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -85,7 +86,7 @@ export class Input {
       const was = this.locked;
       this.locked = document.pointerLockElement === canvas;
       this.skipMoves = 2;
-      if (!this.locked) this.mouseShield = false;
+      if (!this.locked) this.mouseAttack=this.mouseShield = false;
       // Esc släpper musen (webbläsaren tar själva tangenttrycket): då öppnas pausmenyn
       if (was && !this.locked && performance.now() - (this.selfUnlockT ?? -1e9) > 400) this.onLockLost?.();
     });
@@ -133,6 +134,7 @@ export class Input {
   // Knappar på skärmen (mobil) anropar den här
   press(name, down = true) {
     if (name === 'shield') this.virtual.shield = down;
+    else if(name==='attack'){ this.virtual.attackHeld=down; if(down)this.virtual.attack=true; }
     else if (name === 'jump') { this.virtual.jumpHeld = down; if (down) this.virtual.jump = true; }
     else if (name === 'dodge') { this.virtual.diveHeld = down; if (down) this.virtual.dodge = true; }
     else if (down) this.virtual[name] = true;
@@ -179,6 +181,8 @@ export class Input {
           pad.jump = edge('a', b(0));
           pad.dodge = edge('b', b(1));
           pad.diveHeld = b(1);
+          pad.attackHeld=b(2);
+          pad.strong=edge("strong",b(11));
           pad.attack = edge('x', b(2));
           pad.lock = edge('lt', b(6));
           pad.shield = b(7);
@@ -210,6 +214,8 @@ export class Input {
       walk: this.walkMode,
       jump: p.has('Space') || pad.jump || v.jump,
       jumpHeld: k.has('Space') || pad.jumpHeld || v.jumpHeld,
+      strong:p.has('KeyX')||pad.strong||v.strong,
+      attackHeld:this.mouseAttack||pad.attackHeld||v.attackHeld,
       attack: this.clicks.attack || pad.attack || v.attack,
       slam: false,
       heavy: false,
@@ -247,7 +253,7 @@ export class Input {
     this.mdy = 0;
     this.clicks.attack = false;
     this.clicks.lock = false;
-    v.jump = v.attack = v.dodge = v.lock = v.interact = v.item1 = v.item2 = v.item3 = v.bag = v.map = false;
+    v.strong = v.jump = v.attack = v.dodge = v.lock = v.interact = v.item1 = v.item2 = v.item3 = v.bag = v.map = false;
     return out;
   }
 }

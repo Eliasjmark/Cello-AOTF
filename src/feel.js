@@ -8,6 +8,7 @@ export const feel = {
 };
 
 export function resetEnergy(p){
+  p.follow=p.charge=p.attackBuf=p.dodgeBuf=0;
   p.skid=p.edgeTap=p.leapTime=0;
   p.energy=feel.capacity;
   p.rest=p.fadeRing=p.runHold=0;
@@ -76,4 +77,34 @@ export function rumble(power,duration){
       duration,weakMagnitude:Math.min(1,power+.18),strongMagnitude:power
     })?.catch(()=>{});
   }catch{}
+}
+
+// Hela slaget, träffens början och slut, skada, räckvidd, halvvinkel, fart och kostnad.
+const swing=(kind,dur,a0,a1,dmg,reach,arc,lunge,cost=0)=>({kind,dur,a0,a1,dmg,reach,arc,lunge,cost});
+export const moves={
+  heavy:swing('heavy',.74,.31,.46,3,2.52,1.22,4.7,24),
+  spin:swing('spin',.81,.16,.56,3,2.72,Math.PI,1.6,38),
+  bash:swing('bash',.41,.11,.21,1,1.33,1.1,5,12),
+  sprint:swing('sprint',.58,.12,.34,2,2.48,.93,10),
+  plunge:swing('plunge',.54,.085,.38,2,2.12,1.2,3.8),
+  rising:swing('rising',.46,.1,.26,2,2.35,1.37,6),
+  finish:swing('finish',.65,.24,.39,5,1.85,.85,3.8)
+};
+
+// Ett kort klick som redan hunnit släppas får inte gå förlorat.
+export function bladeInput(p,input,dt){
+  p.follow=Math.max(0,p.follow-dt);
+  const ready=p.state==='move'&&!p.autoWalk&&!p.carried&&!p.swimming&&!p.mount&&!p.heavy;
+  let request=null;
+  if(!ready||input.shield||input.dodge||input.strong||input.cancelCharge)p.charge=0;
+  if(input.strong && !p.swimming)request='heavy';
+  else if(input.finish)request='finish';
+  else if(ready&&input.attackHeld&&!input.shield&&(input.attack||p.charge)){
+    p.charge=Math.min(1,p.charge+dt);
+  }else if(input.attack||p.charge){
+    request=p.charge>=.999?'spin':'light';
+    p.charge=0;
+  }
+  if(request)p.request=request;
+  return request ? .25 : Math.max(0,p.attackBuf-dt);
 }

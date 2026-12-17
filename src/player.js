@@ -1,7 +1,7 @@
 // Cello: rörelse, hopp, svärd, sköld, undanmanöver, skada, Mjölnirs skärva och en klossfigur.
 import * as THREE from 'three';
 
-import { feel, resetEnergy, effort, spend } from './feel.js';
+import { feel, resetEnergy, effort, spend, moves, bladeInput } from './feel.js';
 import { Capsule } from 'three/addons/math/Capsule.js';
 import { buildHammer, buildTrident, ITEM_MATS } from './items.js';
 import { mergeRigid } from './geom.js';
@@ -668,7 +668,7 @@ export class Player {
     this.attackCooldown = Math.max(0, this.attackCooldown - dt);
     this.coyote = this.grounded ? COYOTE : Math.max(0, this.coyote - dt);
     this.jumpBuf = input.jump ? JUMP_BUFFER : Math.max(0, this.jumpBuf - dt);
-    this.attackBuf = input.attack ? 0.25 : Math.max(0, this.attackBuf - dt);
+    this.attackBuf = bladeInput(this,input,dt);
     this.dodgeBuf = effort(this,input,dt) ? 0.15 : Math.max(0, this.dodgeBuf - dt);
     this.slamBuf = input.slam ? 0.2 : Math.max(0, this.slamBuf - dt);
     if (input.heavy && this.hasHammer && !this.carried && !this.mount && (this.state === 'move' || this.state === 'attack')) {
@@ -688,7 +688,7 @@ export class Player {
     // 0.15: treuddens anfall (på land en kort rusning, under vattnet en snabb stöt som en fisk)
     if (input.trident && this.hasTrident && !this.carried && !this.mount && !this.heavy && (this.state === 'move' || this.state === 'attack')) this.startDash();
     // Prisman sänks när Cello hugger, hoppar, rullar, tar upp skölden eller blir träffad
-    if (this.prismUp && (this.state !== 'move' || input.attack || input.jump || input.dodge || input.shield || input.slam)) this.setPrism(false);
+    if (this.prismUp && (this.state !== 'move' || input.attack || input.strong || input.jump || input.dodge || input.shield || input.slam)) this.setPrism(false);
     this.skid=Math.max(0,this.skid-dt);
     this.edgeTap=Math.max(0,this.edgeTap-dt);
     this.leapTime=Math.max(0,this.leapTime-dt);
@@ -856,17 +856,17 @@ export class Player {
         break;
       }
       case 'attack': {
-        const A = ATTACKS[this.combo], t = this.stateT;
+        const A = this.swing.profile, t = this.stateT;
         this.swing.active = t >= A.a0 && t <= A.a1;
         if (this.attackBuf > 0 && t > 0.08 && this.combo < 2) {
-          this.queued = true;
+          this.queued = this.request;
           this.attackBuf = 0;
         }
         const lunge = A.lunge * Math.max(0, 1 - t / (A.a1 + 0.06));
         tvx = fx * lunge;
         tvz = fz * lunge;
         accel = 50;
-        if (this.queued && t >= A.a1 + 0.05) this.startAttack(this.combo + 1);
+        if (this.queued && t >= A.a1 + 0.05) this.startAttack(this.combo + 1,this.queued);
         else if (t > A.a1 && this.dodgeBuf > 0 && this.grounded) this.startDodge(mag);
         else if (t >= A.dur) {
           if (this.combo === 2) this.attackCooldown = 0.18;
@@ -876,6 +876,10 @@ export class Player {
       }
       case 'dodge': {
         const d = this.dodge, t = this.stateT;
+        if(t>(d.kind==='roll'?.32:.17)){
+          this.follow=.21;
+          if(this.attackBuf>0 && (this.grounded||d.kind==='roll')){this.startAttack(0);break;}
+        }
         if (d.kind === 'roll') {
           const sp = 9.5 * Math.max(0, 1 - t / 0.5) + 2;
           tvx = d.dx * sp;
@@ -986,9 +990,24 @@ export class Player {
     } else if (this.state === 'itemget') this.setState('move');
   }
 
-  startAttack(i) {
-    const A = ATTACKS[i];
-    const target = this.lockTarget || this.assistTarget;
+  startAttack(i,request=this.request) {
+    let kind=request;
+    if(this.swimming)kind='light';
+    else if(!i && request==='light'){
+      kind=this.shielding?'bash':this.follow?'rising':!this.grounded?'plunge':this.sprinting?'sprint':'light';
+    }
+    const A=moves[kind]||ATTACKS[i];
+    this.attackBuf=0;
+    if(A.cost&&!spend(this,A.cost)){
+      if(i)this.queued=false;
+      return;
+    }
+    this.charge=this.follow=0;
+    const target = (kind==='finish'&&this.finishTarget) || this.lockTarget || this.assistTarget;
+    if(kind==='plunge')this.vel.y=Math.min(-5,this.vel.y);
+    if(kind==='sprint')this.vel.y=2.2;
+    const stride=this.speed/feel.sprint;
+    const side=this.wish.x*Math.cos(this.facing)-this.wish.z*Math.sin(this.facing);
     if (target) this.facing = Math.atan2(target.pos.x - this.feet.x, target.pos.z - this.feet.z);
     this.setState('attack');
     this.combo = i;
@@ -996,7 +1015,7 @@ export class Player {
     this.attackBuf = 0;
     const broken = this.sword.broken;
     const dmg = (A.dmg + (i === 2 ? this.finisherBonus : 0)) * (broken ? 0.5 : 1);
-    this.swing = { id: ++this.swingId, active: false, dmg, reach: A.reach * (broken ? 0.75 : 1), arc: A.arc, hit: new Set(), kind: A.kind };
+    this.swing = { profile:A,stride,side,locked:!!this.lockTarget, id: ++this.swingId, active: false, dmg, reach: A.reach * (broken ? 0.75 : 1), arc: A.arc, hit: new Set(), kind: A.kind };
     this.onAttack?.(i);
   }
 
@@ -1450,6 +1469,18 @@ export class Player {
       P.torsoZ+=k*.22;
       P.legL-=this.skid;
     }
+    if(this.charge){
+      P.torsoY=.84;P.armRx=-1.52;P.armRz=.8;P.elbowR=-.54;P.hipsY-=.09;
+    }
+    if(this.charge&&!m.chargeLight){
+      m.chargeLight=new THREE.Mesh(new THREE.CylinderGeometry(.055,.027,.88,10),
+        new THREE.MeshBasicMaterial({color:0xffd26b,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
+      m.chargeLight.position.y=-.54;m.sword.add(m.chargeLight);
+    }
+    if(m.chargeLight){
+      m.chargeLight.visible=!!this.charge;
+      m.chargeLight.material.opacity=this.charge*(.86+.14*Math.sin(a.t*19));
+    }
     if(this.sprinting){P.torsoX+=.17;P.headX-=.1;P.elbowR-=.21;P.elbowL-=.21;}
     if(this.exhausted){P.torsoX+=.22+.076*Math.sin(a.t*11);P.headX+=.11;}
     // Sköld uppe
@@ -1511,7 +1542,7 @@ export class Player {
     }
 
     if (this.state === 'attack') {
-      const A = ATTACKS[this.combo];
+      const A = this.swing.profile;
       const wind = clamp01(t / A.a0), act = clamp01((t - A.a0) / (A.a1 - A.a0)), rec = clamp01((t - A.a1) / (A.dur - A.a1));
       rate = 45;
       P.legL = -0.45; P.legR = 0.35; P.hipsY = 0.8; P.swordX = -0.15;
@@ -1529,6 +1560,17 @@ export class Player {
         P.torsoX = t < A.a0 ? -0.2 * wind : 0.45 * (1 - rec * 0.6);
         P.torsoY = 0; P.armLx = -0.3; P.legL = -0.7; P.legR = 0.5; P.hipsY = 0.74;
         P.kneeL = 0.6; P.kneeR = 0.45; P.elbowR = t < A.a0 ? -0.5 : -0.12;
+      }
+      const k=wind*(1-rec),hit=Math.sin(act*Math.PI);
+      switch(A.kind){
+        case 'spin': P.armRx=-1.48;P.armRz=1.1;P.armLz=-.75;P.hipsY=.72;P.torsoX=.22;break;
+        case 'heavy': P.hipsY-=.12*k;P.torsoX+=.44*hit;P.torsoY=.62*k*(1-act*2);break;
+        case 'bash': P.armLx=-1.1-hit*.53;P.elbowL=-1.35+hit;P.armRx=.4;P.torsoY=.64*k;break;
+        case 'plunge': P.torsoX+=.62*k;P.kneeR+=.62;P.armRx=-2.2+act*1.9;break;
+        case 'sprint': P.torsoX=.56*k;P.armRx=-1.44;P.elbowR=-1.3+hit*1.24;P.legR=.75;break;
+        case 'rising': P.hipsY=.56+.32*act;P.armRx=-.25-2.2*act;P.torsoY=.6*(1-2*act);break;
+        case 'finish': P.hipsY-=.16*k;P.torsoX=.85*k;P.armRx=-2.4+act*2.35;break;
+        default: P.torsoZ+=this.swing.side*.26;P.legL-=this.swing.stride*.31;P.armLx-=this.swing.locked?.45:0;
       }
     } else if (this.state === 'dodge') {
       const d = this.dodge;
@@ -1787,6 +1829,7 @@ export class Player {
     const root = this.model.root;
     root.position.copy(this.feet);
     root.rotation.y = this.facing;
+    if(this.swing?.kind==='spin')root.rotation.y+=Math.PI*2*clamp01((this.stateT-.12)/.5);
   }
 
   updateShadow() {
