@@ -9,7 +9,7 @@ import { buildWorld } from './world.js';
 import { createSky } from './sky.js';
 import { Player } from './player.js';
 import { CameraRig } from './cameraRig.js';
-import { energyDisplay } from './feel.js';
+import { energyDisplay, rumble } from './feel.js';
 import { Input } from './input.js';
 import { Hud } from './hud.js';
 import { Sfx } from './audio.js';
@@ -438,8 +438,9 @@ async function start(saved = {}) {
   };
   player.onHurt = (hp) => {
     sfx.play(hp > 0 ? 'hurt' : 'fall');
+    rumble(.86,145);
     rig.shake(0.5);
-    fx.hitStop(0.1);
+    fx.hitStop(.08);
     fx.burst('spark', player.feet.clone().setY(player.feet.y + 1.1), 10, 0xff8a6a);
     hud.setHearts(hp, player.maxHp);
   };
@@ -746,6 +747,7 @@ async function start(saved = {}) {
   }
 
   // All spellogik för en bildruta (utan ritning), så att den även går att testa snabbt
+  const delayed={};
   function update(dt, inp) {
     // 0.19: Esc eller P öppnar pausmenyn (om ingen annan meny är öppen; då stänger Esc den)
     if(film.handle(inp))inp=input.empty;
@@ -805,6 +807,11 @@ async function start(saved = {}) {
       const blocked = talking || story.cinematic || !!story.fade || !!respawn || songs.active;
       const pin = blocked ? input.empty : inventory.actions(inp);
       if(blocked)player.runPressed=false;
+      for(const key of ['attack','strong','dodge','jump']){
+        if(blocked)delayed[key]=false;
+        else if(!sim)delayed[key] ||= pin[key];
+        else if(delayed[key]){pin[key]=true;delayed[key]=false;}
+      }
       if (sim > 0) {
         const dg = dungeon();
         combat.extra = story.combatTargets().concat(dg ? dg.combatTargets() : []).concat(folk.combatTargets()).concat(enemies.extraTargets());

@@ -3,6 +3,7 @@ import * as THREE from 'three';
 export const feel = {
   sprint:9.5, hold:.16, capacity:100, sprintTime:5.6, regenTime:1.5, pause:.43,
   accel:26, brake:32, pivot:38, edgeTime:.26, leap:11, hardLand:13, hurtLand:25,
+  stop:{light:.044,heavy:.068,finish:.08},
   dodge:19, block:12, swim:14, wall:21
 };
 
@@ -65,4 +66,14 @@ export function energyDisplay(){
     Object.assign(ring.style,{left:(pos.x*.5+.5)*innerWidth+Math.min(76,innerWidth*.13)+'px',top:(.5-pos.y*.5)*innerHeight+'px',
       opacity:String(p.fadeRing),background:'conic-gradient('+c+' '+Math.max(1,p.energy/feel.capacity*100)+'%, #142129ca 0)'});
   };
+}
+
+// Vibration är frivillig och kan nekas av webbläsaren.
+export function rumble(power,duration){
+  try{
+    const pad=Array.from(navigator.getGamepads?.()||[]).find(p=>p?.vibrationActuator);
+    pad?.vibrationActuator.playEffect?.('dual-rumble',{
+      duration,weakMagnitude:Math.min(1,power+.18),strongMagnitude:power
+    })?.catch(()=>{});
+  }catch{}
 }

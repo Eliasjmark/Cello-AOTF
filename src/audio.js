@@ -536,6 +536,10 @@ export class Sfx {
     }
     const r = 1 + (Math.random() - 0.5) * 0.14;
     switch (name) {
+      case 'impact':
+        this.noiseThrough('lowpass',550*r,95,1.3,t,.17,this.gain(t,.004,.57*v,.18));
+        this.noiseThrough('bandpass',3800*r,820,.92,t+.012,.08,this.gain(t+.012,.003,.18*v,.08));
+        break;
       case 'pant':
         for(const offset of [0,.38])this.noiseThrough('bandpass',1180,460,.8,t+offset,.28,this.gain(t+offset,.06,.17*v,.22));
         break;

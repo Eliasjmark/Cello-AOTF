@@ -1,5 +1,6 @@
 // Strid: lock-on, svärdsträffar och markören över fienden.
 // Mål kan vara vanliga fiender eller bossar; de svarar med 'hit', 'killed', 'blocked' eller 'immune'.
+import { feel, rumble } from './feel.js';
 import * as THREE from 'three';
 
 const LOCK_RANGE = 16, KEEP_RANGE = 22, ASSIST_RANGE = 3.6;
@@ -93,6 +94,9 @@ export class Combat {
       const ang = Math.abs(wrap(Math.atan2(e.pos.x - p.feet.x, e.pos.z - p.feet.z) - p.facing));
       if (d < ad && ang < 1.8) { assist = e; ad = d; }
     }
+    let near=0;
+    for(const e of targets)if(e.targetable&&!e.noWear&&e.pos.distanceToSquared(p.feet)<42)near++;
+    this.rig.crowd=Math.min(1.65,Math.max(0,near-1)*.52);
     p.assistTarget = assist;
     p.lockTarget = this.lock;
     this.rig.lockTarget = this.lock;
@@ -139,10 +143,15 @@ export class Combat {
         }
         if (!res) continue;
         const killed = res === 'killed' || res === true;
-        this.fx.burst('spark', at, sw.dmg > 1 ? 16 : 10, 0xffe2a0);
+        const dir=e.pos.clone().sub(p.feet).normalize();
+        this.fx.burst('spark', at, sw.dmg > 1 ? 16 : 10, 0xffe2a0,dir);
+        if(!e.noWear)this.fx.burst('ash',at,6,0x793d25,dir);
+        this.sfx.play('impact',{at,vol:sw.dmg>1?1:.48});
+        rumble(killed?.92:sw.dmg>1?.62:.28,killed?135:75);
         this.sfx.play('hit', { vol: sw.dmg > 1 ? 1.2 : 1 });
         if (e.radiusBig) this.sfx.play('ehurt', { vol: 0.8 });
-        this.fx.hitStop(killed ? 0.12 : sw.dmg > 1 ? 0.09 : 0.06);
+        this.fx.hitStop(killed ? feel.stop.finish : sw.dmg > 1 ? feel.stop.heavy : feel.stop.light);
+        if(killed)this.rig.closeTime=.32;
         this.rig.shake(killed ? 0.35 : sw.dmg > 1 ? 0.28 : 0.18);
       }
     }

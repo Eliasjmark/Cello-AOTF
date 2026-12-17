@@ -2,7 +2,11 @@
 
 Ett 3D-äventyr i världen The Shattered Realm, flytande öar i en evig storm, byggt med [Three.js](https://threejs.org) och spelbart direkt i webbläsaren.
 
-**Version:** prototyp 0.25.1 · The Crown of Othrys
+**Version:** prototyp 0.25.2 · The Crown of Othrys
+
+## Vad är nytt i 0.25.2
+
+Träffstopp på 44–80 ms med buffrade knapptryck, riktade gnistor, tyngre anslagsljud och vibration på kompatibla handkontroller. Kameran ger grupper mer utrymme. Nya ljud är egen syntes i Web Audio.
 
 ## Vad är nytt i 0.25.1
 

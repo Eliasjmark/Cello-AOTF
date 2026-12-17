@@ -208,9 +208,10 @@ export class Effects {
     this.hitstop = Math.max(this.hitstop, s);
   }
 
-  burst(kind, pos, n, color = 0xffe2a0) {
+  burst(kind, pos, n, color = 0xffe2a0, direction=null) {
     for (let i = 0; i < n; i++) {
       const dir = new THREE.Vector3(Math.random() - 0.5, Math.random() * 0.9 + 0.1, Math.random() - 0.5).normalize();
+      if(direction)dir.addScaledVector(direction,.88).normalize();
       if (kind === 'spark') {
         const life = 0.18 + Math.random() * 0.22;
         this.sparks.add({

@@ -575,7 +575,9 @@ class Askling {
     this.flash = 0.14;
     _v.set(this.pos.x - from.x, 0, this.pos.z - from.z);
     if (_v.lengthSq() > 1e-6) _v.normalize();
-    this.push.copy(_v).multiplyScalar((dmg > 1 ? 7.5 : 5.5) / (this.trait === 'brute' ? 1.8 : this.trait === 'ram' ? 1.3 : 1));
+    this.recoilSide=(_v.x*Math.cos(this.facing)-_v.z*Math.sin(this.facing));
+    this.recoil=dmg>=3?.85:dmg>1?.51:.28;
+    this.push.copy(_v).multiplyScalar((dmg>=3 ? 11 : dmg > 1 ? 7.5 : 5.5) / (this.trait === 'brute' ? 1.8 : this.trait === 'ram' ? 1.3 : 1));
     w.director.release(this);
     if (this.hp <= 0) {
       this.setState('dead');
@@ -1147,8 +1149,9 @@ class Askling {
       m.body.rotation.x = 0;
     } else {
       m.body.position.y = 0;
-      m.body.rotation.x = 0;
-      m.body.rotation.z = approach(m.body.rotation.z, 0, 8, dt);
+      const kick=(this.state==='hurt'||this.state==='stagger')?(this.recoil||.25)*Math.sin(Math.min(1,st/.34)*Math.PI):0;
+      m.body.rotation.x = -kick;
+      m.body.rotation.z = approach(m.body.rotation.z, -(this.recoilSide||0)*kick, 19, dt);
       m.torso.scale.setScalar(1);
     }
     // Zzz över de som sover

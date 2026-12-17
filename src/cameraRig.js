@@ -87,7 +87,8 @@ export class CameraRig {
     const big = locked ? this.lockTarget.radiusBig || 0 : 0;
     // På Grumbles rygg sitter Cello högre och rör sig fortare: kameran backar lite
     const riding = player.mount ? 1 : 0;
-    const wantDist = DIST + Math.min(3, big * 0.5) - (this.indoor ? 0.6 : 0) + riding * 1.6 + this.extra;
+    this.closeTime=Math.max(0,(this.closeTime||0)-dt);
+    const wantDist = DIST + (this.crowd||0) - (this.closeTime ? 1.65 : 0) + Math.min(3, big * 0.5) - (this.indoor ? 0.6 : 0) + riding * 1.6 + this.extra;
     this.dist += (wantDist - this.dist) * (1 - Math.exp(-dt * 3));
     this.lockBlend += ((locked ? 1 : 0) - this.lockBlend) * (1 - Math.exp(-dt * 6));
 
