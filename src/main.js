@@ -9,7 +9,7 @@ import { buildWorld } from './world.js';
 import { createSky } from './sky.js';
 import { Player } from './player.js';
 import { CameraRig } from './cameraRig.js';
-import { energyDisplay, rumble } from './feel.js';
+import { energyDisplay, rumble, feel } from './feel.js';
 import { Input } from './input.js';
 import { Hud } from './hud.js';
 import { Sfx } from './audio.js';
@@ -346,6 +346,7 @@ async function start(saved = {}) {
   // Bakom startmenyn väntar den brinnande byn (spelets första bild)
   story.newGame(true);
 
+  player.difficulty=feel.difficulties[settings.difficulty]||feel.difficulties.Normal;
   let pixel = saved.pixel ?? settings.pixel;
   const unlockAudio = () => {
     sfx.init();
@@ -354,6 +355,7 @@ async function start(saved = {}) {
   };
   function applySettings(s) {
     Object.assign(settings, s);
+    player.difficulty=feel.difficulties[settings.difficulty]||feel.difficulties.Normal;
     music.setVolume(0.75 * settings.music / 8);
     sfx.setFxLevel(settings.sound / 8);
     if (areas.cur?.grass) areas.cur.grass.mesh.count=Math.round(areas.cur.grass.count*settings.vegetation/100);
@@ -427,6 +429,15 @@ async function start(saved = {}) {
     sfx.play(i === 2 ? 'hyah' : 'hah');
   };
   player.onDodge = (kind) => sfx.play(kind === 'roll' ? 'roll' : 'hup', { vol: 0.8 });
+  player.onPerfect=kind=>{
+    const parry=kind==='parry';
+    sfx.play(parry?'clang':'swing');
+    if(parry)sfx.play('clang',{delay:.045,vol:.45});
+    rumble(.73,102);
+    rig.shake(.16);
+    fx.burst('spark',player.feet.clone().add(new THREE.Vector3(Math.sin(player.facing)*.45,1.1,Math.cos(player.facing)*.45)),22,parry?0xffe491:0xa1ebff);
+    hud.toast(parry?'Parried · Counter!':'Perfect dodge · Counter!',860);
+  };
   player.onBlock = () => {
     sfx.play('clang');
     rig.shake(0.15);
@@ -818,6 +829,10 @@ async function start(saved = {}) {
         if(blocked)delayed[key]=false;
         else if(!sim)delayed[key] ||= pin[key];
         else if(delayed[key]){pin[key]=true;delayed[key]=false;}
+      }
+      if(player.slow>0 && !blocked){
+        sim*=.34;
+        player.slow=Math.max(0,player.slow-dt);
       }
       if (sim > 0) {
         const dg = dungeon();

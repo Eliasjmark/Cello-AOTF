@@ -53,6 +53,20 @@ with sync_playwright() as pw:
     print('Tungt slag och virvelhugg godkända')
     run('resetPose()')
  tests=pathlib.Path(__file__).with_name('motion.js')
+ if stage==0 or stage>=5:
+    for frames,perfect in [(11,True),(14,False)]:
+        run("resetPose();poll(1)")
+        k.down('r')
+        assert run(f"""poll({frames});const from=P.feet.clone().add(V(0,0,-1));
+        const result=P.takeHit(1,from);return result==='blocked'&&P.parried==={str(perfect).lower()}&&P.energy{ '===' if perfect else '<' }100""")
+        k.up('r')
+        assert run("poll(2);P.update(1/60,{...r.input.empty,attack:true},0);return P.swing.dmg")== (3 if perfect else 1)
+    run("resetPose();poll(1)")
+    k.press('Shift')
+    assert run("poll(7);return P.takeHit(1,at)==='ignored'&&P.counter>0")
+    assert run("poll(75);return P.state==='move'&&P.grounded")
+    print('Parering, block, motanfall och undanmanöver godkända')
+    run('resetPose()')
  if tests.exists():run(tests.read_text()+f'\nprepare({stage});')
  if stage:
     for frame in range({1:41,2:40,3:35,4:55,5:36,6:42,7:50,8:46}[stage]):

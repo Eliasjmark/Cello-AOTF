@@ -16,7 +16,7 @@ import { heartSvg } from './hud.js';
 
 const SETTINGS_KEY = 'cello-ashes-of-the-fallen:settings';
 // 0.14: retroläget är avstängt från början (det går att slå på i inställningarna eller med P)
-export const DEFAULT_SETTINGS = { music: 8, sound: 8, pixel: false, outlines: false, ...preset(automatic), blur: false, adaptive: true, v: 3 };
+export const DEFAULT_SETTINGS = { difficulty:'Normal', music: 8, sound: 8, pixel: false, outlines: false, ...preset(automatic), blur: false, adaptive: true, v: 3 };
 
 export function loadSettings() {
   try {
@@ -809,7 +809,7 @@ export class TitleScreen {
         <div><dt><kbd>Shift</kbd></dt><dd>Tap to roll, hold to sprint. Dive in water. Ctrl swims faster.</dd></div>
         <div><dt><kbd>Click</kbd></dt><dd>Sword · hold 1 s and release to spin</dd></div>
         <div><dt><kbd>X</kbd></dt><dd>Heavy strike · shield + click to bash</dd></div>
-        <div><dt><kbd>Right-click</kbd></dt><dd>Shield</dd></div>
+        <div><dt><kbd>Right-click</kbd></dt><dd>Shield · raise just before impact to parry, then counter</dd></div>
         <div><dt><kbd>Q</kbd></dt><dd>Lock on</dd></div>
         <div><dt><kbd>E</kbd></dt><dd>Talk, open, finish a staggered foe</dd></div>
         <div><dt><kbd>F</kbd> <kbd>G</kbd> <kbd>V</kbd></dt><dd>Items</dd></div>

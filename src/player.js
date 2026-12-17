@@ -581,12 +581,31 @@ export class Player {
 
   // ---------- skada ----------
   // opt.unblockable: skölden hjälper inte · opt.nonLethal: lämnar minst ett halvt hjärta · opt.force: träffar alltid
+  perfect(kind){
+    this.counter=feel.counter;
+    this.slow=.29;
+    this.onPerfect?.(kind);
+  }
+
   takeHit(dmg, from, opt = {}) {
+    this.parried=false;
+    if(!opt.force&&!this.invuln&&this.state==='dodge'&&this.stateT<=feel.evade&&!this.dodge.perfect){
+      this.dodge.perfect=true;
+      this.perfect('evade');
+      return 'ignored';
+    }
     if (this.state === 'dead') return 'ignored';
     if (!opt.force && (this.invuln > 0 || this.dodgeInvulnerable)) return 'ignored';
     const dx = from.x - this.feet.x, dz = from.z - this.feet.z;
     const len = Math.hypot(dx, dz) || 1;
     const ang = Math.abs(wrap(Math.atan2(dx, dz) - this.facing));
+    if(this.shielding && ang<1.3 && !opt.unblockable && this.parry>0 && !opt.force){
+      this.parried=true;
+      this.parry=0;
+      this.blockT=.25;
+      this.perfect('parry');
+      return 'blocked';
+    }
     if (this.shielding && ang < 1.3 && !opt.unblockable && spend(this,feel.block*Math.min(2,dmg),true)) {
       this.vel.x = (-dx / len) * 4.5;
       this.vel.z = (-dz / len) * 4.5;
@@ -595,6 +614,7 @@ export class Player {
       return 'blocked';
     }
     if (this.mount) this.onKnockedOff?.(this.mount);
+    if(!opt.force&&dmg>0)dmg=Math.max(1,Math.round(dmg*(this.difficulty?.damage||1)));
     this.hp = Math.max(opt.nonLethal ? 1 : 0, this.hp - dmg);
     this.invuln = 1.1;
     const kb = this.heavy ? 0.3 : 1; // med tung vikt står Cello nästan still
@@ -663,6 +683,12 @@ export class Player {
       input = { ...input, moveX: 0, moveY: this.autoWalk.speed ?? 0.72, walk: false, attack: false, jump: false, dodge: false, slam: false, heavy: false, shield: false };
       camYaw = this.autoWalk.yaw + Math.PI;
     }
+    this.counter=Math.max(0,this.counter-dt);
+    this.parry=Math.max(0,this.parry-dt);
+    if(!input.shield)this.parry=0;
+    else if(!this.shieldWasDown && this.state==='move' && this.grounded && !this.exhausted)
+      this.parry=feel.parry*(this.difficulty?.window||1);
+    this.shieldWasDown=!!input.shield;
     this.invuln = Math.max(0, this.invuln - dt);
     this.blockT = Math.max(0, this.blockT - dt);
     this.attackCooldown = Math.max(0, this.attackCooldown - dt);
@@ -1014,7 +1040,8 @@ export class Player {
     this.queued = false;
     this.attackBuf = 0;
     const broken = this.sword.broken;
-    const dmg = (A.dmg + (i === 2 ? this.finisherBonus : 0)) * (broken ? 0.5 : 1);
+    const dmg = (A.dmg + (this.counter?2:0) + (i === 2 ? this.finisherBonus : 0)) * (broken ? 0.5 : 1);
+    this.counter=0;
     this.swing = { profile:A,stride,side,locked:!!this.lockTarget, id: ++this.swingId, active: false, dmg, reach: A.reach * (broken ? 0.75 : 1), arc: A.arc, hit: new Set(), kind: A.kind };
     this.onAttack?.(i);
   }
@@ -1049,8 +1076,8 @@ export class Player {
       this.vel.x = dx * 9.5;
       this.vel.z = dz * 9.5;
     } else {
-      const sp = kind === 'side' ? 7.6 : 6.2;
-      this.vel.set(dx * sp, kind === 'side' ? 5.0 : 7.2, dz * sp);
+      const sp = kind === 'side' ? 8.6 : 7.4;
+      this.vel.set(dx * sp, kind === 'side' ? 4.65 : 6.65, dz * sp);
       this.grounded = false;
       this.jumping = true;
       this.dodge.side = kind === 'side' ? Math.sign(dx * fz - dz * fx) : 0;

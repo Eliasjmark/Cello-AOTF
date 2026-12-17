@@ -1,5 +1,22 @@
 // Spela upp rörelser med fasta tidssteg, även vid långsam mjukvarurendering.
 function prepare(stage){
+  if(stage===5||stage===6){
+    const director=r.enemies;
+    director.active=true;
+    const foes=director.list.filter(e=>e.model.armR&&e.kind==='askling'&&!e.reserve).slice(0,stage===5?1:5);
+    director.list=foes;
+    if(!foes.length)throw Error('Saknar askling');
+    foes.forEach((e,i)=>{
+      e.reset();e.area=A.id;e.group='practice';
+      e.pos.copy(at).add([V(0,0,-1.7),V(0,0,1.95),V(2.4,0,-1),V(-2.2,0,1.2),V(-2.8,0,-2.5)][i]);
+      e.home.copy(e.pos);e.cooldown=0;e.facing=Math.atan2(at.x-e.pos.x,at.z-e.pos.z);
+      e.setState('chase');e.hp=8;
+      A.cur.root.add(e.model.root);e.animate(.02);e.model.root.visible=true;
+    });
+    window.action=n=>r.tick(1/60,{shield:n>=36&&n<60,attack:n===68||n===96,dodge:n===144});
+    window.view=a=>[a.add(V(0,0,-.7)),stage===5?V(4.5,.73,1.2):V(7,4.4,4)];
+    return;
+  }
   if(stage===3||stage===4){
     P.teleport(W.home.dummy.clone().add(V(0,0,1.65)));P.facing=Math.PI;step(5);
     window.action=n=>r.tick(1/60,{attack:[8,18,32,74,97,125].includes(n)});

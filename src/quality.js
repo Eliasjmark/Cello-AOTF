@@ -25,5 +25,6 @@ export function qualityOptions(s,apply,sfx) {
   row('vegetation','Grass density',[25,40,50,65,75,90,100],v=>v+'%');
   for(const [k,name] of [['ao','Ambient occlusion'],['volume','Light shafts'],['blur','Motion blur'],['adaptive','Adaptive resolution']])
     row(k,name,[false,true],v=>v?'On':'Off');
+  row('difficulty','Difficulty',['Easy','Normal','Hard'],v=>v);
   return options;
 }

@@ -2,7 +2,11 @@
 
 Ett 3D-äventyr i världen The Shattered Realm, flytande öar i en evig storm, byggt med [Three.js](https://threejs.org) och spelbart direkt i webbläsaren.
 
-**Version:** prototyp 0.25.3 · The Crown of Othrys
+**Version:** prototyp 0.25.4 · The Crown of Othrys
+
+## Vad är nytt i 0.25.4
+
+Höj skölden inom 0,20 s eller rulla inom 0,15 s före träffen för att sakta ned tiden och förstärka nästa hugg. Options innehåller Easy, Normal och Hard som påverkar skada, parering och fienders återhämtning.
 
 ## Vad är nytt i 0.25.3
 

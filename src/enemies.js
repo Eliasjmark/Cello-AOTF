@@ -916,7 +916,8 @@ class Askling {
             const res = player.takeHit(this.dmg ?? 1, this.pos);
             if (res === 'blocked') {
               w.onBlocked(this);
-              this.stagger(w);
+              if(player.parried)this.stagger(w);
+              else this.setState('recover');
               break;
             }
             if (res === 'hit') { w.onPlayerHit(this); director.onTraitHit?.(this, player, w); }
@@ -970,7 +971,7 @@ class Askling {
       case 'recover':
         if (this.st > 0.85) {
           director.release(this);
-          this.cooldown = 1.2 + Math.random() * 1.0;
+          this.cooldown = (1.2+Math.random())*(player.difficulty?.delay||1);
           this.setState(dist < 5 ? 'circle' : 'chase');
         }
         break;
