@@ -713,7 +713,12 @@ export class Kronos {
         g.sfx.play('stomp', { vol: 1.2 });
         g.rig.shake(0.6);
       }
-      if (a.fired && this.waveT < 0) return true;
+      if(a.fired && this.waveT<0){
+        if(this.phaseN>=3&&!a.echo){
+          a.echo=true;a.fired=false;a.t=0;
+          g.sfx.play('growl',{vol:1.3});
+        }else return true;
+      }
     }
     return false;
   }

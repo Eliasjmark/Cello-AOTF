@@ -938,7 +938,9 @@ export class Ketos {
           b.t = 0;
           b.m.visible = true;
           b.m.position.copy(this.chest);
-          b.v.copy(p.feet).add(new THREE.Vector3(0, 1, 0)).sub(b.m.position).normalize().multiplyScalar(16);
+          const lead=this.phase>=2&&a.n===1?.42:0;
+          b.v.copy(p.feet).add(new THREE.Vector3(p.vel.x*lead,1,p.vel.z*lead)).sub(b.m.position).normalize().multiplyScalar(16);
+          if(this.phase===3&&a.n===2)b.v.multiplyScalar(1.25);
           a.n++;
           g.sfx.play('gust', { vol: 0.7 });
         }

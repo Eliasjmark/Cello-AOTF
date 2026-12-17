@@ -650,7 +650,7 @@ export class Apophis {
       }
       case 'spit': {
         this.sway += dt * 0.8;
-        const n = this.phase2 ? 2 : 1;
+        const n = this.hp<=5 ? 3 : this.phase2 ? 2 : 1;
         if (this.st > 0.5 && !this.spat) {
           this.spat = true;
           g.sfx.play('hiss', { vol: 0.8 });
@@ -661,7 +661,8 @@ export class Apophis {
             o.t = 0;
             o.m.visible = true;
             o.pos.copy(this.headPos);
-            const aim = new THREE.Vector3(p.feet.x + (k ? 2 : 0), p.feet.y + 1.0, p.feet.z + (k ? -1.5 : 0)).sub(o.pos).normalize();
+            const aim=p.feet.clone().add(new THREE.Vector3(0,1,0)).sub(o.pos).normalize();
+            if(k)aim.applyAxisAngle(new THREE.Vector3(0,1,0),k===1?.26:-.26);
             o.vel.copy(aim).multiplyScalar(7.5);
           }
         }

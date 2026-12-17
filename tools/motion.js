@@ -1,5 +1,14 @@
 // Spela upp rörelser med fasta tidssteg, även vid långsam mjukvarurendering.
 function prepare(stage){
+  if(stage===8){
+    place("bastion","entrance");P.teleport(V(0,0,-207));step(74);
+    const b=r.bastion.boss,g=r.bastion.game;r.bastion.D.visible=true;
+    b.reset();b.phase=2;b.state="fight";b.cooldown=0;
+    P.teleport(b.pos.clone().add(V(0,0,6)));P.facing=Math.PI;P.invuln=0;
+    b.attack={kind:"slam",t:0,wind:.87,target:P.feet.clone(),hit:false};
+    window.action=n=>{P.update(1/60,{...r.input.empty,moveX:n>30&&n<70?1:n>98&&n<152?-1:0,dodge:n===38||n===106},0);b.update(1/60,g);r.fx.update(1/60,P)};
+    window.view=()=>[b.pos.clone().add(V(0,2.4,2.8)),V(6,2.45,12)];return;
+  }
   if(stage===7){
     const c=W.home.course;P.teleport(V(c.x,W.home.H(c.x,103),103));P.facing=Math.PI;rig.snap(P);step(6);
     window.action=n=>r.tick(1/60,{moveY:n<153?1:0,diveHeld:n<67,dodge:n===0,slide:n===29,walk:n>=144});
@@ -10,6 +19,7 @@ function prepare(stage){
     director.active=true;
     const foes=director.list.filter(e=>e.model.armR&&e.kind==='askling'&&!e.reserve).slice(0,stage===5?1:5);
     director.list=foes;
+    if(stage===6&&foes.length!==5)throw Error('Behöver fem asklingar');
     if(!foes.length)throw Error('Saknar askling');
     foes.forEach((e,i)=>{
       e.reset();e.area=A.id;e.group='practice';

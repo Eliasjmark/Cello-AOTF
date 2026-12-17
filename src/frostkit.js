@@ -687,6 +687,7 @@ export class Thrym {
           g.fx.burst('debris', s.target.clone().setY(s.target.y + 0.4), 30, 0xe8f6ff);
           this.wave.position.set(s.target.x, s.target.y + 0.1, s.target.z);
           this.waveT = 0;
+          this.iceShock=this.phase>=2&&!s.shadow;
           if (Math.hypot(p.feet.x - s.target.x, p.feet.z - s.target.z) < 3.4 && p.feet.y < s.target.y + 2) p.takeHit(2, s.target, { unblockable: true });
           if (s.shadow) {
             if (sh?.active) { g.fx.burst('spark', sh.pos.clone().setY(sh.pos.y + 1), 26, 0x8a5aff); sh.clear(); }
@@ -721,6 +722,13 @@ export class Thrym {
       this.waveT += dt;
       const k = this.waveT / 0.6;
       this.wave.scale.setScalar(1 + k * 4);
+      if(this.iceShock&&this.state==='smash'&&k>.5&&k<1){
+        const c=this.wave.position,d=Math.hypot(p.feet.x-c.x,p.feet.z-c.z);
+        if(p.grounded&&Math.abs(d-1.1*(1+k*4))<.55&&Math.abs(p.feet.y-c.y)<.8){
+          this.iceShock=false;
+          p.takeHit(1,c,{unblockable:true});
+        }
+      }
       this.wave.material.opacity = Math.max(0, 0.8 * (1 - k));
       if (k >= 1) this.waveT = -1;
     }

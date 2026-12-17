@@ -333,6 +333,7 @@ export class Ammit {
     this.state = 'dormant';
     this.st = 0;
     this.cooldown = 1.5;
+    this.secondBite=false;
     this.flash = 0;
     this.stunHits = 0;
     this.dir = new THREE.Vector3();
@@ -504,7 +505,13 @@ export class Ammit {
         }
         break;
       case 'bite':
-        if (this.st > 0.6) { this.cooldown = 1.0; this.setState('prowl'); }
+        if(this.st>.6){
+          if(this.phase===3&&dist<4.2&&!this.secondBite){
+            this.secondBite=true;this.setState('biteWind');g.sfx.play('growl');
+          }else{
+            this.secondBite=false;this.cooldown=1;this.setState('prowl');
+          }
+        }
         break;
       case 'dive':
         // Sjunker ner genom golvets vatten...

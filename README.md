@@ -2,7 +2,11 @@
 
 Ett 3D-äventyr i världen The Shattered Realm, flytande öar i en evig storm, byggt med [Three.js](https://threejs.org) och spelbart direkt i webbläsaren.
 
-**Version:** prototyp 0.25.6 · The Crown of Othrys
+**Version:** prototyp 0.25.7 · The Crown of Othrys
+
+## Vad är nytt i 0.25.7
+
+Alla sju slutbossarna har nya variationer i sina senare faser. Bland annat kan Hrungnir markera ett andra nedslag, Ammit följa upp ett bett och Kronos skicka två vågor. Thryms isvåg kan undvikas med hopp eller genom att lura honom med skuggan. Samma reliker och berättelseval gäller.
 
 ## Vad är nytt i 0.25.6
 

@@ -626,7 +626,7 @@ export class Hrungnir {
     a.t += dt;
     const cool = [1.3, 1.05, 0.85][this.phase];
     if (a.kind === 'slam') {
-      if (a.t < a.wind * 0.6) a.target.copy(p.feet);
+      if (a.t < a.wind * (a.echo?.22:.6)) a.target.copy(p.feet);
       const k = Math.min(1, a.t / a.wind);
       this.slamRing.position.set(a.target.x, a.target.y + 0.06, a.target.z);
       this.slamRing.scale.setScalar(1.35 - 0.35 * k);
@@ -641,7 +641,11 @@ export class Hrungnir {
         this.waveT = 0;
         if (Math.hypot(p.feet.x - a.target.x, p.feet.z - a.target.z) < 2.9 && p.feet.y - a.target.y < 1.2) p.takeHit(2, a.target, { unblockable: true });
       }
-      if (a.t > a.wind + 0.8) { this.attack = null; this.cooldown = cool; }
+      if(a.t>a.wind+.58&&this.phase===2&&!a.echo){
+        // Ett andra nedslag efter markeringen. Ingen målsökning under själva träffen.
+        this.attack={kind:'slam',wind:.9,t:0,hit:false,echo:true,target:p.feet.clone()};
+        g.sfx.play('growl');
+      }else if (a.t > a.wind + 0.8) { this.attack = null; this.cooldown = cool; }
     } else if (a.kind === 'sweep') {
       const k = Math.min(1, a.t / a.wind);
       this.sweepArc.position.set(this.pos.x, this.pos.y + 0.06, this.pos.z);

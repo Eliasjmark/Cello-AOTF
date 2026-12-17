@@ -789,7 +789,11 @@ export class Typhon {
       const gap = ph === 3 ? 0.55 : 0.75;
       for (let i = 0; i < 3; i++) {
         const t0 = i * gap, r = this.rings[i], b = this.bolts[i];
-        if (a.t >= t0 && !a[`set${i}`]) { a[`set${i}`] = true; r.position.set(p.feet.x, C.y + 0.08, p.feet.z); }
+        if (a.t >= t0 && !a[`set${i}`]) { a[`set${i}`] = true;
+          // Den andra blixten i sista fasen läser av löpriktningen före varningen.
+          const lead=ph===3&&i===1?.39:0;
+          r.position.set(p.feet.x+p.vel.x*lead,C.y+.08,p.feet.z+p.vel.z*lead);
+         }
         const k = (a.t - t0) / 1.0;
         r.material.opacity = k >= 0 && k < 1 ? 0.25 + 0.6 * k : 0;
         if (k >= 1 && !a[`hit${i}`]) {
