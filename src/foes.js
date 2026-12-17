@@ -268,7 +268,7 @@ export class HealthBars {
 
   draw(b, e) {
     const max = e.maxHp || 1, hp = Math.max(0, e.hp);
-    const key = `${hp}/${max}/${e.traitName || ''}`;
+    const key = `${e.guard}/${!!e.hasShield}/${hp}/${max}/${e.traitName || ''}`;
     if (key === b.key) return;
     b.key = key;
     const g = b.c.getContext('2d');
@@ -299,6 +299,10 @@ export class HealthBars {
     g.strokeStyle = '#c8b48a';
     g.lineWidth = 1.5;
     g.strokeRect(6, y, BAR_W - 12, 14);
+    if(e.hasShield||e.trait==='brute'){
+      g.fillStyle='#241a15';g.fillRect(6,y+14,BAR_W-12,4);
+      g.fillStyle='#ffc760';g.fillRect(6,y+14,(BAR_W-12)*(e.guard??3)/3,4);
+    }
     b.tex.needsUpdate = true;
   }
 

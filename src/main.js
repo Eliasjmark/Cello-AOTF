@@ -243,6 +243,12 @@ async function start(saved = {}) {
   const shadow = new ShadowDouble({ scene, player, collider, fx, sfx, hud });
   for (const dg of Object.values(world.dungeons)) dg.game.shadow = shadow;
   player.onGlide = (k) => { if (k === 'start') sfx.play('glide', { vol: 0.7 }); else sfx.play('stomp', { vol: 0.35 }); };
+  const warned=new Set();
+  enemies.onWarning=red=>{
+    if(warned.has(red)||story.cinematic||dialog.active)return;
+    warned.add(red);
+    hud.toast(red?'Red glow · Roll clear. This blow breaks through shields.':'Gold flash · Raise your shield just before impact, then strike.',3300);
+  };
   const world2 = { player, fx, sfx, onBlocked() {}, onPlayerHit() {} };
 
   // ---------- skärvor, hjärtan och vad fiender och krukor lämnar efter sig ----------

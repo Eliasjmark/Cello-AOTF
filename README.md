@@ -2,7 +2,11 @@
 
 Ett 3D-äventyr i världen The Shattered Realm, flytande öar i en evig storm, byggt med [Three.js](https://threejs.org) och spelbart direkt i webbläsaren.
 
-**Version:** prototyp 0.25.4 · The Crown of Othrys
+**Version:** prototyp 0.25.5 · The Crown of Othrys
+
+## Vad är nytt i 0.25.5
+
+Två angripare kan gå in från olika håll. Guld varnar för ett parerbart slag och rött för ett slag som går igenom skölden. Asklingar kan finta eller slå två gånger. Gula streck visar garden hos sköldbärare och tunga asklingar.
 
 ## Vad är nytt i 0.25.4
 

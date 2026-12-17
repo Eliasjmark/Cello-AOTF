@@ -374,6 +374,7 @@ class Askling {
     this.deadT = 0;
     this.anim = { phase: 0, sink: 0, rise: 1 };
     this.hasShield = this.kind === 'shield';
+    this.guard=3;this.guardWait=0;this.pattern=0;this.red=this.chain=false;
     if (this.shieldMesh) this.shieldMesh.visible = this.hasShield;
     this.model.root.visible = true;
     this.model.root.rotation.set(0, this.facing, 0);
@@ -558,11 +559,15 @@ class Askling {
       return 'immune';
     }
     const breaks=['heavy','spin','bash'].includes(w.kind);
-    if (this.hasShield && !w.unblockable && !breaks) {
+    if ((this.hasShield||this.trait==='brute') && this.guard>0 && !w.unblockable) {
       const a = Math.atan2(from.x - this.pos.x, from.z - this.pos.z);
       if (Math.abs(wrap(a - this.facing)) < 1.3 && this.state !== 'stagger') {
-        this.cooldown = Math.min(this.cooldown, 0.25);
-        return 'blocked';
+        this.guardWait=2.4;
+        this.guard=Math.max(0,this.guard-(breaks?3:1));
+        this.cooldown=Math.min(this.cooldown,.25);
+        if(this.guard>0)return 'blocked';
+        this.stagger(w);
+        if(!breaks)return 'blocked';
       }
     }
     // Smyganfall (0.11): en sovande askling tar dubbel skada
@@ -592,7 +597,7 @@ class Askling {
     }
     w.sfx.play('ehurt');
     // Avväpning (0.11): ett hugg mitt i uppsvingen, eller ett hårt slag, slår klubban ur handen
-    if (this.hasClub && !this.reserveNoDisarm && (inWindup || (dmg >= 2 && Math.random() < 0.5)) && this.kind !== 'shade') {
+    if (!breaks && this.hasClub && !this.reserveNoDisarm && (inWindup || (dmg >= 2 && Math.random() < 0.5)) && this.kind !== 'shade') {
       this.disarm(from, w);
       return 'hit';
     }
@@ -696,6 +701,10 @@ class Askling {
       if (this.state !== 'dormant' && this.state !== 'dead') this.model.root.visible = true;
     }
     this.st += dt;
+    if(this.guardWait>0){
+      this.guardWait-=dt;
+      if(this.guardWait<=0)this.guard=3;
+    }
     this.updateDrop(dt);
     this.lightT = Math.max(0, this.lightT - dt);
     this.blindT = Math.max(0, this.blindT - dt);
@@ -865,11 +874,17 @@ class Askling {
           break;
         }
         if (!this.hasClub) { this.setState('rocks'); break; }
-        const mayAttack = this.cooldown <= 0 && director.canAttack(this);
+        const mayAttack = this.cooldown <= 0 && director.canAttack(this,player);
         if (this.state === 'chase') {
           if (mayAttack && dist < ATTACK_RANGE * (this.reach ?? 1)) {
             director.take(this);
+            this.pattern=(this.pattern+1)%4;
+            this.red=this.pattern===3;
+            this.chain=this.pattern===2;
+            this.windTime=this.red?.94:this.pattern===0?1.12:.66;
+            if(director.attackers.size>1)this.windTime+=.13;
             this.setState('windup');
+            director.onWarning?.(this.red);
             w.sfx.play('growl');
             break;
           }
@@ -898,7 +913,7 @@ class Askling {
       }
       case 'windup':
         if (this.st < 0.42) this.faceTowards(player.feet.x, player.feet.z, 9, dt);
-        if (this.st > 0.66) {
+        if (this.st > (this.windTime||.66)) {
           this.setState('strike');
           this.hitDone = false;
         }
@@ -913,17 +928,22 @@ class Askling {
           w.sfx.play('swing', { vol: 0.8 });
           const cos = dist > 0.01 ? (dx * fx + dz * fz) / dist : 1;
           if (playerOk && dist < HIT_RANGE * (this.reach ?? 1) && cos > 0.45 && Math.abs(player.feet.y - this.pos.y) < 1.6) {
-            const res = player.takeHit(this.dmg ?? 1, this.pos);
+            const res = player.takeHit((this.dmg??1)+(this.red?1:0), this.pos,{unblockable:this.red});
             if (res === 'blocked') {
               w.onBlocked(this);
-              if(player.parried)this.stagger(w);
+              if(player.parried){this.guard=0;this.guardWait=2;this.stagger(w);}
               else this.setState('recover');
               break;
             }
             if (res === 'hit') { w.onPlayerHit(this); director.onTraitHit?.(this, player, w); }
           }
         }
-        if (this.st > 0.2) this.setState('recover');
+        if(this.st>.2){
+          if(this.chain&&dist<3.1){
+            this.chain=false;this.windTime=.44;
+            this.setState('windup');
+          }else this.setState('recover');
+        }
         break;
       }
       case 'rear':
@@ -1057,7 +1077,8 @@ class Askling {
     const sw = Math.sin(a.phase) * 0.6 * walk;
     let armR = -sw * 0.6, armL = sw * 0.6, torsoX = 0.35, torsoY = 0, headX = 0, armRz = 0.1;
     if (this.state === 'windup') {
-      const k = Math.min(1, st / 0.45);
+      const feint=this.pattern===0?Math.sin(Math.PI*Math.min(1,Math.max(0,st-.32)/.44)):0;
+      const k = Math.min(1, st / .41)-feint*.67;
       armR = -2.8 * k;
       torsoX = 0.35 - 0.45 * k;
       torsoY = 0.3 * k;
@@ -1182,6 +1203,13 @@ class Askling {
       m.M.glow.color.setRGB(1 * (0.6 + glow * 0.4), 0.42 * (0.6 + glow * 0.4), 0.12);
     }
 
+    if(this.state==='windup'){
+      const warn=(this.windTime||.66)-st;
+      if(this.red||warn<.29){
+        const power=warn<.15?.95:.48;
+        for(const mat of m.mats)mat.emissive.setRGB(power,this.red?.014:power*.64,this.red?.008:power*.14);
+      }
+    }
     m.root.position.copy(this.pos);
     m.root.rotation.y = this.facing;
     this.excl.visible = this.exclT > 0;
@@ -1400,7 +1428,7 @@ export class Enemies {
     this.octree = octree;
     this.isSafe = isSafe;
     this.list = [];
-    this.attacker = null;
+    this.attackers=new Set();this.spacing=0;
     this.active = true;
     this.cleared = new Set();
     this.area = null;
@@ -1577,7 +1605,7 @@ export class Enemies {
   // Cello kommer till ett område: fienderna där står på sina platser igen
   enterArea(id) {
     this.area = id;
-    this.attacker = null;
+    this.attackers=new Set();this.spacing=0;
     // Förstärkningar och stenar hör till det område de kallades i
     for (const r of this.rocks) r.mesh.removeFromParent();
     this.rocks = [];
@@ -1601,7 +1629,7 @@ export class Enemies {
   // Under prologen finns inga asklingar i byn; efteråt reser de sig ur askan
   setActive(on) {
     this.active = on;
-    this.attacker = null;
+    this.attackers=new Set();this.spacing=0;
     for (const e of this.list) {
       if (e.group !== 'world' || e.reserve) continue;
       e.reset();
@@ -1616,16 +1644,22 @@ export class Enemies {
     }
   }
 
-  canAttack(e) {
-    return !this.attacker || this.attacker === e;
+  // Högst två, från skilda håll. Andra angriparen ger alltid lite extra tid.
+  canAttack(e,p) {
+    if(this.attackers.has(e)||!this.attackers.size)return true;
+    if(this.attackers.size>=2||this.spacing>0||!p)return false;
+    const a=this.attackers.values().next().value;
+    const angle=o=>Math.atan2(o.pos.x-p.feet.x,o.pos.z-p.feet.z);
+    return Math.abs(wrap(angle(e)-angle(a)))>1.65;
   }
 
   take(e) {
-    this.attacker = e;
+    this.attackers.add(e);
+    this.spacing=.28;
   }
 
   release(e) {
-    if (this.attacker === e) this.attacker = null;
+    this.attackers.delete(e);
   }
 
   // Fällrum: fienderna i rummet vaknar, och rummet är klart när alla är besegrade
@@ -1650,7 +1684,7 @@ export class Enemies {
   }
 
   resetAll() {
-    this.attacker = null;
+    this.attackers=new Set();this.spacing=0;
     for (const e of this.list) {
       if (e.group === 'world' && !this.active) continue;
       if (e.trapGroup && this.cleared.has(e.trapGroup)) continue;
@@ -1666,7 +1700,11 @@ export class Enemies {
   }
 
   update(dt, w) {
-    if (this.attacker && !this.attacker.targetable) this.attacker = null;
+    this.spacing=Math.max(0,this.spacing-dt);
+    for(const a of this.attackers){
+      if(!a.targetable||!['windup','strike','rear','charge','recover'].includes(a.state)
+          ||a.pos.distanceToSquared(w.player.feet)>900)this.release(a);
+    }
     const ctx = { ...w, director: this };
     const p = w.player;
     const near = [];

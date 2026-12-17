@@ -14,6 +14,7 @@ function prepare(stage){
       A.cur.root.add(e.model.root);e.animate(.02);e.model.root.visible=true;
     });
     window.action=n=>r.tick(1/60,{shield:n>=36&&n<60,attack:n===68||n===96,dodge:n===144});
+    if(stage===6)window.action=n=>r.tick(1/60,{attack:n===0,attackHeld:n<67,dodge:n===135,moveX:n>=130&&n<153?1:0});
     window.view=a=>[a.add(V(0,0,-.7)),stage===5?V(4.5,.73,1.2):V(7,4.4,4)];
     return;
   }
