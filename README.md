@@ -2,7 +2,11 @@
 
 Ett 3D-äventyr i världen The Shattered Realm, flytande öar i en evig storm, byggt med [Three.js](https://threejs.org) och spelbart direkt i webbläsaren.
 
-**Version:** prototyp 0.25.0 · The Crown of Othrys
+**Version:** prototyp 0.25.1 · The Crown of Othrys
+
+## Vad är nytt i 0.25.1
+
+Cello behöver en kvarts sekund för att nå löpfart. Vid tvärvändning glider han i gruset. Dubbeltryck på hopp vid en kant för ett längre språng. En rullning precis före nedslag tar upp stöten från höga fall.
 
 ## Vad är nytt i 0.25.0
 

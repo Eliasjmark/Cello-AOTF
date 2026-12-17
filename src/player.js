@@ -13,7 +13,7 @@ const CARRY_SEAT = { x: 0.14, y: 0.9, z: 0.46 };
 const R = 0.35, HEIGHT = 1.7;
 export const RUN_SPEED = 6.6;
 const WALK_SPEED = 2.4, LOCK_SPEED = 4.6, SHIELD_SPEED = 1.9, PRISM_SPEED = 2.2;
-const ACCEL = 48, DECEL = 40, AIR_ACCEL = 10;
+const DECEL = 40, AIR_ACCEL = 10;
 const GRAVITY = 30, MAX_FALL = 42;
 const JUMP_V = 7.6, AUTO_JUMP_V = 7.4, JUMP_MIN_SPEED = 4.2;
 const COYOTE = 0.1, JUMP_BUFFER = 0.12;
@@ -689,7 +689,10 @@ export class Player {
     if (input.trident && this.hasTrident && !this.carried && !this.mount && !this.heavy && (this.state === 'move' || this.state === 'attack')) this.startDash();
     // Prisman sänks när Cello hugger, hoppar, rullar, tar upp skölden eller blir träffad
     if (this.prismUp && (this.state !== 'move' || input.attack || input.jump || input.dodge || input.shield || input.slam)) this.setPrism(false);
-    this.jumpHeld = !!input.jumpHeld;
+    this.skid=Math.max(0,this.skid-dt);
+    this.edgeTap=Math.max(0,this.edgeTap-dt);
+    this.leapTime=Math.max(0,this.leapTime-dt);
+    this.jumpHeld = !!input.jumpHeld || this.leapTime>0;
     this.stateT += dt;
     this.updateWater(dt, input);
     this.onIce = this.grounded && this.iceAt && !this.swimming ? this.iceAt(this.feet) : null;
@@ -793,7 +796,20 @@ export class Player {
         const chill = this.slowT > 0 ? 0.58 : 1;
         tvx = this.wish.x * speed * mag * chill;
         tvz = this.wish.z * speed * mag * chill;
-        accel = mag > 0.01 ? ACCEL : DECEL;
+        const reversing = this.vel.dot(this.wish)<-5 && mag>.5;
+        if(reversing && this.grounded && !this.onIce && !this.skid && !carrying && !this.heavy){
+          this.skid=.28;
+          this.onSkid?.();
+        }
+        accel = mag > .01 ? (this.skid ? feel.pivot : feel.accel) : feel.brake;
+        // Bara ett extra tryck direkt efter avstamp vid en verklig kant ger språng.
+        if(input.jump && this.edgeTap>0 && this.jumping && !this.heavy && !this.lockTarget && !carrying && mag>.5 && this.wish.dot(this.vel)>3){
+          this.edgeTap=this.jumpBuf=0;
+          this.leapTime=.34;
+          this.jumpHeld=true;
+          this.vel.set(this.wish.x*feel.leap,7.6,this.wish.z*feel.leap);
+        }
+        if(this.leapTime && !this.grounded){tvx=this.vel.x;tvz=this.vel.z;}
         airControl = mag > 0.01;
         allowAuto = !this.lockTarget && !this.shielding && !carrying && !this.heavy && !this.prismUp;
         turnRate = this.grounded ? (this.shielding ? 0 : carrying ? 10 : this.heavy ? 9 : this.prismUp ? 7 : 16) : 6;
@@ -901,7 +917,7 @@ export class Player {
     if (this.wallRun) this.facing = Math.atan2(this.wallRun.dir.x, this.wallRun.dir.z);
     this.facing = wrap(this.facing);
     // Lutar mot väggen vid väggspring
-    this.model.body.rotation.z = approach(this.model.body.rotation.z, this.wallRun ? -this.wallRun.side * 0.42 : 0, 12, dt);
+    this.model.body.rotation.z = approach(this.model.body.rotation.z, this.wallRun ? -this.wallRun.side * 0.42 : this.sprinting ? .36*(fx*this.wish.z-fz*this.wish.x) : 0, 12, dt);
 
     this.updateFeet();
     this.updateAim();
@@ -936,6 +952,10 @@ export class Player {
         this.tryWallRun(n);
         if (this.wallRun) { this.coyote = 0; this.jumpBuf = 0; this.onJump?.(); return; }
       }
+    }
+    if(this.speed>5 && !this.swift && !this.carried){
+      _ray.set(_w.copy(this.collider.start).addScaledVector(this.wish,1.3),_down);
+      if(!this.world.rayIntersect(_ray,1.55))this.edgeTap=feel.edgeTime;
     }
     this.vel.y = this.swift ? SWIFT_JUMP_V : JUMP_V;
     this.jumping = true;
@@ -1343,7 +1363,15 @@ export class Player {
 
   land() {
     const impact = -this.airVy;
-    if (impact > 7) this.anim.land = Math.min(1, impact / 22);
+    this.edgeTap=this.leapTime=0;
+    const rolling=this.dodgeBuf>0 && this.energy>=feel.dodge && !this.exhausted && !this.heavy && !this.carried;
+    if(this.state==='move' && !this.mount && !this.swimming && !this.inDraft && !this.autoWalk && impact>feel.hurtLand && !rolling){
+      this.hp=Math.max(0,this.hp-(impact>32?2:1));
+      this.invuln=.68;
+      this.setState(this.hp?'hurt':'dead');
+      this.onHurt?.(this.hp);
+    }
+    if (impact > 7 && !rolling) this.anim.land = Math.min(1, impact / 22);
     this.onLand?.(impact);
   }
 
@@ -1414,6 +1442,14 @@ export class Player {
     };
     let rate = 16;
 
+    if(this.state==='move' && this.grounded && !this.carried && !this.mount){
+      const k=clamp01((a.land-feel.hardLand/44)*1.8);
+      P.torsoX+=k*.84;
+      P.hipsY-=.19*k+.12*this.skid/.28;
+      P.armRx-=.7*k;
+      P.torsoZ+=k*.22;
+      P.legL-=this.skid;
+    }
     if(this.sprinting){P.torsoX+=.17;P.headX-=.1;P.elbowR-=.21;P.elbowL-=.21;}
     if(this.exhausted){P.torsoX+=.22+.076*Math.sin(a.t*11);P.headX+=.11;}
     // Sköld uppe

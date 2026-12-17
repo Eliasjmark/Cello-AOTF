@@ -2,10 +2,12 @@
 import * as THREE from 'three';
 export const feel = {
   sprint:9.5, hold:.16, capacity:100, sprintTime:5.6, regenTime:1.5, pause:.43,
+  accel:26, brake:32, pivot:38, edgeTime:.26, leap:11, hardLand:13, hurtLand:25,
   dodge:19, block:12, swim:14, wall:21
 };
 
 export function resetEnergy(p){
+  p.skid=p.edgeTap=p.leapTime=0;
   p.energy=feel.capacity;
   p.rest=p.fadeRing=p.runHold=0;
   p.exhausted=p.sprinting=p.runPressed=false;

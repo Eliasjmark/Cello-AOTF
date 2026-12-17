@@ -403,6 +403,7 @@ async function start(saved = {}) {
   player.onAutoJump = () => sfx.play('hup', { vol: 0.7 });
   const showEnergy=energyDisplay();
   player.onTired=()=>sfx.play('pant');
+  player.onSkid=()=>fx.burst('debris',player.feet,9,0xa58c65);
   player.onLand = (impact) => { if (impact > 6) sfx.play(player.heavy ? 'heavystep' : 'land', { vol: Math.min(1, impact / 18) }); };
   // 0.18: fotstegen låter efter underlaget (gräs, snö, trä, grus, sten)
   const surfaceAt = () => {
