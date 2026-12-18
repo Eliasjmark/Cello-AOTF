@@ -229,6 +229,10 @@ export class Cinema {
     if(actor?.pos) {
       const lying=actor.pose==='lie', hurt=actor.pose==='hurt';
       const target=actor.pos.clone().add(V(0,lying?.48:hurt?.86:actor.id==='lyra'?1.5:1.36,0));
+      if(hurt){
+        actor.model.head.getWorldPosition(target);
+        target.y+=.093;target.z+=.32;
+      }
       const hero=p.clone().add(V(0,1.4,0));
       const axis=hero.clone().sub(target).setY(0).normalize(),side=V(axis.z,0,-axis.x);
       const reverse=!this.isChoice&&d.i%3===2;
@@ -238,9 +242,10 @@ export class Cinema {
         s.lights.flash(key,0xffbc8c,3.8,4.2,6.1);
       }
       const focus=reverse?hero:target;
-      const size=this.isChoice?3.3:lying?2.65:2.05;
+      const size=this.isChoice?3.3:lying?2.65:hurt?1.68:2.05;
       const pos=focus.clone().addScaledVector(axis,(reverse?-1:1)*(size-.3*k)).addScaledVector(side,(this.isChoice?2.65:1.08));
       pos.y+=(hurt||lying?.59:.12)+.09*(1-k);
+      if(hurt&&!reverse&&!this.isChoice)pos.copy(target).add(V(1.45-.21*k,1.25,1.04));
       if(this.isChoice)target.lerp(hero,.5);
       this.frame(pos,focus,47-4*k);
       if(actor.model?.head&&!lying){

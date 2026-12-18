@@ -10,7 +10,8 @@ export function face(head,M,o){
   const id=o.id||'',mar=id==='maren',ly=id==='lyra',child=o.scale<.8;
   const seed=[...id].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,73);
   const a=(seed%13)/13,b=(seed%17)/17;
-  const spacing=mar?35:ly?31.5:31+5*b;
+  const elder=!!o.beard||['edda','rhea','ysolde'].includes(id);
+  const spacing=mar?33:ly?31.5:31+5*b;
   const jaw=mar?.89:ly?.72:o.beard?1.07:.7+.27*a;
   const node=new T.Group();head.add(node);
   node.scale.set(.00133*(mar?.994:.948+b*.07),.00131*(child?.96:1),.00134);
@@ -30,6 +31,7 @@ export function face(head,M,o){
     return -3+100*Math.sqrt(Math.max(.0001,1-t*t))*dom(x,y)+gauss(y-45,49)*54+cheek+orbit+nose+muzzle;
   }
   const skin=portrait(M.skin,.036);
+  skin.roughness=.63;
   const profile=(u,v)=>{
     const y=40+236*v,t=2*pi*(u-.5),x=Math.sin(t)*width(y);
     const z=Math.cos(t)>0?depth(x,y):(-3+gauss(y-45,49)*54+98*Math.cos(t)*Math.sin(pi*v)**.47);
@@ -37,6 +39,17 @@ export function face(head,M,o){
   };
   surface(node,skin,mar||ly?100:52,mar||ly?68:38,profile);
   const {face:detail,lids,brows,lips,eyes}=craftFace(node,null,{skin:skin.color,brow:M.hair.color,depth,spacing,eye:mar?0x43532e:ly?0x274159:0x725335});
+  for(const s of [-1,1]){
+    ball(node,skin,s*86,136,-2,14,26,12);
+    curve(node,skin,[[s*86,154,7],[s*93,151,8],[s*93,128,10],[s*88,121,7]],3.4);
+    if(elder)for(let j=0;j<3;j++){
+      const pts=Array.from({length:8},(_,i)=>{
+        const x=s*(37+i*4),y=144-3*j-4*Math.sin(i*.48);
+        return [x,y,depth(x,y)+.58];
+      });
+      curve(detail,cloth(M.skin.color.clone().multiplyScalar(.69)),pts,.64,9);
+    }
+  }
   if(mar){
     const freckles=cloth(0x9a5640);
     for(let i=0;i<38;i++){
@@ -46,7 +59,11 @@ export function face(head,M,o){
   }
   if(!bald){
     ball(node,M.hair,0,193,-25,99,96,98);
-    ball(node,M.hair,0,235,20,88,54,78);
+    const cap=(u,v)=>{
+      const t=2*pi*u,a=v*(1.17+.73*(1-Math.cos(t))+.08*Math.sin(5*t+b)+.05*Math.sin(11*t));
+      return [98*Math.sin(a)*Math.sin(t),176+117*Math.cos(a),109*Math.sin(a)*Math.cos(t)-4];
+    };
+    surface(node,M.hair,60,21,cap);
     const paths=[];
     for(const s of [-1,1]){
       const push=p=>paths.push(p.map(([x,y,z])=>[x*s,y,z]));
@@ -61,6 +78,15 @@ export function face(head,M,o){
     if(mar||ly)for(const s of [-1,1])for(let i=0;i<11;i++){
       const d=i*2;
       paths.push([[-23,264+d,49],[s*31,267-d,81],[s*(72-d*.52),226-d,89],[s*(78+d*.5),181-d,73],[s*87,129-d*2,64],[s*(68+d),67-2*d,72]]);
+    }
+    for(let i=0;i<39;i++){
+      const n=(i-19)/83;
+      paths.push(Array.from({length:8},(_,j)=>{
+        const v=j/7;
+        const p=cap(n+.028*Math.sin(v*3+i*.06),.06+.99*v);
+        p[1]+=3;p[2]+=3;
+        return p;
+      }));
     }
     const strands=tufts(detail,paths,seed,mar||ly?4:2,M.hair.color);
     strands.userData.solo=true;
@@ -102,8 +128,8 @@ export function mantle(parent,M,o,w){
   const hood=o.hairStyle==='hood',mar=o.id==='maren';
   const trim=cloth(hood?0xc7a569:0xc29870),coat=portrait(cloth(hood?o.hood:mar?0x684232:o.shawl||o.top||0x624533),39);
   const path=(u,v)=>{
-    const a=pi*2*u,t=Math.cos(a),r=(.105+.277*v)*(1+.036*Math.cos(a*11+v)+.018*Math.cos(v*17-a*6));
-    return [Math.sin(a)*r*w,.683-.181*v-.079*v*t*t+.016*Math.cos(a*3+v),r*t*.692*w];
+    const a=pi*2*u,t=Math.cos(a),r=(.098+(.236+(hood?.014:0))*v)*(1+.036*Math.cos(a*11+v)+.018*Math.cos(v*17-a*6));
+    return [Math.sin(a)*r*w,.674-.146*v-.125*v*t*t+.022*Math.cos(a*3+v)+.007*Math.sin(a*11+v*3),r*t*.739];
   };
   surface(parent,coat,54,17,path);
   for(const v of [.042,.89,.965])curve(parent,trim,Array.from({length:55},(_,i)=>path(i/54,v)),v===.89?.002:.004,60);

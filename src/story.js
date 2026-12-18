@@ -188,8 +188,10 @@ export class Story {
       this.sfx.play('roar', { vol: Math.max(0.15, 1 - d / 60) });
       if (d < 30) this.rig.shake(0.35 * (1 - d / 30));
     };
+    this.titan.onShed=p=>this.fx.burst('ash',p.clone().add(V(Math.sin(this.titan.t*4)*1.5,4.7,0)),3);
     this.titan.onImpact = (kind, pos) => {
       const d = pos.distanceTo(this.player.feet);
+      if(kind==='step'&&d>36)return;
       this.sfx.play('stomp', { at:pos, vol: Math.max(0.3, 1 - d / 40) });
       this.rig.shake(Math.max(0.15, 0.7 - d / 25));
       this.fx.burst('ash', pos.clone().setY(pos.y + 0.3), kind === 'slam' ? 26 : 14);

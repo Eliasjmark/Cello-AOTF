@@ -3,6 +3,7 @@
 import { basalt, fissures } from './basalt.js';
 import * as THREE from 'three';
 import { Capsule } from 'three/addons/math/Capsule.js';
+import { form } from './anatomy.js';
 import { mergeRigid } from './geom.js';
 
 const MAX_HP = 4;
@@ -1252,8 +1253,8 @@ class Bat {
     const dark = lam(0x22232c), wing = lam(0x34303e);
     const glow = new THREE.MeshBasicMaterial({ color: 0x8fe4ff });
     const root = new THREE.Group();
-    const body = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.24, 0.38), dark);
-    const head = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.2, 0.2), dark);
+    const body = new THREE.Mesh(form(.31,.255,.41), dark);
+    const head = new THREE.Mesh(form(.24,.23,.22), dark);
     head.position.set(0, 0.06, 0.24);
     root.add(body, head);
     [-1, 1].forEach((s) => {
@@ -1267,7 +1268,7 @@ class Bat {
     this.wings = [-1, 1].map((s) => {
       const g = new THREE.Group();
       g.position.set(0.14 * s, 0.04, 0);
-      const m = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.03, 0.42), wing);
+      const m = new THREE.Mesh(form(.67,.043,.44), wing);
       m.position.x = 0.3 * s;
       const edge = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.02, 0.03), glow);
       edge.position.set(0.3 * s, 0.01, 0.2);

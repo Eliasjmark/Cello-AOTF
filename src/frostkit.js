@@ -1,3 +1,4 @@
+import { finishCreature,form } from './anatomy.js';
 // Byggdelar för Frostgiant's Maw (0.16): glidis (Cello glider rakt fram tills han slår i något), stenblock att
 // stanna mot, rimfrostgaller (Cello kommer inte igenom, men Lokis skugga gör det), roterande nav i labyrinten
 // (en spak vrider ringen och byter vilka gångar som är öppna), och bossarna: isvargen Hati och frostjätten Thrym.
@@ -301,6 +302,7 @@ export class Hati {
     this.center = center.clone();
     this.radius = radius;
     this.model = buildWolf(M);
+    finishCreature(this.model,'wolf');
     scene.add(this.model.root);
     this.pos = center.clone();
     this.chestPos = new THREE.Vector3();
@@ -573,6 +575,7 @@ export class Thrym {
     this.center = center.clone();
     this.home = home.clone();
     this.model = buildGiant(M);
+    finishCreature(this.model,'ice');
     scene.add(this.model.root);
     this.pos = home.clone();
     this.chestPos = new THREE.Vector3();

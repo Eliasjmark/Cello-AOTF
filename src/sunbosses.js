@@ -1,3 +1,4 @@
+import { finishCreature,form } from './anatomy.js';
 // Pyramidens väktare (0.7):
 //  · Khepri (miniboss) – en jättelik skarabé med ett skal som svärdet studsar på. Den stormar rakt fram
 //    och blir yr när den krockar med en vägg eller pelare. Markslaget (hammaren) vänder den på rygg,
@@ -13,7 +14,7 @@ const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const approach = (cur, target, rate, dt) => cur + (target - cur) * (1 - Math.exp(-rate * dt));
 const lam = (c, extra = {}) => new THREE.MeshStandardMaterial({ color: c, flatShading: true, ...extra });
 const B = (w, h, d, m, x = 0, y = 0, z = 0) => {
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+  const mesh = new THREE.Mesh(form(w,h,d), m);
   mesh.position.set(x, y, z);
   return mesh;
 };
@@ -95,6 +96,7 @@ function buildScarab() {
 export class Khepri {
   constructor(scene, home, bounds, pillars, groundAt) {
     this.model = buildScarab();
+    finishCreature(this.model,'brass');
     mergeRigid(this.model.root);
     scene.add(this.model.root);
     this.home = home.clone();

@@ -1,3 +1,4 @@
+import { finishCreature,form } from './anatomy.js';
 // Byggdelar för The Windbound Spire (0.14): ett torn av vit marmor och brons, byggt kring Hermes' Wing Sandals.
 //
 //   · Uppvindar (updraft): luftpelare som lyfter Cello. Några blåser alltid, andra öppnas med vindventiler.
@@ -248,6 +249,7 @@ export class BrassWeaver {
     this.room = room;
     this.groundAt = groundAt;
     this.model = buildWeaver();
+    finishCreature(this.model,'brass');
     scene.add(this.model.root);
     // Kärnan i bröstet: blå när den ligger öppen
     this.coreMat = new THREE.MeshBasicMaterial({ color: 0x3a4a5a });
@@ -573,6 +575,7 @@ export class Typhon {
     this.ringY = o.ringY ?? 6; // den övre ringens höjd
     this.pillars = o.pillars ?? []; // [{ x, z, r }] skydd mot vinden
     this.model = buildTyphon();
+    finishCreature(this.model,'stone');
     scene.add(this.model.root);
     this.home = new THREE.Vector3(center.x + Math.sin(side) * (this.radius + 9), center.y - 10, center.z + Math.cos(side) * (this.radius + 9));
     this.pos = this.home.clone();

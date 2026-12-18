@@ -1,3 +1,4 @@
+import { form } from './anatomy.js';
 import { basalt, fissures } from './basalt.js';
 // En försvagad titan: fortfarande enorm, men förkrympt efter kriget mot gudarna.
 // Utan reliker går den inte att skada. Brutna kedjor från fängelset djupt i jorden hänger kvar.
@@ -57,20 +58,30 @@ export function buildTitan(o = {}) {
   const leg = (s) => {
     const g = new THREE.Group();
     g.position.set(0.8 * s, 0, 0);
-    g.add(B(1.0, 2.0, 1.1, M.stone, 0, -1.0, 0));
+    const limb=new THREE.Mesh(form(1.26,2.38,1.31,[.78,1,.85,.77,1,.97,.86,.75],.071),M.stone);
+    limb.position.set(-.07*s,-.93,0);g.add(limb);
+    g.add(B(.98,.76,.74,M.dark,0,-1.23,.38));
     g.add(B(1.2, 0.5, 1.6, M.dark, 0, -2.15, 0.2));
-    g.add(B(0.1, 1.0, 0.04, glow, 0.2 * s, -0.9, 0.56));
+
     hips.add(g);
     return g;
   };
   const torso = new THREE.Group();
   torso.rotation.x = 0.25;
   hips.add(torso);
-  torso.add(B(3.0, 2.4, 1.8, M.stone, 0, 1.2, 0));
+  const sternum=new THREE.Mesh(form(3.21,3.55,2.04,[.82,.74,.71,.83,1,1.08,.94,.72],.066),M.stone);
+  sternum.position.y=1.09;torso.add(sternum);
+  for(const s of [-1,1]){
+    for(let i=0;i<5;i++){
+      const plate=B(1.23-i*.094,.64,.64,M.dark,s*(1.16-i*.123),2.27-i*.47,.49);
+      plate.rotation.z=s*(-.48+i*.16);torso.add(plate);
+    }
+    for(let i=0;i<6;i++)torso.add(B(.55,.55,.72,M.stone,s*(.42+.18*i),2.24-.058*i,.75));
+  }
   torso.add(B(2.4, 0.9, 1.4, M.dark, 0, 2.5, -0.3));
   [-1, 1].forEach((s) => torso.add(B(1.2, 0.6, 1.4, M.dark, 1.5 * s, 2.25, 0)));
   const heart=new THREE.Mesh(new THREE.IcosahedronGeometry(.29,1),glow);
-  heart.position.set(0,1.58,.81);
+  heart.position.set(0,1.58,1.17);
   torso.add(heart);
   for(const side of [-1,1]){
     for(let i=0;i<4;i++){
@@ -85,7 +96,7 @@ export function buildTitan(o = {}) {
     }
   }
   const head = new THREE.Group();
-  head.position.set(0, 2.6, 0.6);
+  head.position.set(0, 2.69, .81);head.scale.setScalar(1.21);
   head.add(B(1.1, 1.1, 1.1, M.stone, 0, 0.3, 0));
   head.add(B(0.9, 0.35, 0.5, M.dark, 0, -0.2, 0.35));
   head.add(B(0.22, 0.12, 0.04, eye, -0.25, 0.35, 0.56));
@@ -108,9 +119,15 @@ export function buildTitan(o = {}) {
   const arm = (s) => {
     const g = new THREE.Group();
     g.position.set(1.85 * s, 2.0, 0);
-    g.add(B(0.95, 2.6, 0.95, M.stone, 0, -1.25, 0));
+    const arm=new THREE.Mesh(form(1.28,3.12,1.43,[.76,1,1.17,.71,.79,.96,1.17,.91],.075),M.stone);
+    arm.position.y=-1.24;g.add(arm);
+    for(let i=0;i<5;i++){
+      const flake=B(.74-i*.039,.94,.95,M.dark,.43*s,-.15-i*.48,.18);
+      flake.rotation.z=-s*(i<2?.53:-.4);g.add(flake);
+    }
+    g.add(B(1.57,1.4,1.69,M.stone,-s*.05,.03,0));
     g.add(B(1.3, 1.2, 1.3, M.dark, 0, -3.0, 0));
-    g.add(B(0.08, 1.2, 0.04, glow, 0.15 * s, -1.2, 0.49));
+
     // Brutna kedjor från fängelset
     for(let k=0;k<6;k++){
       const link=new THREE.Mesh(new THREE.TorusGeometry(.113,.041,6,10),M.chain);
@@ -460,6 +477,8 @@ export class Titan {
     m.torso.rotation.x = approach(m.torso.rotation.x, torsoX, rate, dt);
     m.torso.rotation.y = approach(m.torso.rotation.y, torsoY, rate, dt);
     m.head.rotation.x = approach(m.head.rotation.x, headX, 6, dt);
+    if(walk>.24&&Math.floor(t*3.2/Math.PI)!==Math.floor((t-dt)*3.2/Math.PI))this.onImpact?.('step',this.pos);
+    if(Math.floor(t*6)!==Math.floor((t-dt)*6))this.onShed?.(this.pos);
     const sw = Math.sin(t * 3.2) * 0.4 * walk;
     m.legL.rotation.x = approach(m.legL.rotation.x, -sw, 8, dt);
     m.legR.rotation.x = approach(m.legR.rotation.x, sw, 8, dt);

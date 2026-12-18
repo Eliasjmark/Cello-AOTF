@@ -1,3 +1,4 @@
+import { form } from './anatomy.js';
 // Bastionens väktare:
 //  · Järnväktaren (miniboss) – en jättelik askling i rustning med sköld och yxa.
 //    Skölden tar emot slag framifrån. Fastnar yxan i golvet, eller kommer Cello åt ryggen, går den att skada.
@@ -11,7 +12,7 @@ import { sculptTitanDwarf, sculptAvailable } from './peopleRig.js';
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const approach = (cur, target, rate, dt) => cur + (target - cur) * (1 - Math.exp(-rate * dt));
 const B = (w, h, d, m, x = 0, y = 0, z = 0) => {
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+  const mesh = new THREE.Mesh(form(w,h,d), m);
   mesh.position.set(x, y, z);
   return mesh;
 };

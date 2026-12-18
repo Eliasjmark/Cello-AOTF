@@ -9,6 +9,8 @@
 //   (Sandalerna: väggar att springa längs över klyftor. Masken: rimfrost och plattor, som i Maw.)
 //
 // Här finns också Kronos själv och de tre titanhjärtan som skyddar honom.
+import { form, finishCreature } from './anatomy.js';
+import { fissures } from './basalt.js';
 import * as THREE from 'three';
 import { box, cyl, place, rockGeo } from './geom.js';
 import { FrostWing, frostMats } from './frostkit.js';
@@ -397,7 +399,16 @@ export function buildKronos() {
   const body = new THREE.Group();
   root.add(body);
   // Manteln (som ben): en vid kon av moln, och vågor av hav runt fållen
-  const robe = new THREE.Mesh(new THREE.ConeGeometry(4.2, 7.5, 12, 3, true), M.cloud);
+  fissures(M.stone,1.47,new THREE.Color(.32,.058,.81));
+  const drape=new THREE.CylinderGeometry(1.35,4.21,7.5,84,21,true);
+  const p=drape.attributes.position;
+  for(let i=0;i<p.count;i++){
+    const x=p.getX(i),z=p.getZ(i),y=p.getY(i),a=Math.atan2(x,z);
+    const k=1+.09*Math.sin(13*a+y*.72)+.043*Math.sin(27*a+y);
+    p.setXYZ(i,x*k,y+.22*Math.sin(5*a),z*k);
+  }
+  drape.computeVertexNormals();
+  const robe = new THREE.Mesh(drape, M.cloud);
   robe.position.y = 3.75;
   body.add(robe);
   const hem = new THREE.Mesh(new THREE.TorusGeometry(3.9, 0.6, 6, 18).rotateX(Math.PI / 2), M.sea);
@@ -406,7 +417,7 @@ export function buildKronos() {
   const torso = new THREE.Group();
   torso.position.y = 7.2;
   body.add(torso);
-  const chestM = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 1.7, 4.2, 10), M.stone);
+  const chestM = new THREE.Mesh(form(4.95,5.16,4.19,[.9,.8,.86,.94,1.07,1.13,1.06,.81],.064), M.stone);
   chestM.position.y = 2.1;
   torso.add(chestM);
   // Lila ådror över bröstet, och kristallen mitt i (det enda stället där han kan skadas)
@@ -422,7 +433,7 @@ export function buildKronos() {
   crystal.position.set(0, 2.4, 2.05);
   torso.add(crystal);
   for (const s of [-1, 1]) {
-    const sh = new THREE.Mesh(new THREE.SphereGeometry(1.15, 10, 8), M.stone);
+    const sh = new THREE.Mesh(form(2.97,2.88,2.67), M.stone);
     sh.position.set(s * 2.5, 3.8, 0);
     torso.add(sh);
     // Isspetsar på axlarna
@@ -438,6 +449,16 @@ export function buildKronos() {
   torso.add(head);
   head.add(place(new THREE.Mesh(new THREE.SphereGeometry(1.2, 12, 10), M.stone), 0, 0.9, 0));
   for (const s of [-1, 1]) head.add(place(new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), M.eye), s * 0.45, 1.05, 1.02));
+  for(const s of [-1,1]){
+    const brow=place(new THREE.Mesh(form(1.13,.48,.73),M.stone),s*.51,1.38,.96);
+    brow.rotation.z=.31*s;head.add(brow);
+    head.add(place(new THREE.Mesh(form(.48,.68,.48),M.stone),s*.65,.64,.87));
+    for(let i=0;i<5;i++){
+      const icicle=place(new THREE.Mesh(new THREE.ConeGeometry(.22,1.75-i*.18,7),M.ice),s*(.12+i*.153),-.18+i*.105,1.04-i*.057);
+      icicle.rotation.z=Math.PI+s*(.15-.071*i);head.add(icicle);
+    }
+  }
+  head.add(place(new THREE.Mesh(form(.4,.8,.54),M.stone),0,.87,1.18));
   // Skägget av rimfrost
   head.add(place(new THREE.Mesh(new THREE.ConeGeometry(0.9, 1.6, 8).rotateX(Math.PI), M.ice), 0, 0.0, 0.5));
   // Kronan av is
@@ -457,11 +478,11 @@ export function buildKronos() {
     const sh = new THREE.Group();
     sh.position.set(s * 2.6, 3.6, 0);
     torso.add(sh);
-    sh.add(place(new THREE.Mesh(cyl(0.65, 0.55, 3.4, 8, 1), M.stone), 0, -1.7, 0));
+    sh.add(place(new THREE.Mesh(form(1.74,3.89,1.83), M.stone), 0, -1.7, 0));
     const el = new THREE.Group();
     el.position.y = -3.4;
     sh.add(el);
-    el.add(place(new THREE.Mesh(cyl(0.55, 0.45, 3.0, 8, 1), M.stone), 0, -1.5, 0));
+    el.add(place(new THREE.Mesh(form(1.48,3.47,1.51), M.stone), 0, -1.5, 0));
     el.add(place(new THREE.Mesh(new THREE.SphereGeometry(0.7, 8, 6), M.stone), 0, -3.2, 0));
     arms.push({ sh, el });
   }

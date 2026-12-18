@@ -1,3 +1,4 @@
+import { finishCreature,form } from './anatomy.js';
 // The Sunken Necropolis (0.12): verktygslåda för en fängelsehåla med egen identitet.
 //
 // Byggstil: svart basalt, ärgad brons, benvit kalksten och grönt andeljus (inte fästningens järn,
@@ -307,6 +308,7 @@ function buildAmmit() {
 export class Ammit {
   constructor(scene, center, pillars, groundAt, o = {}) {
     this.model = buildAmmit();
+    finishCreature(this.model,'bone');
     scene.add(this.model.root);
     this.scene = scene;
     this.center = center.clone();

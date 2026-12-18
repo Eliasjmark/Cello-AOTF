@@ -1,3 +1,4 @@
+import { clothes,armForm } from './tailoring.js';
 import { face, mantle } from './face.js';
 // Invånarna i Aetheria (och Maren i byn): figurer med egna kläder och ansikten,
 // enkla rörelser och huvuden som vänder sig mot Cello.
@@ -27,7 +28,8 @@ export function buildPerson(o) {
     mesh.position.set(x, y, z);
     return mesh;
   };
-  const W = o.width ?? 1;
+  const seed=[...(o.id||'')].reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,73);
+  const W = o.width ?? (o.id==='maren'?.798:o.id==='lyra'?.904:.896+(seed%17)*.011);
   const root = new THREE.Group();
   const body = new THREE.Group();
   root.add(body);
@@ -36,11 +38,8 @@ export function buildPerson(o) {
   body.add(hips);
   const torso = new THREE.Group();
   hips.add(torso);
-  torso.add(T(0.245 * W, 0.212 * W, 0.454, M.top, 0, 0.237, 0, 6, 0.64));
-  torso.add(T(0.24 * W, 0.24 * W, 0.08, M.extra, 0, 0.04, 0, 6, 0.7));
-  // Kjortel eller lång dräkt nedanför bältet
-  if (o.robe) hips.add(T(0.25 * W, 0.36 * W, 0.84, M.top, 0, -0.42, 0, 8, 0.75));
-  else hips.add(T(0.25 * W, 0.3 * W, 0.24, M.top, 0, -0.1, 0, 8, 0.72));
+  clothes(torso,hips,M,o,W,seed);
+  torso.add(T(0.17 * W, 0.147 * W, 0.454, M.top, 0, 0.237, 0, 6, 0.64));
   if (o.apron) torso.add(B(0.4 * W, 0.86, 0.03, M.extra, 0, 0.0, 0.17 * W));
   if (o.shawl) {
     const sh = mat(o.shawl);
@@ -66,14 +65,12 @@ export function buildPerson(o) {
     const g = new THREE.Group();
     g.position.set(0.266 * W * side, 0.502, 0);
     g.add(place(new THREE.Mesh(new THREE.IcosahedronGeometry(0.079 * W, 2), M.top), 0, -0.02, 0));
-    g.add(T(0.077 * W, 0.066 * W, 0.3, M.top, 0, -0.16, 0));
+
     const elbow = new THREE.Group();
     elbow.position.y = -0.3;
     g.add(elbow);
-    elbow.add(T(0.062 * W, 0.054 * W, 0.24, o.robe ? M.top : M.skin, 0, -0.11, 0));
-    elbow.add(place(new THREE.Mesh(new THREE.SphereGeometry(.055,10,7).scale(.84,1.15,.88),M.skin),0,-.268,.005));
-    for(let i=0;i<4;i++)elbow.add(place(new THREE.Mesh(new THREE.CapsuleGeometry(.011,.046,2,6),M.skin),-.014*side,-.316+.004*i,.035-i*.021));
-    elbow.add(T(.064*W,.062*W,.024,M.extra,0,-.214,0));
+    armForm(g,elbow,side,M,o,W);
+    elbow.add(T(.054*W,.047*W,.039,M.extra,0,-.193,0));
     torso.add(g);
     g.userData.elbow = elbow;
     return g;
@@ -85,9 +82,11 @@ export function buildPerson(o) {
     const knee = new THREE.Group();
     knee.position.y = -0.42;
     g.add(knee);
+    knee.add(place(new THREE.Mesh(new THREE.SphereGeometry(.086,14,9).scale(W,1.08,W),M.bottom),0,0,.005));
     knee.add(T(0.078 * W, 0.068 * W, 0.22, M.bottom, 0, -0.1, 0));
     knee.add(T(0.095, 0.09, 0.24, M.boots, 0, -0.29, 0));
     knee.add(place(new THREE.Mesh(new THREE.SphereGeometry(.092,14,7).scale(.93,.68,1.51),M.boots),0,-.38,.05));
+    for(const dy of [-.19,-.32])knee.add(T(.099,.098,.021,M.extra,0,dy,0));
     hips.add(g);
     g.userData.knee = knee;
     return g;
@@ -242,7 +241,13 @@ export class Npc {
     else if (pose === 'kneel') { legL = legR = 0.1; kneeL = kneeR = 1.6; hipsY = 0.52; torsoX = 0.45; headX = 0.35; armL = armR = -0.4; elbowL = elbowR = -0.5; }
     else if (pose === 'lie') { bodyX = -Math.PI / 2; armLz = -0.25; armRz = 0.25; kneeL = 0.1; kneeR = 0.25; }
     else if (pose === 'read') { armL = -0.5; armR = -0.4; elbowL = elbowR = -1.0; headX = 0.35; torsoX = 0.08; }
-    else if (pose === 'hurt') { bodyX = -1.35; legL = -0.3; legR = 0.2; kneeL = 0.6; kneeR = 0.2; armL = -0.3; armRz = 0.9; }
+    else if(pose==='hurt'){
+      bodyX=-Math.PI*.504;
+      torsoX=.21+.031*Math.sin(this.t*3.1);headX=.16;
+      legR=-.75;legL=-1.24;kneeR=1.11;kneeL=1.72;
+      armR=-1.52;armRz=-.21;elbowR=-1.72;
+      armL=-.43;armLz=.19;elbowL=-1.76+.08*Math.sin(this.t*2.7);
+    }
     else if (pose === 'hammer') {
       const c = (this.t % 1.6) / 1.6;
       armR = c < 0.6 ? -0.9 - 1.6 * (c / 0.6) : -2.5 + 1.8 * Math.min(1, (c - 0.6) / 0.08);
@@ -255,6 +260,22 @@ export class Npc {
     if (pose === 'stand' && !moving) {
       const b = Math.sin(this.t * 2) * 0.012;
       hipsY += b;
+    }
+    const resting=pose==='hurt';
+    m.body.rotation.y=resting?1.31:0;
+    m.body.position.y=resting?.298:0;
+    if(resting)m.body.rotation.x=bodyX;
+    if(pose==='stand'||pose==='read'||pose==='hammer'){
+      torsoX+=.016*Math.sin(this.t*2.7);
+      if(this.talking){armL-=.35+.14*Math.sin(this.t*4);elbowL-=.46+.33*Math.sin(this.t*4.2);}
+      if(moving&&groundAt&&dist<12){
+        for(const s of [-1,1]){
+          const y=groundAt(this.pos.x+Math.cos(this.facing)*s*.13,this.pos.y+.32,this.pos.z-Math.sin(this.facing)*s*.13);
+          if(y==null||y<this.pos.y||y>this.pos.y+.23)continue;
+          const k=Math.sqrt((y-this.pos.y)*2);
+          if(s<0){kneeL+=k;legL-=k*.5;}else{kneeR+=k;legR-=k*.5;}
+        }
+      }
     }
     const r = 10;
     m.legL.rotation.x = approach(m.legL.rotation.x, legL, r, dt);
@@ -274,7 +295,8 @@ export class Npc {
 
     // Huvudet följer Cello när han är nära
     let look = 0, lookX = headX;
-    if (dist < 5 && pose !== 'lie') {
+    if(resting){look=-.49+.04*Math.sin(this.t*1.4);lookX+=.045*Math.sin(this.t*2.1);}
+    else if (dist < 5 && pose !== 'lie') {
       look = Math.max(-1, Math.min(1, wrap(Math.atan2(dx, dz) - this.facing)));
       if (this.talking) lookX = headX * 0.3;
     }
@@ -293,7 +315,7 @@ export class Npc {
       m.root.position.x-=Math.cos(this.facing)*k*.13;
       m.root.position.z+=Math.sin(this.facing)*k*.13;
     }
-    m.root.rotation.y = this.facing;
+    m.root.rotation.y = resting ? -.48 : this.facing;
     m.expression?.(this.t,pose,this.talking && !this.silent,dist,look);
     m.sync?.();
   }

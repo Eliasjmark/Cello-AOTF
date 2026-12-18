@@ -2,6 +2,7 @@
 // byborna i Willowmere, spåkvinnan som vet nästa uppdrag och spejaren i Stormreach.
 // Här finns också butikerna, kistorna, eldfaten som tänds med lyktan, djuren och övningsdockan.
 import * as THREE from 'three';
+import { fleece,form } from './anatomy.js';
 import { animateLid } from './chestlid.js';
 import { Npc } from './npcs.js';
 import { SWORD_MAX } from './player.js';
@@ -61,8 +62,9 @@ function buildAnimal(kind, M) {
   // Runda muskler och hovar men behåll fotpunkterna och ledernas rotationscentrum.
   const B=(w,h,d,m,x,y,z)=>{
     const leg=h>3.1*w && y<=h*.53 && y>0;
-    const geo=leg?new THREE.CapsuleGeometry(w*.52,Math.max(0,h-w*1.04),3,9):new THREE.SphereGeometry(1,14,9).scale(w*.585,h*.58,d*.592);
+    const geo=leg?new THREE.CapsuleGeometry(w*.52,Math.max(0,h-w*1.04),3,9):form(w,h,d);
     const b=new THREE.Mesh(geo,m);b.position.set(x,y,z);
+    if(!leg&&d>.48&&h>.23)fleece(b,730,kind==='goat'?.083:.047);
     if(leg&&kind!=='chicken'){
       const hoof=new THREE.Mesh(new THREE.SphereGeometry(1,10,6).scale(w*.6,w*.44,d*.68),M.furDark);
       hoof.position.set(0,-h/2+w*.44,d*.128);b.add(hoof);
@@ -138,6 +140,13 @@ function buildAnimal(kind, M) {
     body.add(B(0.06, 0.05, 0.08, M.pumpkin, 0, 0.5, 0.27));
     body.add(B(0.04, 0.08, 0.1, M.clothRed, 0, 0.62, 0.16));
     body.add(B(0.18, 0.12, 0.1, M.white, 0, 0.42, -0.2));
+    for(const s of [-1,1]){
+      body.add(B(.042,.046,.046,M.furDark,s*.072,.534,.183));
+      for(let j=0;j<7;j++){
+        const quill=B(.052,.126,.19,M.white,s*.123,.328-j*.008,-.01-j*.019);
+        quill.rotation.x=-.19-j*.086;body.add(quill);
+      }
+    }
     for (const s of [-1, 1]) { const l = B(0.03, 0.2, 0.03, M.pumpkin, 0.07 * s, 0.1, 0); body.add(l); legs.push(l); }
   } else {
     const goat = kind === 'goat';
@@ -1355,6 +1364,7 @@ export class Folk {
       if (pd < min && pd > 1e-4) P.nudge((px / pd) * (min - pd), (pz / pd) * (min - pd));
       if (pd < 6 && Math.random() < dt * 0.06 && a.kind !== 'camel') this.sfx.play(a.kind === 'goat' ? 'goat' : a.kind === 'cow' ? 'moo' : a.kind === 'horse' ? 'neigh' : 'cluck', { vol: Math.max(0.2, 1 - pd / 6) });
       const m = a.m;
+      m.body.scale.y=1+.007*Math.sin(a.t*2.7);
       m.root.position.copy(a.pos);
       m.root.rotation.y = a.facing;
       const sw = moving ? Math.sin(a.t * 9) * 0.5 : 0;

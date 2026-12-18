@@ -1,3 +1,4 @@
+import { finishCreature,form } from './anatomy.js';
 // Byggdelar för The Drowned Temple (0.15): bassänger med vattennivåer, tidvattenhjul (vrids med fast mark under
 // fötterna), tidvattenaltaren (treudden), bronssigill som inte går att vrida under vatten, bubbelkällor att andas
 // vid, spröda koraller som treudden slår sönder, sjöborrar som sticks och galler som tryckplattor öppnar en stund.
@@ -487,6 +488,7 @@ export class Karkinos {
     this.pillars = pillars; // [{ x, z, r }]
     this.groundAt = groundAt;
     this.model = buildCrab();
+    finishCreature(this.model,'shell');
     scene.add(this.model.root);
     this.pos = center.clone();
     this.chestPos = new THREE.Vector3();
@@ -780,6 +782,7 @@ export class Ketos {
     this.surface = o.surface;
     this.floorY = center.y;
     this.model = buildKetos();
+    finishCreature(this.model,'shell');
     scene.add(this.model.root);
     this.trail = [];
     this.pos = new THREE.Vector3();

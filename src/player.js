@@ -498,6 +498,7 @@ export class Player {
       r.rotation.set(0, Math.PI / 2, 0);
       r.position.set(0, 0, 0);
       r.scale.setScalar(0.86 / this.model.root.scale.x); // samma storlek som när hon står (Cellos skala ärvs)
+      m.body.position.y=0;
       m.body.rotation.set(-1.2, 0, 0);
       m.hips.position.y = 0.86;
       m.torso.rotation.set(-0.15, 0, 0);

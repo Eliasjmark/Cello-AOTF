@@ -2,7 +2,11 @@
 
 Ett 3D-äventyr i världen The Shattered Realm, flytande öar i en evig storm, byggt med [Three.js](https://threejs.org) och spelbart direkt i webbläsaren.
 
-**Version:** prototyp 0.25.8 · The Crown of Othrys
+**Version:** prototyp 0.26.0 · The Crown of Othrys
+
+## Vad är nytt i 0.26.0
+
+Maren ligger på sidan och andas i ruinerna. Samtalskameran följer hennes huvud. Bybor har sydda plagg, ledade armar och händer med fingrar. Basaltlager bryter upp titanens silhuett, Kronos mantel har veck och flera djur har hårstrån. De nya näten genereras i projektet. De ersätter inte alla återstående grundformer med egna skulpturer.
 
 ## Vad är nytt i 0.25.8
 
