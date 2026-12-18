@@ -1,3 +1,5 @@
+import {massif} from '../landforms.js';
+import {form} from '../anatomy.js';
 // Mount Othrys (0.21): titanernas berg, öster om The Frostmarch. Här kröntes titanerna en gång, och hit gick
 // Kronos när han fick en kropp. Ön är kal sten under ett evigt åskväder; mitt på den reser sig berget, och
 // porten in till The Crown of Othrys (den sista fängelsehålan) ligger i dess västra fot.
@@ -96,26 +98,8 @@ export function buildOthrys(B, areas) {
   // ---------- berget ----------
   const by = H(MT.x, MT.z);
   {
-    // Bergets kropp: tre staplade koner av mörk sten, med snö på axlarna
-    const layers = [[MT.r, 34, 0], [MT.r * 0.66, 30, 26], [MT.r * 0.36, 26, 50]];
-    for (const [r, h, y0] of layers) {
-      const cone = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.62, r, h, 18, 3), OM.slate);
-      cone.position.set(MT.x, by + y0 + h / 2 - 2, MT.z);
-      B.solid(cone);
-      const cap = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.6, r * 0.66, 1.6, 18, 1), OM.snow);
-      cap.position.set(MT.x, by + y0 + h - 2.4, MT.z);
-      B.add(cap);
-    }
-    // Klippor och utsprång längs sidorna, så att berget inte ser ut som en tårta
-    for (let k = 0; k < 26; k++) {
-      const an = (k / 26) * Math.PI * 2 + (k % 3) * 0.13, lv = k % 3;
-      const r = [MT.r * 0.92, MT.r * 0.68, MT.r * 0.42][lv], hh = [6, 30, 54][lv];
-      if (Math.abs(an - Math.PI) < 0.32 && lv === 0) continue; // porten
-      const m = new THREE.Mesh(rockGeo(5 + (k % 4) * 2.2, 3320 + k, 1.3), OM.slate);
-      m.position.set(MT.x + Math.cos(an) * r, by + hh + (k % 2) * 3, MT.z + Math.sin(an) * r);
-      m.rotation.y = k;
-      if (lv === 0) B.solid(m); else B.add(m);
-    }
+    massif(B,MT.x,by,MT.z,MT.r,82,OM.slate,1.7,true);
+    B.hidden(new THREE.CylinderGeometry(MT.r*.36,MT.r,78,32),MT.x,by+37,MT.z);
     // Kronan: spetsar av svart sten runt toppen, med lila ljus mellan dem
     for (let k = 0; k < 9; k++) {
       const an = (k / 9) * Math.PI * 2, r = MT.r * 0.22;
@@ -143,7 +127,7 @@ export function buildOthrys(B, areas) {
     a.gate = { x: gx, z: 0, y: gy };
     for (const s of [-1, 1]) {
       B.solid(place(new THREE.Mesh(box(4, 18, 4, 2), OM.statue), gx - 6, gy + 9, s * 7));
-      B.deco(new THREE.Mesh(new THREE.SphereGeometry(1.8, 10, 8), OM.statue), gx - 6, gy + 19.6, s * 7);
+      B.deco(new THREE.Mesh(form(3.2,3.2,3.3,undefined,.074), OM.statue), gx - 6, gy + 19.6, s * 7);
       B.deco(new THREE.Mesh(box(3.4, 1.2, 3.4, 1), OM.dark), gx - 6, gy + 0.6, s * 7);
     }
     B.solid(place(new THREE.Mesh(box(6, 3.4, 18, 2), OM.statue), gx - 6, gy + 19.2, 0));
@@ -169,12 +153,19 @@ export function buildOthrys(B, areas) {
     const g = B.groupAt(x, y, z, ry);
     B.put(g, new THREE.Mesh(box(6, 2, 6, 2), OM.slate), 0, 1, 0, true);
     // Benen (det ena avbrutet), och kroppen som har fallit omkull bredvid
-    B.put(g, new THREE.Mesh(cyl(0.9, 1.1, 7, 8, 2), OM.statue), -1.3, 5.5, 0, true);
-    B.put(g, new THREE.Mesh(cyl(0.9, 1.1, 3.2, 8, 2), OM.statue), 1.3, 3.6, 0, true);
-    const torso = B.put(g, new THREE.Mesh(box(4.4, 6, 2.6, 2), OM.statue), 6.6, 1.3, 1.2, true);
+    B.put(g, new THREE.Mesh(form(2.15,7,2.12), OM.statue), -1.3, 5.5, 0, true);
+    B.put(g, new THREE.Mesh(form(2.12,3.2,2.21), OM.statue), 1.3, 3.6, 0, true);
+    const torso = B.put(g, new THREE.Mesh(form(4.4,6,2.6,[.65,.76,.72,.84,1,1,.95,.48],.07), OM.statue), 6.6, 1.3, 1.2, true);
     torso.rotation.set(0, 0.4, Math.PI / 2);
-    const head = B.put(g, new THREE.Mesh(new THREE.SphereGeometry(1.8, 10, 8), OM.statue), 3.8, 1.6, 5.4, true);
+    const head = B.put(g, new THREE.Mesh(form(3.2,3.2,3.3,undefined,.074), OM.statue), 3.8, 1.6, 5.4, true);
     head.scale.set(1, 1.15, 1);
+    for(const s of [-1,1]){
+      B.put(head,new THREE.Mesh(form(1.52,.46,.74),OM.statue),.68*s,.45,1.45).rotation.z=s*.21;
+      B.put(head,new THREE.Mesh(form(.86,.21,.53),OM.slate),.6*s,.18,1.5);
+      B.put(torso,new THREE.Mesh(form(2.57,2.08,.94),OM.statue),s*1.04,1.13,1.1);
+      B.put(torso,new THREE.Mesh(form(1.67,3.39,1.72),OM.statue),s*2.61,1.14,.11).rotation.z=s*.46;
+    }
+    B.put(head,new THREE.Mesh(form(.61,1.25,.84),OM.statue),0,.05,1.74);
     // Vad titanen bar: en åskvigg, en snäcka, en klubba eller ett klot
     if (kind === 'storm') B.put(g, new THREE.Mesh(box(0.5, 5, 0.5, 1).rotateZ(0.8), OM.bronze), -3.5, 2.5, 3, false);
     if (kind === 'sea') B.put(g, new THREE.Mesh(new THREE.ConeGeometry(1.2, 3, 7).rotateZ(1.2), OM.bronze), -3.4, 1.4, 3.4, false);

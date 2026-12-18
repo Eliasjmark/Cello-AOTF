@@ -1,3 +1,4 @@
+import {massif} from '../landforms.js';
 // The Frostmarch (0.16): ett land av snö norr om The Galecrown. Renskötarbyn Rimeholt ligger i söder, en frusen sjö
 // (blank is, Cello halkar) i väster, och i norr reser sig en glaciär med huvudet av en frusen jätte. Gapet är porten
 // till Frostgiant's Maw. Utomhus är det kallt: utan lykta eller eld fryser Cello.
@@ -298,6 +299,7 @@ export function buildFrost(B, areas) {
 
   // ---------- kulisser: isberg i fjärran ----------
   for (const [x, z, r, y] of [[-300, -60, 60, 10], [290, 30, 54, 18], [-240, 230, 44, -4], [250, -250, 46, 6], [0, -320, 70, 26]]) {
+    massif(B,FX+x,y-2,z,r*.8,r*1.28,M.snow,x);
     B.backdrop(FX + x, z, r, y, 2630 + x, { topMat: M.snow, rings: 6, segs: 28 });
   }
 

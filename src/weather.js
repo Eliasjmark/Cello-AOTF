@@ -59,7 +59,10 @@ export class Weather {
     }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    this.rainMat = new THREE.LineBasicMaterial({ color: 0xa6b4c6, transparent: true, opacity: 0, depthWrite: false, fog: true });
+    const colors=new Float32Array(DROPS*8);
+    for(let i=0;i<DROPS;i++)colors.set([.63,.76,.9,.56+.42*Math.sin(i*3),.54,.72,1,0],i*8);
+    geo.setAttribute('color',new THREE.BufferAttribute(colors,4));
+    this.rainMat = new THREE.LineBasicMaterial({ vertexColors:true, transparent:true, opacity:0,depthWrite:false,fog:true });
     this.rain = new THREE.LineSegments(geo, this.rainMat);
     this.rain.frustumCulled = false;
     this.rain.visible = false;
@@ -199,7 +202,7 @@ export class Weather {
       this.rainMat.opacity = Math.min(0.6, 0.42 * rain);
       const p = this.rain.geometry.attributes.position.array, sd = this.seeds;
       const cx = camera.position.x, cy = camera.position.y, cz = camera.position.z;
-      const fall = FALL * (0.85 + rain * 0.15), len = 0.55 + rain * 0.25, slant = 0.12;
+      const fall = FALL * (0.85 + rain * 0.15), base = .22+rain*.08;
       for (let i = 0; i < DROPS; i++) {
         let y = sd[i * 3 + 1] - fall * dt;
         if (y < -TOP) y += TOP * 2;
@@ -207,6 +210,7 @@ export class Weather {
         // Dropparna ligger still i världen; bara de närmaste kamerans ruta ritas
         const x = (((sd[i * 3] - cx) % BOX) + BOX * 1.5) % BOX - HALF;
         const z = (((sd[i * 3 + 2] - cz) % BOX) + BOX * 1.5) % BOX - HALF;
+        const len=base*(.71+.36*Math.sin(i*7)),slant=.18+.09*Math.sin(i+cy*.2);
         const o = i * 6;
         p[o] = cx + x; p[o + 1] = cy + y; p[o + 2] = cz + z;
         p[o + 3] = cx + x + slant * len; p[o + 4] = cy + y + len; p[o + 5] = cz + z;

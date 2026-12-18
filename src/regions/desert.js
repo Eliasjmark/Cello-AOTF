@@ -1,3 +1,4 @@
+import {massif} from '../landforms.js';
 // The Ember Wastes: öknen bakom den gyllene porten. Sanddyner, halvt begravda ruiner av solgudens
 // rike, oasen Sunwell (vila, handel, prästinnan Nefret), en förstörd karavan där Cello får välja,
 // och längst i öster The Sun-Scorched Pyramid som svävar över avgrunden.
@@ -50,6 +51,17 @@ export function buildDesert(B, areas) {
     tint: (x, z) => 0.82 + 0.2 * Math.sin(x * 0.045 + Math.sin(z * 0.03) * 2.2),
   });
   const H = isl.H;
+  for(let i=0;i<12;i++){
+    const x=X0+Math.cos(i*2.4)*169,z=Math.sin(i*2.4)*169;
+    if(Math.abs(z)<38||Math.abs(x-X0)<45)continue;
+    massif(B,x,H(x,z)-3,z,14+i,19+i,M.sandRock,i);
+    B.hidden(new THREE.CylinderGeometry(3,14+i,18,15),x,H(x,z)+7,z);
+  }
+  for(let i=0;i<68;i++){
+    const x=X0+Math.cos(7*i)*i*2.2,z=Math.sin(7*i)*i*2.2;
+    const g=B.groupAt(x,H(x,z)-.06,z,i);
+    for(let j=-3;j<=3;j++)B.put(g,new THREE.Mesh(new THREE.CylinderGeometry(.008,.045,.58+.18*Math.cos(j*i),5),M.woodDark),j*.08,.23,.09*Math.cos(j)).rotation.z=-j*.41;
+  }
   for (const r of roads) B.road(r.pts, r.w, H, M.roadStone, 0.06);
 
   // ---------- bron från den gyllene porten och dimman ----------
@@ -342,9 +354,8 @@ export function buildDesert(B, areas) {
   B.backdrop(X0 - 560, 40, 220, -6, 811, { rings: 10, segs: 56, amp: 3, hills: 6, hillFreq: 0.02 });
   for (const [x, z, r, y] of [[-60, -330, 60, 18], [90, -360, 70, 26], [220, -300, 40, 10]]) {
     const b = B.backdrop(X0 + x, z, r, y, 820 + x, { topMat: M.sandRock, rings: 6, segs: 28 });
-    for (let k = 0; k < 4; k++) {
-      const px = X0 + x + (k - 1.5) * r * 0.35, pz = z + Math.sin(k * 1.9) * r * 0.3, h = 24 + hash2(k, x) * 30;
-      B.deco(new THREE.Mesh(new THREE.ConeGeometry(r * 0.2, h, 5), M.sandRock), px, b.H(px, pz) + h / 2 - 2, pz);
+    for(let k=-1;k<=1;k++){
+      massif(B,X0+x+r*.52*k,y-3,z+Math.sin(x+k)*r*.23,r*(k?.51:.76),r*(k?.67:1.04),M.sandRock,x+k);
     }
   }
   {

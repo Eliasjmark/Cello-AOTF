@@ -1,3 +1,4 @@
+import {ship} from '../landforms.js';
 // The Shattered Sea (0.15): ett innanhav i en enorm skål av klippa, söder om The Galecrown. Fiskebyn Brinehollow
 // står på pålar vid norra stranden, en fyr lyser (eller inte) på en klippa i nordost, och mitt i havet sticker
 // en bruten treudd upp ur vattnet: där under ligger The Drowned Temple, där Kronos sägs sova.
@@ -316,10 +317,8 @@ export function buildSea(B, areas) {
     const g = B.groupAt(WRECK.x, y + 0.6, WRECK.z, 0.7);
     g.rotation.z = 0.35;
     g.updateWorldMatrix(true, false);
-    B.put(g, new THREE.Mesh(box(4.4, 2.2, 12, 2), SM.hull), 0, 1.1, 0, true);
-    B.put(g, new THREE.Mesh(cyl(0.2, 0.25, 9, 6, 1), M.woodDark), 0, 5.5, 1.5);
-    const sail = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3, 4, 3), SM.sail);
-    B.put(g, sail, 0.2, 6.6, 1.5);
+    ship(B,g,M,SM);
+    B.put(g,new THREE.Mesh(cyl(.17,.24,9,12,1),M.woodDark),0,4.7,1.5);
     B.chest('seaWreck', WRECK.x - 3.6, y + 0.1, WRECK.z + 2.4, -0.8, { shards: 15 });
   }
   a.map.pois.push({ x: WRECK.x, z: WRECK.z, label: 'Shipwreck', icon: 'ruin' });

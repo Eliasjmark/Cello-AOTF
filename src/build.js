@@ -401,7 +401,8 @@ export function createBuilder(scene, lights) {
       for (let j = 0; j <= segs; j++) {
         const a = (j / segs) * Math.PI * 2;
         const jit = noise.noise(Math.cos(a) * 2.5 + li * 1.7, Math.sin(a) * 2.5, seed + li) * 0.12;
-        const r = ringR[j % segs] * (f + jit);
+        const shelf=.16*Math.cos(5*a+seed)+.083*Math.sin(11*a+seed);
+        const r = ringR[j % segs] * Math.max(.07, f+jit+(collide?0:(shelf+.09)*Math.sin(f*3)));
         const y = baseY - 0.5 + dy * scaleY + noise.noise(Math.cos(a) * 4, Math.sin(a) * 4, seed + li * 3) * 0.7 * Math.max(1, scaleY * 0.5);
         upos.push(cx + Math.cos(a) * r, y, cz + Math.sin(a) * r);
         uuv.push((j / segs) * perim / 4, y / 4);
@@ -409,6 +410,14 @@ export function createBuilder(scene, lights) {
         ucol.push(s, s, s * 1.04);
       }
     });
+    if(!collide&&baseR>=16){
+      for(let j=0;j<11;j++){
+        const angle=j*2.4+seed,rad=baseR*(.38+.27*Math.cos(9*j)),length=depth*(.31+.25*Math.sin(6.6*j));
+        const root=new THREE.Mesh(new THREE.DodecahedronGeometry(1,0),M.rock);
+        root.scale.set(.18*baseR,length,.16*baseR);root.rotation.z=.17*Math.sin(j);
+        deco(root,cx+Math.cos(angle)*rad,baseY-depth*.44,cz+Math.sin(angle)*rad);
+      }
+    }
     const tipIndex = upos.length / 3;
     upos.push(cx, baseY - depth, cz);
     uuv.push(0, (baseY - depth) / 4);
@@ -947,7 +956,15 @@ export function createBuilder(scene, lights) {
     const g = groupAt(x, y, z, ry);
     const slope = Math.hypot(w / 2, h), ang = Math.atan2(h, w / 2);
     [-1, 1].forEach((s) => {
-      const p = new THREE.Mesh(box(slope, 0.05, len, 2), mat);
+      const cloth=new THREE.PlaneGeometry(slope,len,15,19).rotateX(-Math.PI/2),v=cloth.attributes.position;
+      for(let i=0;i<v.count;i++){
+        const x=v.getX(i),z=v.getZ(i),w=Math.max(0,1-(2*x/slope)**2);
+        v.setY(i,w*(-.095+.029*Math.cos(18*z+2*x))+.035*Math.cos(z*4.5));
+      }
+      cloth.computeVertexNormals();
+      const fabric=mat.clone();fabric.side=THREE.DoubleSide;
+      const p=new THREE.Mesh(cloth,fabric);
+      for(const d of [-1,1])g.add(place(new THREE.Mesh(new THREE.CylinderGeometry(.027,.034,slope,7).rotateZ(-s*ang+Math.PI/2),M.woodDark),s*w/4,h/2,d*len/2));
       p.position.set((s * w) / 4, h / 2, 0);
       p.rotation.z = -s * ang;
       g.add(p);

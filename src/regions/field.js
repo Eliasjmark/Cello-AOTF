@@ -1,3 +1,4 @@
+import {massif} from '../landforms.js';
 // The Stormvale: det stora fältet. En ö så stor att den ser ut som sammanhängande land, med kullar,
 // vägar, ruiner, en stencirkel, en fallen gudastaty, skogsdungar och sjöar.
 // Härifrån går vägarna till Willowmere i öster, Stormreach i norr och stormstenen i sydost.
@@ -33,7 +34,7 @@ export function buildField(B, areas) {
     ],
     roads,
     dips: [{ x: X0 + 60, z: -160, r: 22, depth: 2.4 }, { x: X0 - 60, z: 60, r: 10, depth: 1.4 }],
-    grass: 6500,
+    grass: 19700,
     tint: (x, z) => 0.9 + 0.12 * Math.sin(x * 0.03 + Math.cos(z * 0.025) * 2),
   });
   const H = isl.H;
@@ -179,6 +180,19 @@ export function buildField(B, areas) {
     B.flowers(x, H(x, z), z, 6, 1.6);
   }
 
+  for(const [x,z,r] of [[-64,34,11],[32,-23,18],[-113,-14,22],[55,114,18],[-38,95,11],[90,-60,11]])grove(X0+x,z,9,r,.45);
+  for(let i=0;i<145;i++){
+    const x=X0+Math.cos(i*23.77)*(14+i*1.14),z=Math.sin(i*23.77)*(14+i*1.14);
+    B.flowers(x,H(x,z),z,9,2.1);
+    if(i%3===0)B.bush(x,H(x,z),z,1.35);
+  }
+  for(const r of roads)for(const d of [-.89,.89]){
+    const track=r.pts.map(([x,z],k)=>{
+      const [a,b]=r.pts[Math.max(0,k-1)],[c,e]=r.pts[Math.min(r.pts.length-1,k+1)],w=d/Math.hypot(c-a,e-b);
+      return [x+w*(e-b),z-w*(c-a)];
+    });
+    B.road(track,.12,H,M.dirt,.076);
+  }
   // ---------- stormstenen i sydost och stenvägen mot den gyllene porten ----------
   const stonePos = V3(X0 + 192, 0, 86);
   stonePos.y = H(stonePos.x, stonePos.z);
@@ -287,24 +301,9 @@ export function buildField(B, areas) {
   // ---------- kulisser: Stormreach och stormens öga i norr, Willowmere i öster ----------
   for (const [x, z, r, y] of [[-60, -380, 60, 20], [50, -420, 70, 34], [-160, -350, 40, 8], [150, -360, 44, 14]]) {
     const b = B.backdrop(X0 + x, z, r, y, 360 + x, { topMat: M.rockTop, rings: 6, segs: 28 });
-    for (let k = 0; k < 6; k++) {
-      const px = X0 + x + (k - 2.5) * r * 0.28, pz = z + Math.sin(k * 1.7) * r * 0.3, h = 30 + hash2(k, x) * 40;
-      B.deco(new THREE.Mesh(new THREE.ConeGeometry(r * 0.2, h, 6), M.rock), px, b.H(px, pz) + h / 2 - 2, pz);
+    for(let k=-1;k<=1;k++){
+      massif(B,X0+x+r*.52*k,y-3,z+Math.sin(x+k)*r*.23,r*(k?.51:.76),r*(k?.67:1.04),M.rock,x+k);
     }
-  }
-  // Stormens öga: ett mörkt molnhjul långt i norr, där blixtarna slår
-  {
-    const swirl = new THREE.Group();
-    swirl.position.set(X0, 120, -620);
-    B.add(swirl);
-    for (let i = 0; i < 14; i++) {
-      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: B.smokeTex, color: 0x1e2028, transparent: true, opacity: 0.85, depthWrite: false, fog: false }));
-      const ang = (i / 14) * Math.PI * 2, r = 60 + (i % 3) * 30;
-      sp.position.set(Math.cos(ang) * r, (i % 4) * 8, Math.sin(ang) * r * 0.4);
-      sp.scale.set(140, 70, 1);
-      swirl.add(sp);
-    }
-    a.updaters.push((t) => { swirl.rotation.y = t * 0.03; });
   }
   {
     const w = B.backdrop(X0 + 330, -40, 56, 2, 371, { rings: 8, segs: 36 });

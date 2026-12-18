@@ -84,6 +84,20 @@ export function createSky(scene, env) {
         sky=sky*mix(vec3(1.),vec3(1.45,.42,.25),dusk)+vec3(.32,.54,.93)*scatter;
         sky+=mix(vec3(1.,.88,.59),vec3(1.,.36,.055),dusk)*(1.-wet)*(mie+smoothstep(.99976,.99988,mu)*5.+.38*dusk*pow(mu,12.));
         sky=mix(col+dark*vec3(.022,.035,.075),sky,day);
+        // Integrera dis och skuggade moln genom ett skikt ovanför horisonten.
+        if(h>.025 && wet>.06){
+          float tr=1.;
+          vec3 bank=vec3(0.);
+          for(int k=0;k<6;k++){
+            float z=(float(k)+.5)/6.;
+            vec2 q=d.xz*(1.15+.61*z)/(.24+h)+vec2(.009*uTime,.003*uTime);
+            float n=vnoise(q*3.1)+vnoise(q*8.9)*.35+vnoise(q*21.)*.12;
+            float a=smoothstep(.57,1.19,n)*sin(3.14159*z)*.41;
+            bank+=tr*a*(.24+.61*z)*mix(vec3(.08,.11,.21),vec3(.54,.65,.76),day);
+            tr*=1.-a;
+          }
+          sky=mix(sky,bank+sky*tr,wet*smoothstep(.025,.19,h));
+        }
         sky+=uFlash*(.3+dark)*vec3(.48,.62,1.);
         col=mix(col,sky,smoothstep(-.19,.01,h));
         col=mix(col,horizonFog,(1.-smoothstep(.0,.13,abs(h)))*.68);

@@ -943,7 +943,7 @@ async function start(saved = {}) {
       lights.area=viewArea.id;
       rig.indoor = (inDungeon() && areas.id === 'bastion' && player.feet.z < -150) || !!areas.cur?.indoor;
       sun.setEnabled(settings.shadows !== false);
-      sun.update(film.other?camera.position:player.feet, !outdoorArea(viewArea), 1);
+      sun.update(film.other?camera.position:player.feet, !outdoorArea(viewArea), 1, settings.quality===3);
       rig.extra = areas.id === 'fthrone' && world.maw.wingAt('fthrone')?.bossFight ? 4.5 : areas.id === 'othrone' && world.crown.wingAt('othrone')?.bossFight ? 5.5 : 0;
       rig.update(dt, blocked ? input.empty : inp, player);
       player.model.detail?.(camera.position.distanceTo(player.feet),settings.quality);
@@ -1176,6 +1176,7 @@ async function start(saved = {}) {
       scene.fog.color.set(storm?0x4a5269:0xa5abb2);
       moon.intensity=storm?1.42:3.34;hemi.intensity=1.36;
     }
+    sun.outer.color.copy(moon.color);sun.outer.intensity=moon.intensity;
     // Klockan och vädret uppe till vänster
     clockT -= 1;
     if (clockT <= 0) {

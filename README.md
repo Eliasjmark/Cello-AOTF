@@ -2,7 +2,11 @@
 
 Ett 3D-äventyr i världen The Shattered Realm, flytande öar i en evig storm, byggt med [Three.js](https://threejs.org) och spelbart direkt i webbläsaren.
 
-**Version:** prototyp 0.26.0 · The Crown of Othrys
+**Version:** prototyp 0.27.0 · The Crown of Othrys
+
+## Vad är nytt i 0.27.0
+
+Stormvale har fått fler dungar och blomster, hjulspår och bergsryggar. Det mörka molnhjulet av överlappande bilder är borttaget. Vid dåligt väder integreras nu sex lager molndensitet och regnet tonar ut längs dropparna. Ultra har två överlappande skuggkartor utomhus. Othrys, öknens klippor, tältduk och skeppsvrakets spant, bordläggning och segel byggs med ny egengjord geometri.
 
 ## Vad är nytt i 0.26.0
 

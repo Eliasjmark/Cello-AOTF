@@ -42,7 +42,27 @@ export class SunShadows {
     s.bias = -0.0006;
     s.normalBias = 0.05;
     s.radius = 1.5;
-    scene.add(light.target);
+    // Två koncentriska kaskader. Båda lamporna motsvarar samma sol eller måne.
+    // Vikta dem efter avståndet till den inre kartans kant för att undvika dubbel belysning.
+    const token='getDirectionalLightInfo( directionalLight, directLight );';
+    const chunks=THREE.ShaderChunk;
+    if(!chunks.lights_fragment_begin.includes('cascadeEdge')){
+      chunks.lights_fragment_begin=chunks.lights_fragment_begin.replace(token,token+`
+        #if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS == 2 && NUM_DIR_LIGHTS == 2
+          {
+            vec3 cascadeEdge=abs(vDirectionalShadowCoord[0].xyz / vDirectionalShadowCoord[0].w - 0.5);
+            float weight=smoothstep(.394,.488,max(max(cascadeEdge.x,cascadeEdge.y),cascadeEdge.z));
+            directLight.color *= UNROLLED_LOOP_INDEX == 0 ? 1.0-weight : weight;
+          }
+        #endif
+      `);
+    }
+    const outer=this.outer=new THREE.DirectionalLight();
+    outer.visible=false;outer.castShadow=true;
+    const c=outer.shadow.camera;
+    Object.assign(c,{left:-114,right:114,top:114,bottom:-114,near:1,far:450});c.updateProjectionMatrix();
+    outer.shadow.mapSize.set(2048,2048);outer.shadow.bias=-.00023;outer.shadow.normalBias=.084;
+    scene.add(light.target,outer,outer.target);
     light.castShadow = true;
     this.texel = (2 * EXT) / MAP;
   }
@@ -55,7 +75,8 @@ export class SunShadows {
   }
 
   // focus: Cellos fötter · indoor: kameran strax ovanför, så att taket inte kastar skugga
-  update(focus, indoor = false, strength = 1) {
+  update(focus, indoor = false, strength = 1, wide=false) {
+    this.outer.visible=this.enabled&&wide&&!indoor&&strength>.05;
     if (!this.enabled) return;
     const L = this.light;
     L.castShadow = strength > 0.05;
@@ -80,5 +101,11 @@ export class SunShadows {
       s.camera.updateProjectionMatrix();
     }
     s.intensity = strength;
+    if(this.outer.visible){
+      const o=this.outer,step=228/2048;
+      o.target.position.copy(_r).multiplyScalar(Math.round(a/step)*step).addScaledVector(_u,Math.round(b/step)*step).addScaledVector(_d,c);
+      o.target.updateMatrixWorld();
+      o.position.copy(o.target.position).addScaledVector(_d,235);
+    }
   }
 }
