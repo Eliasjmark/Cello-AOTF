@@ -1,0 +1,3212 @@
+[
+  {
+    "id": "123f023467",
+    "who": "Narrator",
+    "text": "Long ago, the gods walked among us.",
+    "file": "123f023467.ogg.b64"
+  },
+  {
+    "id": "08846bb766",
+    "who": "Narrator",
+    "text": "When they left, the world cracked like a dropped plate, and its pieces rose into the sky.",
+    "file": "08846bb766.ogg.b64"
+  },
+  {
+    "id": "3c7138117f",
+    "who": "Narrator",
+    "text": "We call what is left the Shattered Realm.",
+    "file": "3c7138117f.ogg.b64"
+  },
+  {
+    "id": "172c1e69ea",
+    "who": "Narrator",
+    "text": "The gods left things behind.",
+    "file": "172c1e69ea.ogg.b64"
+  },
+  {
+    "id": "8e851da5d0",
+    "who": "Narrator",
+    "text": "A hammer that called the thunder. Sandals that outran the wind. A spear that ruled the sea.",
+    "file": "8e851da5d0.ogg.b64"
+  },
+  {
+    "id": "7c28df4e2c",
+    "who": "Narrator",
+    "text": "Relics that still hold a part of their power, if anyone knew where to look.",
+    "file": "7c28df4e2c.ogg.b64"
+  },
+  {
+    "id": "740ebd1640",
+    "who": "Narrator",
+    "text": "Then the storm came.",
+    "file": "740ebd1640.ogg.b64"
+  },
+  {
+    "id": "ea5e240d43",
+    "who": "Narrator",
+    "text": "Out of it walked the titans, giants of stone and fire.",
+    "file": "ea5e240d43.ogg.b64"
+  },
+  {
+    "id": "2166c90ba2",
+    "who": "Narrator",
+    "text": "They burn every village in their path, and no one knows what they want.",
+    "file": "2166c90ba2.ogg.b64"
+  },
+  {
+    "id": "e27bd6db26",
+    "who": "Narrator",
+    "text": "On a small island at the edge of the forest, south of the village of Hollowbrook, lives a boy named Cello.",
+    "file": "e27bd6db26.ogg.b64"
+  },
+  {
+    "id": "581271b02c",
+    "who": "Narrator",
+    "text": "He has two goats, a straw dummy, and a sword he has never swung at anything that could swing back.",
+    "file": "581271b02c.ogg.b64"
+  },
+  {
+    "id": "4dca76be61",
+    "who": "Narrator",
+    "text": "This morning, the storm reached Hollowbrook.",
+    "file": "4dca76be61.ogg.b64"
+  },
+  {
+    "id": "715106e23d",
+    "who": "Maren",
+    "text": "HELP! Somebody... please, help us!",
+    "file": "715106e23d.ogg.b64"
+  },
+  {
+    "id": "5e7e131db3",
+    "who": "Narrator",
+    "text": "An orange glow flickers in the window. The scream came from Hollowbrook.",
+    "file": "5e7e131db3.ogg.b64"
+  },
+  {
+    "id": "77ff44e4cf",
+    "who": "Narrator",
+    "text": "The village is burning.",
+    "file": "77ff44e4cf.ogg.b64"
+  },
+  {
+    "id": "4704a729a6",
+    "who": "Maren",
+    "text": "Help...! Is anyone there?",
+    "file": "4704a729a6.ogg.b64"
+  },
+  {
+    "id": "0be0e8a5ac",
+    "who": "Maren",
+    "text": "Cello... is that you? The titan came out of the storm. It took everyone.",
+    "file": "0be0e8a5ac.ogg.b64"
+  },
+  {
+    "id": "cc68be98cf",
+    "who": "Maren",
+    "text": "My leg... I can't walk.",
+    "file": "cc68be98cf.ogg.b64"
+  },
+  {
+    "id": "a7241f267d",
+    "who": "Maren",
+    "text": "It's still standing over there by the cliff. If you go now, maybe you can catch it.",
+    "file": "a7241f267d.ogg.b64"
+  },
+  {
+    "id": "5ae8eb6b24",
+    "who": "Maren",
+    "text": "But I won't make it here alone. Please.",
+    "file": "5ae8eb6b24.ogg.b64"
+  },
+  {
+    "id": "c343b3ceca",
+    "who": "Maren",
+    "text": "Thank you... Aetheria lies beyond the bridge to the north. Through the gate in the wall.",
+    "file": "c343b3ceca.ogg.b64"
+  },
+  {
+    "id": "7bbbfe151c",
+    "who": "Maren",
+    "text": "Cello... no. Don't go...",
+    "file": "7bbbfe151c.ogg.b64"
+  },
+  {
+    "id": "2bd62c74b7",
+    "who": "Lyra",
+    "text": "Maren is resting now. What you did means more than you know.",
+    "file": "2bd62c74b7.ogg.b64"
+  },
+  {
+    "id": "d540db2b68",
+    "who": "Lyra",
+    "text": "Vane told me you faced the titan alone. I understand your anger. But anger is not enough against them.",
+    "file": "d540db2b68.ogg.b64"
+  },
+  {
+    "id": "2c55a43901",
+    "who": "Lyra",
+    "text": "I wish I could tell you what the titans are. I cannot. No one can.",
+    "file": "2c55a43901.ogg.b64"
+  },
+  {
+    "id": "e0443ba2d4",
+    "who": "Lyra",
+    "text": "They came out of the storm, and the villages began to burn. Why they hunt us... I do not know.",
+    "file": "e0443ba2d4.ogg.b64"
+  },
+  {
+    "id": "7064e1a9a6",
+    "who": "Lyra",
+    "text": "But I have spent my life reading the old stones. The runes speak of gods who once walked this land.",
+    "file": "7064e1a9a6.ogg.b64"
+  },
+  {
+    "id": "852c0e09b1",
+    "who": "Lyra",
+    "text": "And of things the gods left behind. Relics that still hold a part of their power: Thor's hammer, the swift shoes of Hermes, the lightning of Zeus.",
+    "file": "852c0e09b1.ogg.b64"
+  },
+  {
+    "id": "f205a4f1ea",
+    "who": "Lyra",
+    "text": "If the gods could stand against such things, perhaps their relics still can.",
+    "file": "f205a4f1ea.ogg.b64"
+  },
+  {
+    "id": "2130608922",
+    "who": "Lyra",
+    "text": "One inscription speaks of a shard of Thor's hammer in The Tempest Bastion, a burned-out fortress of iron far to the north, beyond the Stormvale.",
+    "file": "2130608922.ogg.b64"
+  },
+  {
+    "id": "e7e2440547",
+    "who": "Lyra",
+    "text": "The stone gate north of the camp once led there. I think I have finally understood how to wake it. Come.",
+    "file": "e7e2440547.ogg.b64"
+  },
+  {
+    "id": "40a511fdf1",
+    "who": "Lyra",
+    "text": "The stone gate in the north. Come, I will show you.",
+    "file": "40a511fdf1.ogg.b64"
+  },
+  {
+    "id": "13bda557a8",
+    "who": "Lyra",
+    "text": "Follow the stones north to Thistledown Ranch. From there the road runs through Galewind Pass and out onto the Stormvale.",
+    "file": "13bda557a8.ogg.b64"
+  },
+  {
+    "id": "c6852f9fa6",
+    "who": "Lyra",
+    "text": "The Tempest Bastion lies at the far northern edge of the Stormvale. It is a long road, Cello.",
+    "file": "c6852f9fa6.ogg.b64"
+  },
+  {
+    "id": "83ea375f84",
+    "who": "Lyra",
+    "text": "Thor's hammer is said to rest in the fortress forge, among the lightning.",
+    "file": "83ea375f84.ogg.b64"
+  },
+  {
+    "id": "69900a466f",
+    "who": "Lyra",
+    "text": "If you need a lantern or a new blade, the village of Willowmere lies east on the Stormvale. They trade there still.",
+    "file": "69900a466f.ogg.b64"
+  },
+  {
+    "id": "1b9ce4ade7",
+    "who": "Lyra",
+    "text": "The Ashlings in your village... I believe they are made from the ashes of those the titans have killed.",
+    "file": "1b9ce4ade7.ogg.b64"
+  },
+  {
+    "id": "416fc134ec",
+    "who": "Lyra",
+    "text": "The ashes of the dead, turned against the living.",
+    "file": "416fc134ec.ogg.b64"
+  },
+  {
+    "id": "4d1c941d9b",
+    "who": "Lyra",
+    "text": "The inscriptions speak of relics that are broken, not destroyed. That means they can be mended.",
+    "file": "4d1c941d9b.ogg.b64"
+  },
+  {
+    "id": "7a1998a5cf",
+    "who": "Lyra",
+    "text": "Where did the gods go? The stones do not say. Some of the runes have been scratched out, as if someone did not want them read.",
+    "file": "7a1998a5cf.ogg.b64"
+  },
+  {
+    "id": "9cf124ae0d",
+    "who": "Lyra",
+    "text": "You have it! Mjölnir's Shard... I can hear it humming.",
+    "file": "9cf124ae0d.ogg.b64"
+  },
+  {
+    "id": "344d5a3a59",
+    "who": "Lyra",
+    "text": "But something still guards the fortress. I can feel it in the storm.",
+    "file": "344d5a3a59.ogg.b64"
+  },
+  {
+    "id": "ff60445c9d",
+    "who": "Lyra",
+    "text": "The inscriptions speak of a giant with a heart of stone. Only thunder can make it stop.",
+    "file": "ff60445c9d.ogg.b64"
+  },
+  {
+    "id": "511654a835",
+    "who": "Lyra",
+    "text": "Far out on the eastern edge of the Stormvale stands a Storm Stone. It bears the same runes as this gate.",
+    "file": "511654a835.ogg.b64"
+  },
+  {
+    "id": "41cf1a5739",
+    "who": "Lyra",
+    "text": "There is a copper plate at its foot. Strike it with the hammer, and perhaps it will wake.",
+    "file": "41cf1a5739.ogg.b64"
+  },
+  {
+    "id": "5d6b978b52",
+    "who": "Lyra",
+    "text": "The golden gate in the east bears the sign of the sun. Beyond it, the stones speak of a desert where a sun god was worshipped.",
+    "file": "5d6b978b52.ogg.b64"
+  },
+  {
+    "id": "5f8e64f4fd",
+    "who": "Lyra",
+    "text": "The Storm Stone answered the hammer. Perhaps the gate will too.",
+    "file": "5f8e64f4fd.ogg.b64"
+  },
+  {
+    "id": "5de41dc98d",
+    "who": "Lyra",
+    "text": "A prism that drinks the sun... Ra's own light. Be careful in that pyramid, Cello. Something there hates the light.",
+    "file": "5de41dc98d.ogg.b64"
+  },
+  {
+    "id": "13892b69c5",
+    "who": "Lyra",
+    "text": "The desert beyond the gate... If a relic lies there, it will be in the sun god's pyramid. Nefret, the priestess at the oasis, may know more.",
+    "file": "13892b69c5.ogg.b64"
+  },
+  {
+    "id": "2a3fbda058",
+    "who": "Lyra",
+    "text": "Every heart that stops makes them stronger... I keep thinking about it.",
+    "file": "2a3fbda058.ogg.b64"
+  },
+  {
+    "id": "ca5df64e31",
+    "who": "Lyra",
+    "text": "Then every person in Aetheria is a wall against them. Every one of us who lives.",
+    "file": "ca5df64e31.ogg.b64"
+  },
+  {
+    "id": "10a5eb74cd",
+    "who": "Lyra",
+    "text": "The third titan spoke of others. Of fewer of us every day.",
+    "file": "10a5eb74cd.ogg.b64"
+  },
+  {
+    "id": "18d8dc6695",
+    "who": "Lyra",
+    "text": "We will not make it easy for them.",
+    "file": "18d8dc6695.ogg.b64"
+  },
+  {
+    "id": "f1fd7e8874",
+    "who": "Lyra",
+    "text": "Kronos. The titan king. So the songs were true, all of them.",
+    "file": "f1fd7e8874.ogg.b64"
+  },
+  {
+    "id": "d74e808236",
+    "who": "Lyra",
+    "text": "A titan over Willowmere... and a voice that called itself a king.",
+    "file": "d74e808236.ogg.b64"
+  },
+  {
+    "id": "1d0a71c67f",
+    "who": "Lyra",
+    "text": "Go to the Galecrown, Cello. Your friend Seren is right: if Typhon waits anywhere, it is in that tower.",
+    "file": "1d0a71c67f.ogg.b64"
+  },
+  {
+    "id": "a384c0cf84",
+    "who": "Lyra",
+    "text": "Anubis... the god of the dead, speaking to you. And the dead speak to you still, through his scales.",
+    "file": "a384c0cf84.ogg.b64"
+  },
+  {
+    "id": "7185ca032f",
+    "who": "Lyra",
+    "text": "Listen to them, Cello. The stones were scratched out. The dead were not.",
+    "file": "7185ca032f.ogg.b64"
+  },
+  {
+    "id": "d0cf7ba58b",
+    "who": "Lyra",
+    "text": "Ysolde in Willowmere sent word. She says the storm over the mere sounds wrong. Go and see her.",
+    "file": "d0cf7ba58b.ogg.b64"
+  },
+  {
+    "id": "9b307a5296",
+    "who": "Lyra",
+    "text": "Nefret sent word from the oasis. Since the serpent fell, the sand south of the Wastes has moved. An old doorway has opened, where the necropolis sank.",
+    "file": "9b307a5296.ogg.b64"
+  },
+  {
+    "id": "d8d8e396d3",
+    "who": "Lyra",
+    "text": "Follow the road south from the Sunwell. Whatever waits down there has waited a long time.",
+    "file": "d8d8e396d3.ogg.b64"
+  },
+  {
+    "id": "3a6a6121e0",
+    "who": "Vane",
+    "text": "Wait. Is that... Mjölnir's Shard?",
+    "file": "3a6a6121e0.ogg.b64"
+  },
+  {
+    "id": "2e82b1de4e",
+    "who": "Vane",
+    "text": "Let me see. Broken, yes. Half the head is missing.",
+    "file": "2e82b1de4e.ogg.b64"
+  },
+  {
+    "id": "5732d72bf7",
+    "who": "Vane",
+    "text": "But do you hear it hum? The lightning still lives in the iron.",
+    "file": "5732d72bf7.ogg.b64"
+  },
+  {
+    "id": "93f3a7391e",
+    "who": "Vane",
+    "text": "Find more pieces, and embers from the monsters you fell. Then we will forge it whole again. I promise you that.",
+    "file": "93f3a7391e.ogg.b64"
+  },
+  {
+    "id": "0e7b01aa1a",
+    "who": "Vane",
+    "text": "You are the one who carried the girl here. Respect, boy.",
+    "file": "0e7b01aa1a.ogg.b64"
+  },
+  {
+    "id": "9d09bd55c0",
+    "who": "Vane",
+    "text": "You again. Learned anything since last time?",
+    "file": "9d09bd55c0.ogg.b64"
+  },
+  {
+    "id": "8212c37752",
+    "who": "Vane",
+    "text": "But the relics of the gods lie scattered and broken. Find one, and bring me what you take from the monsters you fell.",
+    "file": "8212c37752.ogg.b64"
+  },
+  {
+    "id": "ad5886489c",
+    "who": "Vane",
+    "text": "Ashling embers burn for a long time. With them I can reforge what is broken.",
+    "file": "ad5886489c.ogg.b64"
+  },
+  {
+    "id": "c4c38f7836",
+    "who": "Vane",
+    "text": "Don't you strike my anvil with that thing. It's the only one we've got.",
+    "file": "c4c38f7836.ogg.b64"
+  },
+  {
+    "id": "38e1a1fed6",
+    "who": "Vane",
+    "text": "The hammer won't wait. Come back when you have something for me.",
+    "file": "38e1a1fed6.ogg.b64"
+  },
+  {
+    "id": "de4c5f7fa2",
+    "who": "Cello",
+    "text": "Has the storm always been like this?",
+    "file": "de4c5f7fa2.ogg.b64"
+  },
+  {
+    "id": "1c15087fc0",
+    "who": "Cello",
+    "text": "How does the camp get by?",
+    "file": "1c15087fc0.ogg.b64"
+  },
+  {
+    "id": "145a0764be",
+    "who": "Cello",
+    "text": "Do you ever sleep?",
+    "file": "145a0764be.ogg.b64"
+  },
+  {
+    "id": "ecb10e1da7",
+    "who": "Cello",
+    "text": "Old people talk too much.",
+    "file": "ecb10e1da7.ogg.b64"
+  },
+  {
+    "id": "b2beff9b00",
+    "who": "Cello",
+    "text": "What are Ashlings made of?",
+    "file": "b2beff9b00.ogg.b64"
+  },
+  {
+    "id": "349ef47902",
+    "who": "Cello",
+    "text": "Want to see the hammer?",
+    "file": "349ef47902.ogg.b64"
+  },
+  {
+    "id": "2d28cb8df2",
+    "who": "Cello",
+    "text": "What do you see from the bridge?",
+    "file": "2d28cb8df2.ogg.b64"
+  },
+  {
+    "id": "637dee6567",
+    "who": "Cello",
+    "text": "Go play somewhere else, kid.",
+    "file": "637dee6567.ogg.b64"
+  },
+  {
+    "id": "084252a8ce",
+    "who": "Cello",
+    "text": "Is Hollowbrook safe?",
+    "file": "084252a8ce.ogg.b64"
+  },
+  {
+    "id": "66e77b8478",
+    "who": "Cello",
+    "text": "How do you guard the bridge alone?",
+    "file": "66e77b8478.ogg.b64"
+  },
+  {
+    "id": "75b2bd31bc",
+    "who": "Cello",
+    "text": "Have you ever seen a titan up close?",
+    "file": "75b2bd31bc.ogg.b64"
+  },
+  {
+    "id": "8783363733",
+    "who": "Cello",
+    "text": "The bridge looks unguarded to me.",
+    "file": "8783363733.ogg.b64"
+  },
+  {
+    "id": "16691134a0",
+    "who": "Kael",
+    "text": "That's father's handwriting...",
+    "file": "16691134a0.ogg.b64"
+  },
+  {
+    "id": "e63e5ad1b5",
+    "who": "Kael",
+    "text": "He stayed. He stayed to guard the anvil, even as the storm came.",
+    "file": "e63e5ad1b5.ogg.b64"
+  },
+  {
+    "id": "cf3fadd429",
+    "who": "Kael",
+    "text": "He wrote that his gloves should go to the one who carries Thor's hammer. That's you, Cello.",
+    "file": "cf3fadd429.ogg.b64"
+  },
+  {
+    "id": "0c92038d39",
+    "who": "Kael",
+    "text": "Take care of them. And of yourself.",
+    "file": "0c92038d39.ogg.b64"
+  },
+  {
+    "id": "bbce843d88",
+    "who": "Kael",
+    "text": "What do you want?",
+    "file": "bbce843d88.ogg.b64"
+  },
+  {
+    "id": "dbcbfd4291",
+    "who": "Kael",
+    "text": "...That's father's handwriting.",
+    "file": "dbcbfd4291.ogg.b64"
+  },
+  {
+    "id": "b0f4b572a9",
+    "who": "Kael",
+    "text": "You left Maren. But you carried this all the way from the fortress.",
+    "file": "b0f4b572a9.ogg.b64"
+  },
+  {
+    "id": "a5374970c3",
+    "who": "Kael",
+    "text": "I don't know what to make of you, Cello. But thank you.",
+    "file": "a5374970c3.ogg.b64"
+  },
+  {
+    "id": "83df5ac3d2",
+    "who": "Kael",
+    "text": "I read father's letter every night. ...Go now.",
+    "file": "83df5ac3d2.ogg.b64"
+  },
+  {
+    "id": "7893817ded",
+    "who": "Kael",
+    "text": "Go away.",
+    "file": "7893817ded.ogg.b64"
+  },
+  {
+    "id": "dcbb3cb752",
+    "who": "Kael",
+    "text": "She called out for you. You walked the other way.",
+    "file": "dcbb3cb752.ogg.b64"
+  },
+  {
+    "id": "7894c9f40a",
+    "who": "Kael",
+    "text": "You're the one who saved my sister. My name is Kael.",
+    "file": "7894c9f40a.ogg.b64"
+  },
+  {
+    "id": "2bc26c5597",
+    "who": "Kael",
+    "text": "I don't have much. But Maren wanted you to have this.",
+    "file": "2bc26c5597.ogg.b64"
+  },
+  {
+    "id": "a21769cb37",
+    "who": "Kael",
+    "text": "Our father was a smith at the Tempest Bastion before everything burned. If you ever get there, look for his workshop.",
+    "file": "a21769cb37.ogg.b64"
+  },
+  {
+    "id": "32a4ffa5aa",
+    "who": "Kael",
+    "text": "The gloves suit you. Father would have been glad.",
+    "file": "32a4ffa5aa.ogg.b64"
+  },
+  {
+    "id": "817f92b048",
+    "who": "Kael",
+    "text": "Maren grows stronger every day. Thank you, Cello.",
+    "file": "817f92b048.ogg.b64"
+  },
+  {
+    "id": "bdab3a8ed5",
+    "who": "Kael",
+    "text": "Don't forget my father's workshop at the Tempest Bastion.",
+    "file": "bdab3a8ed5.ogg.b64"
+  },
+  {
+    "id": "3fe4e168ff",
+    "who": "Maren",
+    "text": "Kael showed me the letter from father.",
+    "file": "3fe4e168ff.ogg.b64"
+  },
+  {
+    "id": "fe8d34c2cf",
+    "who": "Maren",
+    "text": "He didn't die afraid. Somehow, that helps.",
+    "file": "fe8d34c2cf.ogg.b64"
+  },
+  {
+    "id": "f840a73acc",
+    "who": "Maren",
+    "text": "Kael says you found a piece of Thor's hammer. Is that true?",
+    "file": "f840a73acc.ogg.b64"
+  },
+  {
+    "id": "f3e29566d1",
+    "who": "Maren",
+    "text": "Then maybe we don't have to fear the thunder anymore.",
+    "file": "f3e29566d1.ogg.b64"
+  },
+  {
+    "id": "842108bf4b",
+    "who": "Maren",
+    "text": "You should rest too. You look tired.",
+    "file": "842108bf4b.ogg.b64"
+  },
+  {
+    "id": "c7712e479c",
+    "who": "Maren",
+    "text": "Cello... I'm alive. I never thought I would be.",
+    "file": "c7712e479c.ogg.b64"
+  },
+  {
+    "id": "9e1f161d7b",
+    "who": "Maren",
+    "text": "Kael has something for you. Talk to him.",
+    "file": "9e1f161d7b.ogg.b64"
+  },
+  {
+    "id": "6d70f8926e",
+    "who": "Lyra",
+    "text": "Maren? Lay her down here, gently.",
+    "file": "6d70f8926e.ogg.b64"
+  },
+  {
+    "id": "a87bb53898",
+    "who": "Lyra",
+    "text": "She's breathing. She will live, thanks to you.",
+    "file": "a87bb53898.ogg.b64"
+  },
+  {
+    "id": "5293c47913",
+    "who": "Lyra",
+    "text": "My name is Lyra. This is Aetheria, the last safe place there is.",
+    "file": "5293c47913.ogg.b64"
+  },
+  {
+    "id": "d02ac22cc8",
+    "who": "Lyra",
+    "text": "Rest by the fire when you need to. Talk to the people here, then come to me. There is something you must know about the titans.",
+    "file": "d02ac22cc8.ogg.b64"
+  },
+  {
+    "id": "cf4e8537a0",
+    "who": "Vane",
+    "text": "So you live. I found you by the bridge, half dead.",
+    "file": "cf4e8537a0.ogg.b64"
+  },
+  {
+    "id": "45f58331d7",
+    "who": "Vane",
+    "text": "Alone against a titan, with an ordinary sword. Brave. Or foolish.",
+    "file": "45f58331d7.ogg.b64"
+  },
+  {
+    "id": "449c0cc6c1",
+    "who": "Vane",
+    "text": "The girl in the village, Maren... She didn't make it.",
+    "file": "449c0cc6c1.ogg.b64"
+  },
+  {
+    "id": "cf0068a93a",
+    "who": "Vane",
+    "text": "This is Aetheria. Rest by the fire, and talk to Lyra before you rush off again.",
+    "file": "cf0068a93a.ogg.b64"
+  },
+  {
+    "id": "78e07c35cb",
+    "who": "Lyra",
+    "text": "The stones remember the path of the gods.",
+    "file": "78e07c35cb.ogg.b64"
+  },
+  {
+    "id": "c2c638bf4f",
+    "who": "Lyra",
+    "text": "Follow them north. The road is long: past Thistledown Ranch, through Galewind Pass and across the Stormvale.",
+    "file": "c2c638bf4f.ogg.b64"
+  },
+  {
+    "id": "bfa800b0e2",
+    "who": "Lyra",
+    "text": "The Tempest Bastion lies at its far end. The storm there is not like the storm here, so be careful.",
+    "file": "bfa800b0e2.ogg.b64"
+  },
+  {
+    "id": "71a380e9d2",
+    "who": "Lyra",
+    "text": "I will stay here by the gate and keep reading the runes.",
+    "file": "71a380e9d2.ogg.b64"
+  },
+  {
+    "id": "e5b2281b61",
+    "who": "Lyra",
+    "text": "Cello! Lightning struck the stone, and suddenly there you were.",
+    "file": "e5b2281b61.ogg.b64"
+  },
+  {
+    "id": "2bd8fc6478",
+    "who": "Lyra",
+    "text": "Hrungnir... the giant with a heart of stone. I thought he was only a story carved into rock.",
+    "file": "2bd8fc6478.ogg.b64"
+  },
+  {
+    "id": "14dca1aad1",
+    "who": "Lyra",
+    "text": "Maren has been asking for you the whole time. Go and show her you're alive.",
+    "file": "14dca1aad1.ogg.b64"
+  },
+  {
+    "id": "23fbda94c0",
+    "who": "Lyra",
+    "text": "Vane said he heard the thunder all the way here. He smiled. I've never seen that before.",
+    "file": "23fbda94c0.ogg.b64"
+  },
+  {
+    "id": "a235927ece",
+    "who": "Lyra",
+    "text": "The shard is only a piece of Mjölnir. But it remembers the lightning.",
+    "file": "a235927ece.ogg.b64"
+  },
+  {
+    "id": "236286a542",
+    "who": "Lyra",
+    "text": "Far out on the Stormvale, on its eastern edge, stands a Storm Stone with the same runes as this gate. Strike the copper plate at its foot with the hammer.",
+    "file": "236286a542.ogg.b64"
+  },
+  {
+    "id": "b8259c49ec",
+    "who": "Apophis",
+    "text": "Little ember... You carry the sun of a dead god.",
+    "file": "b8259c49ec.ogg.b64"
+  },
+  {
+    "id": "3a8b01cd50",
+    "who": "Apophis",
+    "text": "Do you even know what you fight? No. Your priests scratched it out of the stones.",
+    "file": "3a8b01cd50.ogg.b64"
+  },
+  {
+    "id": "3c8da4705b",
+    "who": "Apophis",
+    "text": "We were here before your gods. They chained us in the deep, a thousand fathoms under the rock.",
+    "file": "3c8da4705b.ogg.b64"
+  },
+  {
+    "id": "75e5bfd6d6",
+    "who": "Apophis",
+    "text": "We broke the chains. We climbed. We burned Olympus, and your gods burned with it.",
+    "file": "75e5bfd6d6.ogg.b64"
+  },
+  {
+    "id": "e1bf1ecd9a",
+    "who": "Apophis",
+    "text": "But we did not die. We only grew small... and weak. Hrungnir was my brother. You have met others.",
+    "file": "e1bf1ecd9a.ogg.b64"
+  },
+  {
+    "id": "1433ba7952",
+    "who": "Apophis",
+    "text": "Do you know what makes us strong again? You do. Every heart that stops on this earth gives a little of our strength back.",
+    "file": "1433ba7952.ogg.b64"
+  },
+  {
+    "id": "2f26f28b67",
+    "who": "Apophis",
+    "text": "We do not hate you, little ember. We only want the world quiet. Empty. Ours alone, in peace at last.",
+    "file": "2f26f28b67.ogg.b64"
+  },
+  {
+    "id": "c8a13b9f6f",
+    "who": "Apophis",
+    "text": "Kill me, and another will rise. There are fewer of you every day...",
+    "file": "c8a13b9f6f.ogg.b64"
+  },
+  {
+    "id": "ecf71a5217",
+    "who": "Lyra",
+    "text": "Cello! The stones lit up gold, and there you were. You are burned by the sun... What happened?",
+    "file": "ecf71a5217.ogg.b64"
+  },
+  {
+    "id": "af4aec5f77",
+    "who": "Narrator",
+    "text": "Cello tells Lyra what the serpent said.",
+    "file": "af4aec5f77.ogg.b64"
+  },
+  {
+    "id": "93dbfdcd69",
+    "who": "Lyra",
+    "text": "...Every heart that stops makes them stronger.",
+    "file": "93dbfdcd69.ogg.b64"
+  },
+  {
+    "id": "95ad70cab8",
+    "who": "Lyra",
+    "text": "That is why they burn the villages. Not hatred. Hunger.",
+    "file": "95ad70cab8.ogg.b64"
+  },
+  {
+    "id": "441822416c",
+    "who": "Lyra",
+    "text": "I have read these stones my whole life, and none of them said this. Someone did not want us to know.",
+    "file": "441822416c.ogg.b64"
+  },
+  {
+    "id": "23aa41c28f",
+    "who": "Lyra",
+    "text": "Then every life you saved was a blow against them. Maren too.",
+    "file": "23aa41c28f.ogg.b64"
+  },
+  {
+    "id": "238d972694",
+    "who": "Lyra",
+    "text": "Then every life matters. Even the ones we failed to save.",
+    "file": "238d972694.ogg.b64"
+  },
+  {
+    "id": "14dbbb2d82",
+    "who": "Lyra",
+    "text": "Rest, Cello. When the next road opens, we will be ready.",
+    "file": "14dbbb2d82.ogg.b64"
+  },
+  {
+    "id": "28df719047",
+    "who": "Ammit",
+    "text": "The hearts... you are letting them go... All my hearts...",
+    "file": "28df719047.ogg.b64"
+  },
+  {
+    "id": "b72865eb8f",
+    "who": "Ammit",
+    "text": "Little ember. Do you know how long I fed here? Every soul that came to be weighed, I kept.",
+    "file": "b72865eb8f.ogg.b64"
+  },
+  {
+    "id": "25b8107856",
+    "who": "Ammit",
+    "text": "Every heart was a little more strength for my brothers and sisters, sleeping under the world.",
+    "file": "25b8107856.ogg.b64"
+  },
+  {
+    "id": "e78e4281bd",
+    "who": "Ammit",
+    "text": "Apophis is gone. Hrungnir is gone. And now you open my larder and let the dead walk free...",
+    "file": "e78e4281bd.ogg.b64"
+  },
+  {
+    "id": "9f4ddfee73",
+    "who": "Ammit",
+    "text": "It does not matter. The living still die. On every road, in every burning village... and every death feeds us.",
+    "file": "9f4ddfee73.ogg.b64"
+  },
+  {
+    "id": "12650878ad",
+    "who": "Ammit",
+    "text": "One of us waits where the wind never stops. Another under the sea. You will not reach them in time.",
+    "file": "12650878ad.ogg.b64"
+  },
+  {
+    "id": "3c780d1634",
+    "who": "Anubis",
+    "text": "...So. The Devourer is gone, and the hearts are going home.",
+    "file": "3c780d1634.ogg.b64"
+  },
+  {
+    "id": "73920e45a5",
+    "who": "Anubis",
+    "text": "I am Anubis. What is left of him. She broke my scales and my body, but not this.",
+    "file": "73920e45a5.ogg.b64"
+  },
+  {
+    "id": "b9650c2f63",
+    "who": "Anubis",
+    "text": "Keep the scales, child of ash. They are cracked, but they weigh true. With them, the dead will speak to you anywhere.",
+    "file": "b9650c2f63.ogg.b64"
+  },
+  {
+    "id": "060010b01a",
+    "who": "Anubis",
+    "text": "Listen to them. They see what the living have forgotten. Even the gods who scratched the truth from the stones.",
+    "file": "060010b01a.ogg.b64"
+  },
+  {
+    "id": "5c2d1da5fc",
+    "who": "Anubis",
+    "text": "The titans grow strong on every death. Then let every life you save be a feather on the other pan.",
+    "file": "5c2d1da5fc.ogg.b64"
+  },
+  {
+    "id": "f01324ca9d",
+    "who": "Anubis",
+    "text": "Take what lies before my throne. Then walk into the light. It will carry you to the Sunwell.",
+    "file": "f01324ca9d.ogg.b64"
+  },
+  {
+    "id": "618074723c",
+    "who": "Nefret",
+    "text": "Cello! The sand at the old necropolis burst open, and a pillar of green light rose into the sky!",
+    "file": "618074723c.ogg.b64"
+  },
+  {
+    "id": "f99731b4bb",
+    "who": "Narrator",
+    "text": "Cello tells Nefret about Ammit, and the hearts, and Anubis.",
+    "file": "f99731b4bb.ogg.b64"
+  },
+  {
+    "id": "64f9b368f4",
+    "who": "Nefret",
+    "text": "The Devourer... the old texts said she was only a story to frighten children.",
+    "file": "64f9b368f4.ogg.b64"
+  },
+  {
+    "id": "7deda91234",
+    "who": "Nefret",
+    "text": "One of them waits where the wind never stops, she said? The Windbound Spire... the spire in the north where no bird can land.",
+    "file": "7deda91234.ogg.b64"
+  },
+  {
+    "id": "114e506bc7",
+    "who": "Nefret",
+    "text": "Rest here tonight. When the road opens, the Wastes will remember you.",
+    "file": "114e506bc7.ogg.b64"
+  },
+  {
+    "id": "18b15857da",
+    "who": "Kronos",
+    "text": "...So this is the spark that has been stealing my brothers' sleep.",
+    "file": "18b15857da.ogg.b64"
+  },
+  {
+    "id": "36efd8055a",
+    "who": "Kronos",
+    "text": "I am Kronos. I was king of all that lives, before the little gods. I am king again.",
+    "file": "36efd8055a.ogg.b64"
+  },
+  {
+    "id": "866925202e",
+    "who": "Kronos",
+    "text": "You carry the bones of the gods, child of ash. The hammer. The light. The scales. Give them to me, and your villages may sleep.",
+    "file": "866925202e.ogg.b64"
+  },
+  {
+    "id": "c014b3fe85",
+    "who": "Kronos",
+    "text": "Refuse, and I will take them from your ashes.",
+    "file": "c014b3fe85.ogg.b64"
+  },
+  {
+    "id": "4ce065cdd9",
+    "who": "Narrator",
+    "text": "The titan raises its fists. Willowmere's bell rings in alarm.",
+    "file": "4ce065cdd9.ogg.b64"
+  },
+  {
+    "id": "8ba6ea0d21",
+    "who": "Narrator",
+    "text": "Seren leaps onto the titan's arm and drives her blade into the crack in its shoulder. Cello's relics blaze all at once.",
+    "file": "8ba6ea0d21.ogg.b64"
+  },
+  {
+    "id": "49685f85d8",
+    "who": "Narrator",
+    "text": "The titan reels. The storm above Willowmere opens like a mouth...",
+    "file": "49685f85d8.ogg.b64"
+  },
+  {
+    "id": "090a42aafe",
+    "who": "Kronos",
+    "text": "Run, then. Run to the wind, little spark. My brother Typhon is waiting for you there.",
+    "file": "090a42aafe.ogg.b64"
+  },
+  {
+    "id": "1eeda7a1a0",
+    "who": "Seren",
+    "text": "...Are you hurt? No? Good. Neither am I. Mostly.",
+    "file": "1eeda7a1a0.ogg.b64"
+  },
+  {
+    "id": "648fb65ccc",
+    "who": "Seren",
+    "text": "That voice. Kronos. The old songs called him the titan king, the one who ate his own children so none could take his throne.",
+    "file": "648fb65ccc.ogg.b64"
+  },
+  {
+    "id": "865eeaace4",
+    "who": "Seren",
+    "text": "The titan flew north-west, over Stormreach. Toward the Galecrown. The bridge there has been screaming with wind for weeks... but listen. It has gone quiet.",
+    "file": "865eeaace4.ogg.b64"
+  },
+  {
+    "id": "2900a1d1e6",
+    "who": "Seren",
+    "text": "There is a tower on the Galecrown that no bird can land on. If Typhon is waiting anywhere, it is there.",
+    "file": "2900a1d1e6.ogg.b64"
+  },
+  {
+    "id": "c0b153b817",
+    "who": "Seren",
+    "text": "I am going ahead to scout. Meet me at my camp past the Gale Bridge. Do not make me wait too long.",
+    "file": "c0b153b817.ogg.b64"
+  },
+  {
+    "id": "a09d872913",
+    "who": "Seren",
+    "text": "There you are. I was starting to think the wind had taken you.",
+    "file": "a09d872913.ogg.b64"
+  },
+  {
+    "id": "3eef626147",
+    "who": "Seren",
+    "text": "The tower is on the rock to the north-west. The gale-road there throws people off like dust. Make yourself heavy, or run between the gusts.",
+    "file": "3eef626147.ogg.b64"
+  },
+  {
+    "id": "d3de1101ce",
+    "who": "Seren",
+    "text": "The door opens for you, I think. It did not open for me. Typhon is up there, at the crown. I can hear him breathing.",
+    "file": "d3de1101ce.ogg.b64"
+  },
+  {
+    "id": "088bb5f6ce",
+    "who": "Seren",
+    "text": "I will keep the fire going. Come back alive.",
+    "file": "088bb5f6ce.ogg.b64"
+  },
+  {
+    "id": "10b64016b7",
+    "who": "Cello",
+    "text": "What do you know about the tower?",
+    "file": "10b64016b7.ogg.b64"
+  },
+  {
+    "id": "40b1b3399f",
+    "who": "Cello",
+    "text": "Tell me about Kronos.",
+    "file": "40b1b3399f.ogg.b64"
+  },
+  {
+    "id": "4f49bfc3d6",
+    "who": "Cello",
+    "text": "Why do you fight the titans?",
+    "file": "4f49bfc3d6.ogg.b64"
+  },
+  {
+    "id": "d48d7967e4",
+    "who": "Cello",
+    "text": "Fenn asked me to give you this.",
+    "file": "d48d7967e4.ogg.b64"
+  },
+  {
+    "id": "6aa9a77b9e",
+    "who": "Cello",
+    "text": "Typhon is gone.",
+    "file": "6aa9a77b9e.ogg.b64"
+  },
+  {
+    "id": "7275374700",
+    "who": "Cello",
+    "text": "I did not need your help in Willowmere.",
+    "file": "7275374700.ogg.b64"
+  },
+  {
+    "id": "bdb778309f",
+    "who": "Cello",
+    "text": "Why the long face, Tob?",
+    "file": "bdb778309f.ogg.b64"
+  },
+  {
+    "id": "ff198ea12e",
+    "who": "Cello",
+    "text": "I found your kite!",
+    "file": "ff198ea12e.ogg.b64"
+  },
+  {
+    "id": "89d8bdd064",
+    "who": "Cello",
+    "text": "Do you know Seren?",
+    "file": "89d8bdd064.ogg.b64"
+  },
+  {
+    "id": "5c8d1d37ed",
+    "who": "Typhon",
+    "text": "SO. The spark climbs my tower, wearing the messenger's feet.",
+    "file": "5c8d1d37ed.ogg.b64"
+  },
+  {
+    "id": "f58ff5e7de",
+    "who": "Typhon",
+    "text": "My king sent you to me like a gift. I will scatter you across the sky.",
+    "file": "f58ff5e7de.ogg.b64"
+  },
+  {
+    "id": "071e223a26",
+    "who": "Typhon",
+    "text": "...Wait. Wait, little spark.",
+    "file": "071e223a26.ogg.b64"
+  },
+  {
+    "id": "7ea1b7c4d0",
+    "who": "Typhon",
+    "text": "Strike me again and the wind dies with me. Every breeze that turns a windmill. Every gust that fills a sail.",
+    "file": "7ea1b7c4d0.ogg.b64"
+  },
+  {
+    "id": "d31f5272f5",
+    "who": "Typhon",
+    "text": "Spare me... and I will tell you where Kronos sleeps. I owe him nothing now.",
+    "file": "d31f5272f5.ogg.b64"
+  },
+  {
+    "id": "445d37f6db",
+    "who": "Typhon",
+    "text": "...Mercy. From a child of ash. My king will laugh.",
+    "file": "445d37f6db.ogg.b64"
+  },
+  {
+    "id": "b99ba065d2",
+    "who": "Typhon",
+    "text": "Hear me, then. Kronos sleeps beneath the sea, in the drowned temple where the sea god's trident was broken. He gathers your people's hearts there, like a miser gathers gold.",
+    "file": "b99ba065d2.ogg.b64"
+  },
+  {
+    "id": "edefa49f09",
+    "who": "Typhon",
+    "text": "Take a gift for your mercy: the wind will hold you a little longer when you run along the walls.",
+    "file": "edefa49f09.ogg.b64"
+  },
+  {
+    "id": "edaa6ebfb6",
+    "who": "Narrator",
+    "text": "Typhon's form thins into a soft breeze, and drifts away over the Galecrown.",
+    "file": "edaa6ebfb6.ogg.b64"
+  },
+  {
+    "id": "9ce56c0fd8",
+    "who": "Narrator",
+    "text": "Cello drives the blade home. The storm-titan shatters into a hail of glittering storm-shards.",
+    "file": "9ce56c0fd8.ogg.b64"
+  },
+  {
+    "id": "49f0993ce7",
+    "who": "Kronos",
+    "text": "TYPHON! ...You will pay for every one of my brothers, spark.",
+    "file": "49f0993ce7.ogg.b64"
+  },
+  {
+    "id": "a442d107a6",
+    "who": "Narrator",
+    "text": "Cello gathers 30 shards from the broken storm.",
+    "file": "a442d107a6.ogg.b64"
+  },
+  {
+    "id": "d6c9302b61",
+    "who": "Seren",
+    "text": "You came down on the wind! I saw the storm over the tower break apart like an egg.",
+    "file": "d6c9302b61.ogg.b64"
+  },
+  {
+    "id": "7ceef40189",
+    "who": "Seren",
+    "text": "Four relics. Hammer, light, scales and wings. The old songs speak of a fifth: a trident, broken, under the waves.",
+    "file": "7ceef40189.ogg.b64"
+  },
+  {
+    "id": "13eb5dae70",
+    "who": "Seren",
+    "text": "I am coming with you this time. No arguments.",
+    "file": "13eb5dae70.ogg.b64"
+  },
+  {
+    "id": "15f64909bd",
+    "who": "Narrator",
+    "text": "The ice runs away in streams of water. An old man tumbles out onto the lake, coughing and shaking.",
+    "file": "15f64909bd.ogg.b64"
+  },
+  {
+    "id": "490b51f305",
+    "who": "Bjarke",
+    "text": "Hhh... HAH! Warm! Warm hands! Who are you, boy? No, do not tell me. You are a hero. Only heroes walk around with lanterns.",
+    "file": "490b51f305.ogg.b64"
+  },
+  {
+    "id": "447f1d1155",
+    "who": "Bjarke",
+    "text": "A wolf came out of the snow, all made of ice. It breathed on me, and then... then you. How long was I in there?",
+    "file": "447f1d1155.ogg.b64"
+  },
+  {
+    "id": "8682b73f51",
+    "who": "Bjarke",
+    "text": "Never mind. I am going home to Hakon. He owes me a fish.",
+    "file": "8682b73f51.ogg.b64"
+  },
+  {
+    "id": "59529f7333",
+    "who": "Seren",
+    "text": "Snow! Cello, look at it! I have not seen real snow since I was small.",
+    "file": "59529f7333.ogg.b64"
+  },
+  {
+    "id": "e446ff79bf",
+    "who": "Seren",
+    "text": "My village was in the mountains. Every winter, the lake froze, and we slid on it all day. My father said I was born with ice under my feet.",
+    "file": "e446ff79bf.ogg.b64"
+  },
+  {
+    "id": "fd5a5045ac",
+    "who": "Seren",
+    "text": "...Sorry. I am supposed to be serious. Kronos. Frost giants. Very serious.",
+    "file": "fd5a5045ac.ogg.b64"
+  },
+  {
+    "id": "be16ccd849",
+    "who": "Seren",
+    "text": "But if there is a frozen lake around here, I am going on it.",
+    "file": "be16ccd849.ogg.b64"
+  },
+  {
+    "id": "7f5b451067",
+    "who": "Cello",
+    "text": "Aren't you cold?",
+    "file": "7f5b451067.ogg.b64"
+  },
+  {
+    "id": "935607874a",
+    "who": "Cello",
+    "text": "What do you know about frost giants?",
+    "file": "935607874a.ogg.b64"
+  },
+  {
+    "id": "d64d21ad88",
+    "who": "Cello",
+    "text": "Kronos has a body now...",
+    "file": "d64d21ad88.ogg.b64"
+  },
+  {
+    "id": "8ba3597c51",
+    "who": "Sigrun",
+    "text": "A southern boy. With a sword, and a light, and the smell of the sea on him. Sit. The fire does not bite.",
+    "file": "8ba3597c51.ogg.b64"
+  },
+  {
+    "id": "89042e02e5",
+    "who": "Sigrun",
+    "text": "You are here for the giant's mouth. Everyone with a sword is here for the giant's mouth.",
+    "file": "89042e02e5.ogg.b64"
+  },
+  {
+    "id": "a03d929593",
+    "who": "Sigrun",
+    "text": "Long ago, Thrym, the king of the frost giants, stole the hammer of the thunder god. He died for it. His body froze into the mountain, his mouth wide open.",
+    "file": "a03d929593.ogg.b64"
+  },
+  {
+    "id": "9623d6ea9f",
+    "who": "Sigrun",
+    "text": "Now the mouth breathes again. At night we hear him growl. Something old has climbed into the dead king, like a hand into a glove.",
+    "file": "9623d6ea9f.ogg.b64"
+  },
+  {
+    "id": "3bb94d6f14",
+    "who": "Sigrun",
+    "text": "And someone else is inside, too. A laughing voice. The herders call him the Grinning One. Loki, the old songs say. The trickster.",
+    "file": "3bb94d6f14.ogg.b64"
+  },
+  {
+    "id": "7d19035441",
+    "who": "Sigrun",
+    "text": "Whatever he offers you in there, boy... count your fingers after you shake his hand.",
+    "file": "7d19035441.ogg.b64"
+  },
+  {
+    "id": "4c3b6220ad",
+    "who": "Cello",
+    "text": "Who is Loki?",
+    "file": "4c3b6220ad.ogg.b64"
+  },
+  {
+    "id": "919f69c17a",
+    "who": "Cello",
+    "text": "How do I get into the giant's mouth?",
+    "file": "919f69c17a.ogg.b64"
+  },
+  {
+    "id": "9f9aba3bf2",
+    "who": "Cello",
+    "text": "How do you live with this cold?",
+    "file": "9f9aba3bf2.ogg.b64"
+  },
+  {
+    "id": "643dfa72ee",
+    "who": "Cello",
+    "text": "Thrym is at rest.",
+    "file": "643dfa72ee.ogg.b64"
+  },
+  {
+    "id": "f4aeea6137",
+    "who": "Cello",
+    "text": "How are the reindeer?",
+    "file": "f4aeea6137.ogg.b64"
+  },
+  {
+    "id": "d7d9c2e238",
+    "who": "Ylva",
+    "text": "All three! I counted them twice. Then I counted them a third time, because I did not believe it.",
+    "file": "d7d9c2e238.ogg.b64"
+  },
+  {
+    "id": "b0c57db39b",
+    "who": "Ylva",
+    "text": "You walked out into that cold for my herd. Take this. My grandmother sewed it. Reindeer fur, and it is warmer than any fire you can carry.",
+    "file": "b0c57db39b.ogg.b64"
+  },
+  {
+    "id": "210a47b102",
+    "who": "Narrator",
+    "text": "Cello gets the Herder's Cloak! (The cold creeps in half as fast.)",
+    "file": "210a47b102.ogg.b64"
+  },
+  {
+    "id": "976c492648",
+    "who": "Ylva",
+    "text": "Oh! Are you from the south? Did you see any reindeer on the road? Big, brown, stupid, very fluffy?",
+    "file": "976c492648.ogg.b64"
+  },
+  {
+    "id": "db4b6f31b4",
+    "who": "Ylva",
+    "text": "Three of mine ran off when the mountain growled last night. Into the snow. They will freeze out there.",
+    "file": "db4b6f31b4.ogg.b64"
+  },
+  {
+    "id": "1215ca8154",
+    "who": "Ylva",
+    "text": "If you find one, whistle like this... *fweet-fweet*... and it will run home. They know the way. They are only scared.",
+    "file": "1215ca8154.ogg.b64"
+  },
+  {
+    "id": "be7ebd9ab2",
+    "who": "Cello",
+    "text": "Where did they go?",
+    "file": "be7ebd9ab2.ogg.b64"
+  },
+  {
+    "id": "463c17fbce",
+    "who": "Hakon",
+    "text": "You! You are the one who melted Bjarke! He came running in, wet as a seal, shouting about a hero with a lantern.",
+    "file": "463c17fbce.ogg.b64"
+  },
+  {
+    "id": "912deb02ac",
+    "who": "Hakon",
+    "text": "I owe him a fish. I owe you more. Here. Two flasks of oil, the good kind, from my own lamp. Up here that is a king's gift.",
+    "file": "912deb02ac.ogg.b64"
+  },
+  {
+    "id": "c6c1945190",
+    "who": "Hakon",
+    "text": "Have you seen an old man with a fishing rod? Grey beard, loud mouth? Bjarke. My oldest friend.",
+    "file": "c6c1945190.ogg.b64"
+  },
+  {
+    "id": "999b98dc2f",
+    "who": "Hakon",
+    "text": "He went out on the frozen lake two days ago to fish, and did not come back. I went to look. I found him.",
+    "file": "999b98dc2f.ogg.b64"
+  },
+  {
+    "id": "aad75830db",
+    "who": "Hakon",
+    "text": "He is frozen. Inside a block of ice, on the lake. Alive, I think. I saw his eyes move.",
+    "file": "aad75830db.ogg.b64"
+  },
+  {
+    "id": "5493dc4121",
+    "who": "Hakon",
+    "text": "A fire would melt it, but you cannot carry a fire onto the ice. ...Unless you have a lantern?",
+    "file": "5493dc4121.ogg.b64"
+  },
+  {
+    "id": "6aa5e3b803",
+    "who": "Cello",
+    "text": "Did he get his fish?",
+    "file": "6aa5e3b803.ogg.b64"
+  },
+  {
+    "id": "bcf2234fb2",
+    "who": "Cello",
+    "text": "Any advice for the lake?",
+    "file": "bcf2234fb2.ogg.b64"
+  },
+  {
+    "id": "bf2fe1bd03",
+    "who": "???",
+    "text": "Well, well. A visitor! Nobody visits anymore. The giant has terrible breath, I know.",
+    "file": "bf2fe1bd03.ogg.b64"
+  },
+  {
+    "id": "b7dba710aa",
+    "who": "???",
+    "text": "No, do not look around, I am not THERE. I am a voice. A very handsome voice.",
+    "file": "b7dba710aa.ogg.b64"
+  },
+  {
+    "id": "952282e2d3",
+    "who": "???",
+    "text": "There is something of mine at the bottom of this mouth, little hero. Go and get it, and we will talk.",
+    "file": "952282e2d3.ogg.b64"
+  },
+  {
+    "id": "2a3942f0cc",
+    "who": "Loki",
+    "text": "There it is! My old face. Doesn't it suit you? It brings out your eyes.",
+    "file": "2a3942f0cc.ogg.b64"
+  },
+  {
+    "id": "4bb35fe7d7",
+    "who": "Loki",
+    "text": "It throws your shadow ahead of you, and your shadow is as real as you are. Heavy enough to hold down a plate. Slippery enough to pass the rime.",
+    "file": "4bb35fe7d7.ogg.b64"
+  },
+  {
+    "id": "7c5b61055f",
+    "who": "Loki",
+    "text": "And when you are bored of standing where you are... trade places with it. Press the mask again.",
+    "file": "7c5b61055f.ogg.b64"
+  },
+  {
+    "id": "ef75f968a4",
+    "who": "Loki",
+    "text": "Oh, and a tip, from one trickster to another: the big oaf on the throne cannot tell a shadow from a boy.",
+    "file": "ef75f968a4.ogg.b64"
+  },
+  {
+    "id": "e5d3072505",
+    "who": "Narrator",
+    "text": "The giant on the throne lifts his head. Frost pours from his beard. In his crown, a purple crystal opens like an eye.",
+    "file": "e5d3072505.ogg.b64"
+  },
+  {
+    "id": "59dbcc1b59",
+    "who": "Thrym",
+    "text": "LITTLE. SPARK. You followed me all the way to the ice.",
+    "file": "59dbcc1b59.ogg.b64"
+  },
+  {
+    "id": "3f5c1f3577",
+    "who": "Thrym",
+    "text": "This king was dead, and now he is mine. Soon I will not need borrowed bones. Come closer, so I can break yours.",
+    "file": "3f5c1f3577.ogg.b64"
+  },
+  {
+    "id": "44ac028e0b",
+    "who": "Narrator",
+    "text": "Thrym sinks to his knees, and the purple light leaves his eyes. Something dark pours out of the broken crown, and up, through the ice of the ceiling.",
+    "file": "44ac028e0b.ogg.b64"
+  },
+  {
+    "id": "b2f6620b30",
+    "who": "Narrator",
+    "text": "Cello's shadow stretches across the floor. Then it stands up on its own, wearing the golden mask. It bows.",
+    "file": "b2f6620b30.ogg.b64"
+  },
+  {
+    "id": "ae2796ccdc",
+    "who": "Loki",
+    "text": "Bravo! What a fight. I would clap, but I am made of shadow. It is very quiet clapping.",
+    "file": "ae2796ccdc.ogg.b64"
+  },
+  {
+    "id": "687b2c56cd",
+    "who": "Loki",
+    "text": "Now. A deal. The mask on your face is still bound to me. Let it stay that way, and I will make it stronger. Your shadow will fly twice as far.",
+    "file": "687b2c56cd.ogg.b64"
+  },
+  {
+    "id": "e877447980",
+    "who": "Loki",
+    "text": "All I ask is to come along. Watch. Whisper, now and then. What could go wrong?",
+    "file": "e877447980.ogg.b64"
+  },
+  {
+    "id": "2d3e3af449",
+    "who": "Narrator",
+    "text": "Behind the shadow, the dying giant breathes out, slow and cold. Even now, there is a blessing in that breath, for anyone who would take it instead.",
+    "file": "2d3e3af449.ogg.b64"
+  },
+  {
+    "id": "f845c6d499",
+    "who": "Loki",
+    "text": "Wise boy! Wise, wise boy. You will not regret it. Probably.",
+    "file": "f845c6d499.ogg.b64"
+  },
+  {
+    "id": "d31ae031fc",
+    "who": "Narrator",
+    "text": "The shadow slips back into Cello's own, and the mask grows warm on his face. Green light runs along its horns.",
+    "file": "d31ae031fc.ogg.b64"
+  },
+  {
+    "id": "7a0ed478d2",
+    "who": "Narrator",
+    "text": "Cello's shadow can fly much farther now. Somewhere at the edge of hearing, someone is laughing quietly.",
+    "file": "7a0ed478d2.ogg.b64"
+  },
+  {
+    "id": "051450dd8e",
+    "who": "Loki",
+    "text": "Refuse? ME? ...Ha. Ha ha. Fine. Keep the mask, little hero. It still works. It just will not listen to me anymore.",
+    "file": "051450dd8e.ogg.b64"
+  },
+  {
+    "id": "5cc02daf63",
+    "who": "Loki",
+    "text": "We will meet again. Everyone meets me again.",
+    "file": "5cc02daf63.ogg.b64"
+  },
+  {
+    "id": "31068e0bcf",
+    "who": "Narrator",
+    "text": "The shadow falls flat, and is only a shadow. Thrym's last breath rolls over Cello like a cold wind... and then it is not cold at all.",
+    "file": "31068e0bcf.ogg.b64"
+  },
+  {
+    "id": "dfc51d11e6",
+    "who": "Narrator",
+    "text": "The frost giant's blessing is on Cello. The cold of the north can no longer touch him.",
+    "file": "dfc51d11e6.ogg.b64"
+  },
+  {
+    "id": "1cfc073dff",
+    "who": "Narrator",
+    "text": "Seren is waiting by the frozen teeth, stamping her feet in the snow.",
+    "file": "1cfc073dff.ogg.b64"
+  },
+  {
+    "id": "c165d34cb5",
+    "who": "Seren",
+    "text": "There you are! The whole mountain shook. Then it stopped. Then something came out of the top of it...",
+    "file": "c165d34cb5.ogg.b64"
+  },
+  {
+    "id": "44200c8d7e",
+    "who": "Narrator",
+    "text": "High above the glacier, the dark that left Thrym's crown is gathering. Ice, and sea-water, and storm cloud, winding together.",
+    "file": "44200c8d7e.ogg.b64"
+  },
+  {
+    "id": "e0fa744311",
+    "who": "Narrator",
+    "text": "It takes a shape. Shoulders. A crown of jagged ice. Two eyes of purple fire. A king made out of weather.",
+    "file": "e0fa744311.ogg.b64"
+  },
+  {
+    "id": "efa1413203",
+    "who": "Kronos",
+    "text": "Do you see, little spark? A body. My own body, at last. Built from the bones of the titans you broke for me.",
+    "file": "efa1413203.ogg.b64"
+  },
+  {
+    "id": "8dc155d232",
+    "who": "Kronos",
+    "text": "The storm. The sea. The frost. Every titan you killed gave me something back.",
+    "file": "8dc155d232.ogg.b64"
+  },
+  {
+    "id": "35cbe88d98",
+    "who": "Kronos",
+    "text": "Come to the mountain where I was crowned, if you want the rest of your little hearts. Othrys waits. I will be waiting there too.",
+    "file": "35cbe88d98.ogg.b64"
+  },
+  {
+    "id": "88e1efab68",
+    "who": "Narrator",
+    "text": "The shape turns, and strides away east across the sky, each step a roll of thunder.",
+    "file": "88e1efab68.ogg.b64"
+  },
+  {
+    "id": "20fd6338b8",
+    "who": "Seren",
+    "text": "...He is right, Cello. We have been helping him the whole time.",
+    "file": "20fd6338b8.ogg.b64"
+  },
+  {
+    "id": "d14c0034e0",
+    "who": "Seren",
+    "text": "Then we stop helping. We go to that mountain, and we take back every heart he has.",
+    "file": "d14c0034e0.ogg.b64"
+  },
+  {
+    "id": "187bb1279f",
+    "who": "Cello",
+    "text": "What will you do now?",
+    "file": "187bb1279f.ogg.b64"
+  },
+  {
+    "id": "3cbc4e60bd",
+    "who": "Cello",
+    "text": "Rhea seems happier.",
+    "file": "3cbc4e60bd.ogg.b64"
+  },
+  {
+    "id": "c398acf83a",
+    "who": "Cello",
+    "text": "Are you scared?",
+    "file": "c398acf83a.ogg.b64"
+  },
+  {
+    "id": "0491e6f3eb",
+    "who": "Cello",
+    "text": "What do you think of Rhea?",
+    "file": "0491e6f3eb.ogg.b64"
+  },
+  {
+    "id": "d29eb39bcb",
+    "who": "Cello",
+    "text": "The hearts in the cages...",
+    "file": "d29eb39bcb.ogg.b64"
+  },
+  {
+    "id": "c62f5f3a0e",
+    "who": "Rhea",
+    "text": "So. You wear his crown, and you still come and sit by my fire.",
+    "file": "c62f5f3a0e.ogg.b64"
+  },
+  {
+    "id": "9b282c6b1d",
+    "who": "Rhea",
+    "text": "Then there is hope for you yet, little king. Remember the boy you were. Remember him every day.",
+    "file": "9b282c6b1d.ogg.b64"
+  },
+  {
+    "id": "4e397e6800",
+    "who": "Rhea",
+    "text": "The mountain is quiet. For the first time since before the gods were born, it is only a mountain.",
+    "file": "4e397e6800.ogg.b64"
+  },
+  {
+    "id": "355f821cc7",
+    "who": "Rhea",
+    "text": "I will stay a while, and tend his grave. He was my husband, once. Before he was hungry.",
+    "file": "355f821cc7.ogg.b64"
+  },
+  {
+    "id": "f7c22fada4",
+    "who": "Rhea",
+    "text": "Go home, Cello. You have a home. Not every hero can say that.",
+    "file": "f7c22fada4.ogg.b64"
+  },
+  {
+    "id": "8ac64d71b6",
+    "who": "Rhea",
+    "text": "Come in out of the storm, children. Sit. The fire is old, but it still burns.",
+    "file": "8ac64d71b6.ogg.b64"
+  },
+  {
+    "id": "db4810eccf",
+    "who": "Rhea",
+    "text": "You have the smell of him on you. Kronos. You have been following him a long way.",
+    "file": "db4810eccf.ogg.b64"
+  },
+  {
+    "id": "4be51ad029",
+    "who": "Rhea",
+    "text": "I am Rhea. Long ago, before your gods were grown, I was his queen.",
+    "file": "4be51ad029.ogg.b64"
+  },
+  {
+    "id": "8fa722b87a",
+    "who": "Rhea",
+    "text": "He was afraid that his children would take his throne, so he swallowed them, one by one. I hid the youngest from him, and the youngest grew up and threw him down into the dark.",
+    "file": "8fa722b87a.ogg.b64"
+  },
+  {
+    "id": "d38e4bd1f1",
+    "who": "Rhea",
+    "text": "Now the dark has given him back. He has built himself a body from the titans you broke, and taken a crown of hearts. Your people's hearts. He keeps the rest of them in cages on this mountain, like a farmer keeps hens.",
+    "file": "d38e4bd1f1.ogg.b64"
+  },
+  {
+    "id": "d4bc684704",
+    "who": "Rhea",
+    "text": "Open the cages, if you find them. Hearts know the way home.",
+    "file": "d4bc684704.ogg.b64"
+  },
+  {
+    "id": "1ace5556b4",
+    "who": "Rhea",
+    "text": "And when you climb the mountain... bring everything the gods left you. Every gift. He fears them, because he remembers who carried them.",
+    "file": "1ace5556b4.ogg.b64"
+  },
+  {
+    "id": "6836b978d4",
+    "who": "Rhea",
+    "text": "Five hearts came home to my fire tonight. They are sleeping now, the way hearts do, waiting for their people.",
+    "file": "6836b978d4.ogg.b64"
+  },
+  {
+    "id": "72af8b8a7b",
+    "who": "Rhea",
+    "text": "You did that. Here. The warmth of this hearth is older than the gods. Take some of it with you.",
+    "file": "72af8b8a7b.ogg.b64"
+  },
+  {
+    "id": "2a8ef231ec",
+    "who": "Narrator",
+    "text": "Cello's heart grows stronger! He can take one more heart of damage.",
+    "file": "2a8ef231ec.ogg.b64"
+  },
+  {
+    "id": "2a96b6d679",
+    "who": "Cello",
+    "text": "How do I beat Kronos?",
+    "file": "2a96b6d679.ogg.b64"
+  },
+  {
+    "id": "a0499c1046",
+    "who": "Cello",
+    "text": "Where are the gods now?",
+    "file": "a0499c1046.ogg.b64"
+  },
+  {
+    "id": "6742792e9d",
+    "who": "Cello",
+    "text": "All five are here. Thank you.",
+    "file": "6742792e9d.ogg.b64"
+  },
+  {
+    "id": "cdec8a0f78",
+    "who": "Ida",
+    "text": "You are Cello. Maren talks about you all day. The boy from the forest who carried her out of the fire.",
+    "file": "cdec8a0f78.ogg.b64"
+  },
+  {
+    "id": "9c261c34c0",
+    "who": "Ida",
+    "text": "I was so cold in that place. And then a warm hand opened the door. Was that you too?",
+    "file": "9c261c34c0.ogg.b64"
+  },
+  {
+    "id": "95708bb5dc",
+    "who": "Ida",
+    "text": "Thank you. For my daughter. For me. Come to dinner on Sunday. I will not take no for an answer.",
+    "file": "95708bb5dc.ogg.b64"
+  },
+  {
+    "id": "65a21b3145",
+    "who": "Ida",
+    "text": "You are Cello... You were there, the day the titan came.",
+    "file": "65a21b3145.ogg.b64"
+  },
+  {
+    "id": "58baf7023e",
+    "who": "Ida",
+    "text": "Maren... I know. Lyra told me. You do not have to say anything.",
+    "file": "58baf7023e.ogg.b64"
+  },
+  {
+    "id": "53d5f68926",
+    "who": "Ida",
+    "text": "I was so cold in that place, and then a warm hand opened the door. I am told it was yours. Thank you for that, at least.",
+    "file": "53d5f68926.ogg.b64"
+  },
+  {
+    "id": "2bf1b9cf3b",
+    "who": "Kronos",
+    "text": "You came. Of course you came. You always come, little spark.",
+    "file": "2bf1b9cf3b.ogg.b64"
+  },
+  {
+    "id": "1497a522d8",
+    "who": "Kronos",
+    "text": "Climb, then. Every step brings you closer to my throne. And to all the hearts I have saved for you.",
+    "file": "1497a522d8.ogg.b64"
+  },
+  {
+    "id": "540985370e",
+    "who": "Narrator",
+    "text": "On the throne at the top of the world, the shape of weather stands up. Storm in his chest, sea at his feet, ice on his brow. Three hearts circle him like moons.",
+    "file": "540985370e.ogg.b64"
+  },
+  {
+    "id": "ae0219bbfc",
+    "who": "Kronos",
+    "text": "Look at them. The storm of Typhon. The sea of Ketos. The frost of Thrym. You broke my brothers, and I took what was left.",
+    "file": "ae0219bbfc.ogg.b64"
+  },
+  {
+    "id": "3f996be36d",
+    "who": "Kronos",
+    "text": "You carry the toys of the gods. Let us see if you know how to play with them.",
+    "file": "3f996be36d.ogg.b64"
+  },
+  {
+    "id": "07a4c3f2c5",
+    "who": "Narrator",
+    "text": "Kronos sinks down on his throne. The storm in his chest goes out like a candle. His crown of ice slides from his head and rolls across the stone, and stops at Cello's feet.",
+    "file": "07a4c3f2c5.ogg.b64"
+  },
+  {
+    "id": "3243fbddb6",
+    "who": "Narrator",
+    "text": "Inside the crown, hundreds of tiny lights are beating. Hearts. Every heart the titans ever took.",
+    "file": "3243fbddb6.ogg.b64"
+  },
+  {
+    "id": "e99b3c046a",
+    "who": "Kronos",
+    "text": "...Well. Look at you. A boy from the forest, standing over the king of the titans.",
+    "file": "e99b3c046a.ogg.b64"
+  },
+  {
+    "id": "16b69d86c4",
+    "who": "Kronos",
+    "text": "Take it. Put it on. With that crown, you could command every heart in the realm. Make every village whole in one night. No more storms, no more fear. Ever.",
+    "file": "16b69d86c4.ogg.b64"
+  },
+  {
+    "id": "7a46e5d299",
+    "who": "Kronos",
+    "text": "Or break it, and let them all fly away, and go back to your little house, and wait for the next thing that comes out of the dark.",
+    "file": "7a46e5d299.ogg.b64"
+  },
+  {
+    "id": "f7e60c14a5",
+    "who": "Kronos",
+    "text": "I was a boy once too, spark. It is a heavy thing, to be the one who decides.",
+    "file": "f7e60c14a5.ogg.b64"
+  },
+  {
+    "id": "a6f4b08819",
+    "who": "Narrator",
+    "text": "Cello's shadow stretches out across the floor and stands up, grinning in its golden mask.",
+    "file": "a6f4b08819.ogg.b64"
+  },
+  {
+    "id": "36e3f7a6cf",
+    "who": "Loki",
+    "text": "Oh, take it! Take it, take it! Think of the fun we could have! ...I mean, the GOOD we could do.",
+    "file": "36e3f7a6cf.ogg.b64"
+  },
+  {
+    "id": "b020a9f37a",
+    "who": "Narrator",
+    "text": "Cello lifts the crown of ice, and sets it on his head. It is cold. Then it is not cold at all.",
+    "file": "b020a9f37a.ogg.b64"
+  },
+  {
+    "id": "43db2836ba",
+    "who": "Kronos",
+    "text": "Hah... ha ha. Yes. You see now. We are not so different, you and I.",
+    "file": "43db2836ba.ogg.b64"
+  },
+  {
+    "id": "aaf40a3011",
+    "who": "Narrator",
+    "text": "The hearts in the crown fall quiet, and wait for his command. Far below, the storm bows its head.",
+    "file": "aaf40a3011.ogg.b64"
+  },
+  {
+    "id": "2d3a159d76",
+    "who": "Narrator",
+    "text": "Cello lifts his sword, and brings it down on the crown with all his strength.",
+    "file": "2d3a159d76.ogg.b64"
+  },
+  {
+    "id": "cc4375340a",
+    "who": "Narrator",
+    "text": "It breaks into a thousand pieces, and every piece is a heart. They rise around him like sparks from a fire, hundreds and hundreds of them, and fly away in every direction. Home.",
+    "file": "cc4375340a.ogg.b64"
+  },
+  {
+    "id": "4a636c87c0",
+    "who": "Kronos",
+    "text": "...So. You chose the small life. ...Good. Perhaps that is how the titans should have chosen too.",
+    "file": "4a636c87c0.ogg.b64"
+  },
+  {
+    "id": "6fd1aab595",
+    "who": "Narrator",
+    "text": "Kronos closes his eyes. The body of storm and sea and ice comes apart, gently, like snow melting, and is gone.",
+    "file": "6fd1aab595.ogg.b64"
+  },
+  {
+    "id": "52d2087fb0",
+    "who": "Narrator",
+    "text": "Cello wore the crown of the titans, and the storm obeyed him.",
+    "file": "52d2087fb0.ogg.b64"
+  },
+  {
+    "id": "151e605585",
+    "who": "Narrator",
+    "text": "The hearts went home, because he told them to. Every burned village was whole again before the morning.",
+    "file": "151e605585.ogg.b64"
+  },
+  {
+    "id": "9e3c1b461d",
+    "who": "Narrator",
+    "text": "People said the new king on the mountain was kind. They said it quietly.",
+    "file": "9e3c1b461d.ogg.b64"
+  },
+  {
+    "id": "2ac10a8df9",
+    "who": "Narrator",
+    "text": "Nobody in the Shattered Realm ever saw the boy from the forest again. Only a king with purple fire in his eyes, waiting on his throne. Patient. Like a titan.",
+    "file": "2ac10a8df9.ogg.b64"
+  },
+  {
+    "id": "4cce40ed0d",
+    "who": "Narrator",
+    "text": "The hearts flew home over the sea, over the ice and the sand, like sparks rising from a fire.",
+    "file": "4cce40ed0d.ogg.b64"
+  },
+  {
+    "id": "f3daf870c3",
+    "who": "Narrator",
+    "text": "In Hollowbrook, a bell rang that had been silent for a year. Old Wilhelm was ringing it, and crying, and laughing.",
+    "file": "f3daf870c3.ogg.b64"
+  },
+  {
+    "id": "1af97a300d",
+    "who": "Narrator",
+    "text": "The titans never came back. The storm went quiet, and the broken islands of the realm drifted a little closer together.",
+    "file": "1af97a300d.ogg.b64"
+  },
+  {
+    "id": "e3c8db8871",
+    "who": "Narrator",
+    "text": "They rebuilt Hollowbrook. Cello helped carry the stones. He was very good at carrying things.",
+    "file": "e3c8db8871.ogg.b64"
+  },
+  {
+    "id": "18561f0eee",
+    "who": "Narrator",
+    "text": "The titans never came back. But people in the villages spoke of Cello in low voices: the boy who fought the titans, and won, and was not always gentle about it.",
+    "file": "18561f0eee.ogg.b64"
+  },
+  {
+    "id": "a6ca79014d",
+    "who": "Narrator",
+    "text": "They were grateful. They were a little afraid. Both things can be true.",
+    "file": "a6ca79014d.ogg.b64"
+  },
+  {
+    "id": "93fc6a9d61",
+    "who": "Narrator",
+    "text": "And on the summit of Othrys, a golden mask with green horns lay on the stone, grinning at nothing.",
+    "file": "93fc6a9d61.ogg.b64"
+  },
+  {
+    "id": "aa33c8f61b",
+    "who": "Narrator",
+    "text": "It was empty. For now.",
+    "file": "aa33c8f61b.ogg.b64"
+  },
+  {
+    "id": "26202a2678",
+    "who": "Narrator",
+    "text": "...Or so the story goes. Some say the king still visits a little house at the edge of the forest, when nobody is looking, to feed two goats.",
+    "file": "26202a2678.ogg.b64"
+  },
+  {
+    "id": "8953bb6b86",
+    "who": "Narrator",
+    "text": "And Cello went home, to a little house at the edge of the forest, and slept for two whole days.",
+    "file": "8953bb6b86.ogg.b64"
+  },
+  {
+    "id": "cb6e3f241a",
+    "who": "Narrator",
+    "text": "Cello: Ashes of the Fallen",
+    "file": "cb6e3f241a.ogg.b64"
+  },
+  {
+    "id": "103c53136e",
+    "who": "Seren",
+    "text": "So this is the sea. It is... very wet. And very big.",
+    "file": "103c53136e.ogg.b64"
+  },
+  {
+    "id": "80b5629f7c",
+    "who": "Seren",
+    "text": "Typhon said Kronos sleeps under it. In a temple, under all of that.",
+    "file": "80b5629f7c.ogg.b64"
+  },
+  {
+    "id": "aa09e7b111",
+    "who": "Seren",
+    "text": "I am NOT swimming. Someone in this village had better know how to teach you.",
+    "file": "aa09e7b111.ogg.b64"
+  },
+  {
+    "id": "3ba2dc6134",
+    "who": "Cello",
+    "text": "Why do you hate swimming?",
+    "file": "3ba2dc6134.ogg.b64"
+  },
+  {
+    "id": "6fd44b0f44",
+    "who": "Cello",
+    "text": "What do you know about the trident?",
+    "file": "6fd44b0f44.ogg.b64"
+  },
+  {
+    "id": "7796a98b96",
+    "who": "Cello",
+    "text": "Where can I learn to swim?",
+    "file": "7796a98b96.ogg.b64"
+  },
+  {
+    "id": "f3f4b8265c",
+    "who": "Cello",
+    "text": "Kronos is free...",
+    "file": "f3f4b8265c.ogg.b64"
+  },
+  {
+    "id": "dbaf791c1a",
+    "who": "Nerissa",
+    "text": "Can you even swim? No? I can tell. You walk like a rock.",
+    "file": "dbaf791c1a.ogg.b64"
+  },
+  {
+    "id": "e997ef6433",
+    "who": "Nerissa",
+    "text": "Listen, then. I will teach you. It is easier than they say: the sea wants to hold you up. Let it.",
+    "file": "e997ef6433.ogg.b64"
+  },
+  {
+    "id": "8c070f3ed7",
+    "who": "Narrator",
+    "text": "Nerissa shows Cello how to kick, how to breathe, and how to lie on the water like a leaf.",
+    "file": "8c070f3ed7.ogg.b64"
+  },
+  {
+    "id": "c5a0ac808c",
+    "who": "Nerissa",
+    "text": "In deep water you swim on top. Press Shift to dive under, and hold Space to swim up again. Hold Shift to go deeper.",
+    "file": "c5a0ac808c.ogg.b64"
+  },
+  {
+    "id": "ecc719ffbb",
+    "who": "Nerissa",
+    "text": "Watch your breath! Under the water it runs out, and then the sea wins. Surface, or find bubbles rising from the rocks.",
+    "file": "ecc719ffbb.ogg.b64"
+  },
+  {
+    "id": "f6ed0f7ec1",
+    "who": "Nerissa",
+    "text": "Swim up to a ledge and you climb out. Simple.",
+    "file": "f6ed0f7ec1.ogg.b64"
+  },
+  {
+    "id": "ba7b0652d7",
+    "who": "Nerissa",
+    "text": "Now: swim out to the red buoy, touch it, and come back. Show me.",
+    "file": "ba7b0652d7.ogg.b64"
+  },
+  {
+    "id": "01e7b0859e",
+    "who": "Nerissa",
+    "text": "Ha! Like a seal. A clumsy seal, but a seal.",
+    "file": "01e7b0859e.ogg.b64"
+  },
+  {
+    "id": "fcc49ec75a",
+    "who": "Nerissa",
+    "text": "Take these shards. My last pupil left them, and he did not need them where he went.",
+    "file": "fcc49ec75a.ogg.b64"
+  },
+  {
+    "id": "e9cb5ccfdc",
+    "who": "Nerissa",
+    "text": "...I am joking. He went home. Mostly.",
+    "file": "e9cb5ccfdc.ogg.b64"
+  },
+  {
+    "id": "81aaf061e6",
+    "who": "Nerissa",
+    "text": "When you want to go out to the drowned ruins, come to the end of the pier. I will row you.",
+    "file": "81aaf061e6.ogg.b64"
+  },
+  {
+    "id": "c13ae2135b",
+    "who": "Nerissa",
+    "text": "The red buoy, boy. Out there. Touch it and come back.",
+    "file": "c13ae2135b.ogg.b64"
+  },
+  {
+    "id": "892583d84c",
+    "who": "Cello",
+    "text": "What is out there in the middle of the sea?",
+    "file": "892583d84c.ogg.b64"
+  },
+  {
+    "id": "7f5292942e",
+    "who": "Cello",
+    "text": "The fishers say the tide is wrong.",
+    "file": "7f5292942e.ogg.b64"
+  },
+  {
+    "id": "aa3a39749c",
+    "who": "Corwin",
+    "text": "Are those... three black pearls? Three! Where did you... no. Do not tell me. A merchant should never know too much.",
+    "file": "aa3a39749c.ogg.b64"
+  },
+  {
+    "id": "3bbda51b93",
+    "who": "Corwin",
+    "text": "I could give you shards. But you look like someone who spends a lot of time under water. So I will give you something better.",
+    "file": "3bbda51b93.ogg.b64"
+  },
+  {
+    "id": "6fdc07a1b2",
+    "who": "Corwin",
+    "text": "The Diver's Charm. Nerissa wore it for forty years. She sold it to me when her lungs got old. Do not tell her I gave it away.",
+    "file": "6fdc07a1b2.ogg.b64"
+  },
+  {
+    "id": "3eb72acefd",
+    "who": "Cello",
+    "text": "Do you buy pearls?",
+    "file": "3eb72acefd.ogg.b64"
+  },
+  {
+    "id": "612f5c53d5",
+    "who": "Cello",
+    "text": "How is business?",
+    "file": "612f5c53d5.ogg.b64"
+  },
+  {
+    "id": "72edaf460a",
+    "who": "Gull",
+    "text": "You lit it! I saw it from down here. The whole sea lit up gold.",
+    "file": "72edaf460a.ogg.b64"
+  },
+  {
+    "id": "8b27c643ca",
+    "who": "Gull",
+    "text": "The boats will find their way home tonight. Here. A full flask of my best lamp oil. You will need it more than me.",
+    "file": "8b27c643ca.ogg.b64"
+  },
+  {
+    "id": "85e6c5e6e9",
+    "who": "Gull",
+    "text": "The lamp. The lamp went out three nights ago, and I cannot light it again.",
+    "file": "85e6c5e6e9.ogg.b64"
+  },
+  {
+    "id": "8b5f0b87dc",
+    "who": "Gull",
+    "text": "My fire-striker went into the sea, and my hands shake too much for flint. Two boats did not come home.",
+    "file": "8b5f0b87dc.ogg.b64"
+  },
+  {
+    "id": "cfd2cec9ef",
+    "who": "Gull",
+    "text": "If you have a flame... a lantern, anything... light the great lamp for me. The door is open.",
+    "file": "cfd2cec9ef.ogg.b64"
+  },
+  {
+    "id": "ed836abf89",
+    "who": "Cello",
+    "text": "What if my lantern is empty?",
+    "file": "ed836abf89.ogg.b64"
+  },
+  {
+    "id": "a173b7fd0d",
+    "who": "Cello",
+    "text": "Something ate the nets?",
+    "file": "a173b7fd0d.ogg.b64"
+  },
+  {
+    "id": "61b31cf922",
+    "who": "Cello",
+    "text": "Any advice for diving?",
+    "file": "61b31cf922.ogg.b64"
+  },
+  {
+    "id": "2d2eb8d5f0",
+    "who": "Kronos",
+    "text": "...Closer, little spark. The deep is warm, and I have waited so long.",
+    "file": "2d2eb8d5f0.ogg.b64"
+  },
+  {
+    "id": "eb89ef3386",
+    "who": "Kronos",
+    "text": "Bring me what the sea god left. Bring me the spear.",
+    "file": "eb89ef3386.ogg.b64"
+  },
+  {
+    "id": "1684a301c4",
+    "who": "Kronos",
+    "text": "Do you see it, spark? The sea god's own beast, the faithful Ketos. It carried Poseidon across the waves.",
+    "file": "1684a301c4.ogg.b64"
+  },
+  {
+    "id": "091b8218d1",
+    "who": "Kronos",
+    "text": "Now it carries my curse. Come. Kill the old god's pet for me.",
+    "file": "091b8218d1.ogg.b64"
+  },
+  {
+    "id": "64639e9703",
+    "who": "Narrator",
+    "text": "Ketos lies still on the floor of the throne. The purple curse on its head flickers, weaker now.",
+    "file": "64639e9703.ogg.b64"
+  },
+  {
+    "id": "1ba1117f77",
+    "who": "Narrator",
+    "text": "Its great eye opens, and looks at Cello. There is no hate in it. Only something old, and very tired.",
+    "file": "1ba1117f77.ogg.b64"
+  },
+  {
+    "id": "ab28d15579",
+    "who": "Narrator",
+    "text": "The trident in Cello's hand hums. The curse could be drawn out of the beast and into the spear... or the black pearl at its heart could be taken, and the beast would sleep forever.",
+    "file": "ab28d15579.ogg.b64"
+  },
+  {
+    "id": "8581398d3c",
+    "who": "Narrator",
+    "text": "Cello touches the trident to the curse. Purple light crawls up the shaft and sinks into the cracks of the spear.",
+    "file": "8581398d3c.ogg.b64"
+  },
+  {
+    "id": "57587581dd",
+    "who": "Narrator",
+    "text": "Ketos shudders. Its scales turn from black to the green of deep water. It rises, slowly, and bows its great head.",
+    "file": "57587581dd.ogg.b64"
+  },
+  {
+    "id": "842d3fa1cb",
+    "who": "Narrator",
+    "text": "Then it is gone, swimming out through the broken roof of the throne, into the open sea.",
+    "file": "842d3fa1cb.ogg.b64"
+  },
+  {
+    "id": "4753d9b8a2",
+    "who": "Narrator",
+    "text": "Cello feels the sea around him soften, like an old friend. (He can stay under water much longer.)",
+    "file": "4753d9b8a2.ogg.b64"
+  },
+  {
+    "id": "6fb6becd84",
+    "who": "Narrator",
+    "text": "Cello drives the trident into the beast's chest, and draws out a pearl as black as a starless night.",
+    "file": "6fb6becd84.ogg.b64"
+  },
+  {
+    "id": "07782674b4",
+    "who": "Narrator",
+    "text": "Ketos sighs, once, and is still. The pearl is cold in his hand. The trident drinks its darkness and grows heavier, stronger.",
+    "file": "07782674b4.ogg.b64"
+  },
+  {
+    "id": "79d5344817",
+    "who": "Kronos",
+    "text": "Yes... yes. You learn quickly, spark. Perhaps you are more like me than you know.",
+    "file": "79d5344817.ogg.b64"
+  },
+  {
+    "id": "9d7f677ad5",
+    "who": "Narrator",
+    "text": "The trident strikes harder now. Among the old bones of the beast's hoard, Cello finds 30 shards.",
+    "file": "9d7f677ad5.ogg.b64"
+  },
+  {
+    "id": "0e51e141e1",
+    "who": "Narrator",
+    "text": "Cello bursts up into the air beside the broken steps. Seren is in the water, soaked to the bone, holding on to the stone.",
+    "file": "0e51e141e1.ogg.b64"
+  },
+  {
+    "id": "7a33c2a559",
+    "who": "Seren",
+    "text": "You were down there so long. I... swam. A little. Do not tell anyone. Ever.",
+    "file": "7a33c2a559.ogg.b64"
+  },
+  {
+    "id": "60589b9d9c",
+    "who": "Narrator",
+    "text": "Then the sea shudders. Far below, something cracks, like a mountain splitting in two.",
+    "file": "60589b9d9c.ogg.b64"
+  },
+  {
+    "id": "99b9745398",
+    "who": "Kronos",
+    "text": "AH. Free. FREE. After an age in the dark.",
+    "file": "99b9745398.ogg.b64"
+  },
+  {
+    "id": "cf0d30f72e",
+    "who": "Kronos",
+    "text": "You pulled the nail from my coffin, little spark. The sea god's spear was the lock, and you carried it out for me.",
+    "file": "cf0d30f72e.ogg.b64"
+  },
+  {
+    "id": "97f525c215",
+    "who": "Kronos",
+    "text": "Keep it. Keep all of your little relics. I will come for them when I am whole. In the north, where the giants sleep in the ice, I will be whole again.",
+    "file": "97f525c215.ogg.b64"
+  },
+  {
+    "id": "48a88d5581",
+    "who": "Narrator",
+    "text": "A shape of shadow and seawater tears up out of the deep, huge beyond sight, and streaks away north into the clouds.",
+    "file": "48a88d5581.ogg.b64"
+  },
+  {
+    "id": "f1655da2bf",
+    "who": "Seren",
+    "text": "...That was him. That was Kronos. And we let him out.",
+    "file": "f1655da2bf.ogg.b64"
+  },
+  {
+    "id": "d4f40457cd",
+    "who": "Seren",
+    "text": "Then we put him back. North. To the ice. ...After I dry off.",
+    "file": "d4f40457cd.ogg.b64"
+  },
+  {
+    "id": "3d74c6a234",
+    "who": "Hollis",
+    "text": "The goats have never been so calm. Must be the weather.",
+    "file": "3d74c6a234.ogg.b64"
+  },
+  {
+    "id": "7fc24be821",
+    "who": "Hollis",
+    "text": "Brindle wants to race you. I said no.",
+    "file": "7fc24be821.ogg.b64"
+  },
+  {
+    "id": "38bdcf1dde",
+    "who": "Hollis",
+    "text": "Mind the fences, lad!",
+    "file": "38bdcf1dde.ogg.b64"
+  },
+  {
+    "id": "0fc2343867",
+    "who": "Hollis",
+    "text": "Fine weather for hay. When it is not storming.",
+    "file": "0fc2343867.ogg.b64"
+  },
+  {
+    "id": "6a3d993a1f",
+    "who": "Hollis",
+    "text": "Grumble ate my hat again.",
+    "file": "6a3d993a1f.ogg.b64"
+  },
+  {
+    "id": "e9b0237a2e",
+    "who": "Nell",
+    "text": "Bread for the hero! Ha! Take two.",
+    "file": "e9b0237a2e.ogg.b64"
+  },
+  {
+    "id": "e6d21abf8d",
+    "who": "Nell",
+    "text": "Wipe your boots!",
+    "file": "e6d21abf8d.ogg.b64"
+  },
+  {
+    "id": "b1f38aa980",
+    "who": "Nell",
+    "text": "Have you eaten? You look thin.",
+    "file": "b1f38aa980.ogg.b64"
+  },
+  {
+    "id": "03f47055f1",
+    "who": "Tilly",
+    "text": "Chickens! Come back!",
+    "file": "03f47055f1.ogg.b64"
+  },
+  {
+    "id": "7495d4f84f",
+    "who": "Tilly",
+    "text": "I can count to a hundred! ...Almost.",
+    "file": "7495d4f84f.ogg.b64"
+  },
+  {
+    "id": "8952bf5f8b",
+    "who": "Pell",
+    "text": "Business is booming. Peace is good for lanterns.",
+    "file": "8952bf5f8b.ogg.b64"
+  },
+  {
+    "id": "4c7ffe7dd7",
+    "who": "Pell",
+    "text": "Lanterns! Oil! Potions!",
+    "file": "4c7ffe7dd7.ogg.b64"
+  },
+  {
+    "id": "1b3d62eb87",
+    "who": "Pell",
+    "text": "Everything has a price, friend.",
+    "file": "1b3d62eb87.ogg.b64"
+  },
+  {
+    "id": "2146e28d3b",
+    "who": "Rosa",
+    "text": "Beds are made! Soup is on!",
+    "file": "2146e28d3b.ogg.b64"
+  },
+  {
+    "id": "cd01ee37c9",
+    "who": "Rosa",
+    "text": "Mind the third step, it squeaks.",
+    "file": "cd01ee37c9.ogg.b64"
+  },
+  {
+    "id": "1f1e08443b",
+    "who": "Fenwick",
+    "text": "The fish are back! All of them!",
+    "file": "1f1e08443b.ogg.b64"
+  },
+  {
+    "id": "88ecbb3859",
+    "who": "Fenwick",
+    "text": "Shh. You will scare the fish.",
+    "file": "88ecbb3859.ogg.b64"
+  },
+  {
+    "id": "98013c7ee2",
+    "who": "Fenwick",
+    "text": "The big one got away again.",
+    "file": "98013c7ee2.ogg.b64"
+  },
+  {
+    "id": "aad87e7375",
+    "who": "Mira",
+    "text": "Button says hello!",
+    "file": "aad87e7375.ogg.b64"
+  },
+  {
+    "id": "9ae37d523d",
+    "who": "Mira",
+    "text": "Tag! You're it!",
+    "file": "9ae37d523d.ogg.b64"
+  },
+  {
+    "id": "ee6002d5a7",
+    "who": "Mira",
+    "text": "The windmill is NOT haunted.",
+    "file": "ee6002d5a7.ogg.b64"
+  },
+  {
+    "id": "55d2fe4ebe",
+    "who": "Tob",
+    "text": "Look at my kite go!",
+    "file": "55d2fe4ebe.ogg.b64"
+  },
+  {
+    "id": "2a682e2dcc",
+    "who": "Tob",
+    "text": "When I grow up I will fight titans too!",
+    "file": "2a682e2dcc.ogg.b64"
+  },
+  {
+    "id": "380217a29f",
+    "who": "Tob",
+    "text": "Did you hit any monsters today?",
+    "file": "380217a29f.ogg.b64"
+  },
+  {
+    "id": "c7ab5c941a",
+    "who": "Tob",
+    "text": "I am not scared of anything.",
+    "file": "c7ab5c941a.ogg.b64"
+  },
+  {
+    "id": "c2b82743bc",
+    "who": "Wren",
+    "text": "Hmm, that hill is not on my map...",
+    "file": "c2b82743bc.ogg.b64"
+  },
+  {
+    "id": "d53390a4fd",
+    "who": "Wren",
+    "text": "Left, then right. Or right, then left.",
+    "file": "d53390a4fd.ogg.b64"
+  },
+  {
+    "id": "b18d1179f9",
+    "who": "Doran",
+    "text": "Move along, citizen.",
+    "file": "b18d1179f9.ogg.b64"
+  },
+  {
+    "id": "b5c50b988b",
+    "who": "Doran",
+    "text": "Quiet night. I hope.",
+    "file": "b5c50b988b.ogg.b64"
+  },
+  {
+    "id": "7533addaa1",
+    "who": "Odo",
+    "text": "The stones remember songs.",
+    "file": "7533addaa1.ogg.b64"
+  },
+  {
+    "id": "3aba5bce89",
+    "who": "Mags",
+    "text": "Warm yourself, traveler.",
+    "file": "3aba5bce89.ogg.b64"
+  },
+  {
+    "id": "d85f5a17bd",
+    "who": "Mags",
+    "text": "Tea? It is mostly hot water.",
+    "file": "d85f5a17bd.ogg.b64"
+  },
+  {
+    "id": "a7999def78",
+    "who": "Hamid",
+    "text": "Water, cloth, oil! Fair prices!",
+    "file": "a7999def78.ogg.b64"
+  },
+  {
+    "id": "17bc33dad4",
+    "who": "Hamid",
+    "text": "Tarek owes me a cart.",
+    "file": "17bc33dad4.ogg.b64"
+  },
+  {
+    "id": "26a4919c50",
+    "who": "Sabi",
+    "text": "Sand in my shoes again!",
+    "file": "26a4919c50.ogg.b64"
+  },
+  {
+    "id": "7e8fffc886",
+    "who": "Sabi",
+    "text": "Race you to the oasis!",
+    "file": "7e8fffc886.ogg.b64"
+  },
+  {
+    "id": "83dc8e4a25",
+    "who": "Nerissa",
+    "text": "The tide is turning.",
+    "file": "83dc8e4a25.ogg.b64"
+  },
+  {
+    "id": "920de1b32c",
+    "who": "Nerissa",
+    "text": "Smell that? That is the sea, child.",
+    "file": "920de1b32c.ogg.b64"
+  },
+  {
+    "id": "81660ccadc",
+    "who": "Corwin",
+    "text": "Pearls! Black pearls! I buy them all!",
+    "file": "81660ccadc.ogg.b64"
+  },
+  {
+    "id": "3c8bcd8d18",
+    "who": "Gull",
+    "text": "Ropes need mending. Always.",
+    "file": "3c8bcd8d18.ogg.b64"
+  },
+  {
+    "id": "da83f7459c",
+    "who": "Marlo",
+    "text": "Nets out, nets in.",
+    "file": "da83f7459c.ogg.b64"
+  },
+  {
+    "id": "f1919ced44",
+    "who": "Marlo",
+    "text": "Storm coming? There is always a storm coming.",
+    "file": "f1919ced44.ogg.b64"
+  },
+  {
+    "id": "c345a95829",
+    "who": "Sigrun",
+    "text": "The fire is warm.",
+    "file": "c345a95829.ogg.b64"
+  },
+  {
+    "id": "08d5c156e0",
+    "who": "Sigrun",
+    "text": "Keep your flame alive, boy.",
+    "file": "08d5c156e0.ogg.b64"
+  },
+  {
+    "id": "00016b78b8",
+    "who": "Ylva",
+    "text": "The herd is restless today.",
+    "file": "00016b78b8.ogg.b64"
+  },
+  {
+    "id": "b9a2da1b58",
+    "who": "Hakon",
+    "text": "Bjarke is telling the frozen-fish story again.",
+    "file": "b9a2da1b58.ogg.b64"
+  },
+  {
+    "id": "5db56ac18c",
+    "who": "Rhea",
+    "text": "The mountain sleeps.",
+    "file": "5db56ac18c.ogg.b64"
+  },
+  {
+    "id": "ff7115ff71",
+    "who": "Rhea",
+    "text": "Sit. The fire is old, but it still burns.",
+    "file": "ff7115ff71.ogg.b64"
+  },
+  {
+    "id": "32e633afbe",
+    "who": "Ida",
+    "text": "Sunday dinner, Cello. Do not forget.",
+    "file": "32e633afbe.ogg.b64"
+  },
+  {
+    "id": "3105f4e140",
+    "who": "Lyra",
+    "text": "The old stones are quiet now. I can finally read in peace.",
+    "file": "3105f4e140.ogg.b64"
+  },
+  {
+    "id": "647371f25f",
+    "who": "Lyra",
+    "text": "The runes speak, if you listen.",
+    "file": "647371f25f.ogg.b64"
+  },
+  {
+    "id": "2841d7d7b2",
+    "who": "Vane",
+    "text": "Bring that sword in sometime. I will make it shine.",
+    "file": "2841d7d7b2.ogg.b64"
+  },
+  {
+    "id": "ae13ac717b",
+    "who": "Vane",
+    "text": "Steel does not lie.",
+    "file": "ae13ac717b.ogg.b64"
+  },
+  {
+    "id": "87da642568",
+    "who": "Ilo",
+    "text": "Is it lunchtime yet?",
+    "file": "87da642568.ogg.b64"
+  },
+  {
+    "id": "358b63c346",
+    "who": "Ilo",
+    "text": "Edda says I snore. I do not snore.",
+    "file": "358b63c346.ogg.b64"
+  },
+  {
+    "id": "43bd0017c7",
+    "who": "Edda",
+    "text": "Keep the fire fed, Ilo!",
+    "file": "43bd0017c7.ogg.b64"
+  },
+  {
+    "id": "4406c9a81f",
+    "who": "Bram",
+    "text": "The bridge holds. For now.",
+    "file": "4406c9a81f.ogg.b64"
+  },
+  {
+    "id": "b9ce5dbc67",
+    "who": "Hollis",
+    "text": "They say the thunder in the north went quiet. That was you? ...Hah! Thistledown owes you, lad.",
+    "file": "b9ce5dbc67.ogg.b64"
+  },
+  {
+    "id": "9ecf293d53",
+    "who": "Hollis",
+    "text": "Back again, lad? Pull up a fence post.",
+    "file": "9ecf293d53.ogg.b64"
+  },
+  {
+    "id": "ae68679bfe",
+    "who": "Cello",
+    "text": "About Brindle...",
+    "file": "ae68679bfe.ogg.b64"
+  },
+  {
+    "id": "66a1f4eb37",
+    "who": "Cello",
+    "text": "Do Ashlings come here?",
+    "file": "66a1f4eb37.ogg.b64"
+  },
+  {
+    "id": "901bb0af64",
+    "who": "Cello",
+    "text": "Any advice for the road?",
+    "file": "901bb0af64.ogg.b64"
+  },
+  {
+    "id": "03821321f8",
+    "who": "Cello",
+    "text": "How do I handle Grumble?",
+    "file": "03821321f8.ogg.b64"
+  },
+  {
+    "id": "499d593d49",
+    "who": "Cello",
+    "text": "Your ranch smells like goat.",
+    "file": "499d593d49.ogg.b64"
+  },
+  {
+    "id": "baf8b729c6",
+    "who": "Nell",
+    "text": "Can't sleep either, love? Sit. The fire's warm.",
+    "file": "baf8b729c6.ogg.b64"
+  },
+  {
+    "id": "2e5264ff0c",
+    "who": "Nell",
+    "text": "Sit a while, love. The kettle's always on.",
+    "file": "2e5264ff0c.ogg.b64"
+  },
+  {
+    "id": "7d4e8577bf",
+    "who": "Cello",
+    "text": "Does the fire really never go out?",
+    "file": "7d4e8577bf.ogg.b64"
+  },
+  {
+    "id": "2261dfec61",
+    "who": "Cello",
+    "text": "How is Tilly?",
+    "file": "2261dfec61.ogg.b64"
+  },
+  {
+    "id": "c5841fa060",
+    "who": "Cello",
+    "text": "Hollowbrook burned...",
+    "file": "c5841fa060.ogg.b64"
+  },
+  {
+    "id": "eeaed5b607",
+    "who": "Cello",
+    "text": "Is the soup always this thin?",
+    "file": "eeaed5b607.ogg.b64"
+  },
+  {
+    "id": "0b91d2092e",
+    "who": "Tilly",
+    "text": "Is it true you fought a giant made of stone?! I knew you were a knight!",
+    "file": "0b91d2092e.ogg.b64"
+  },
+  {
+    "id": "d5d1e90f6f",
+    "who": "Tilly",
+    "text": "Hi! Are you a knight? You have a sword! And a shield!",
+    "file": "d5d1e90f6f.ogg.b64"
+  },
+  {
+    "id": "86ec17e607",
+    "who": "Cello",
+    "text": "Do you want to be a knight?",
+    "file": "86ec17e607.ogg.b64"
+  },
+  {
+    "id": "b2cf1cb1f9",
+    "who": "Cello",
+    "text": "Tell me about Grumble.",
+    "file": "b2cf1cb1f9.ogg.b64"
+  },
+  {
+    "id": "cdbcc48c53",
+    "who": "Cello",
+    "text": "What are the shiny things in the grass?",
+    "file": "cdbcc48c53.ogg.b64"
+  },
+  {
+    "id": "5dc658af27",
+    "who": "Cello",
+    "text": "Can you teach me Grumble's hum?",
+    "file": "5dc658af27.ogg.b64"
+  },
+  {
+    "id": "11f6e1df76",
+    "who": "Cello",
+    "text": "Knights aren't real, you know.",
+    "file": "11f6e1df76.ogg.b64"
+  },
+  {
+    "id": "09747c5b4b",
+    "who": "Garrick",
+    "text": "Who goes there? ...Oh, it's you. Long night.",
+    "file": "09747c5b4b.ogg.b64"
+  },
+  {
+    "id": "01a0b1b7bb",
+    "who": "Garrick",
+    "text": "Back again? The gate is open, and the bridge still stands.",
+    "file": "01a0b1b7bb.ogg.b64"
+  },
+  {
+    "id": "c8c62d48d4",
+    "who": "Cello",
+    "text": "Tell me about the Long Bridge.",
+    "file": "c8c62d48d4.ogg.b64"
+  },
+  {
+    "id": "0101e26101",
+    "who": "Cello",
+    "text": "What's east of the Stormvale?",
+    "file": "0101e26101.ogg.b64"
+  },
+  {
+    "id": "2e375a65eb",
+    "who": "Cello",
+    "text": "What's north?",
+    "file": "2e375a65eb.ogg.b64"
+  },
+  {
+    "id": "e46463142e",
+    "who": "Cello",
+    "text": "Don't you ever sleep?",
+    "file": "e46463142e.ogg.b64"
+  },
+  {
+    "id": "d38842e19f",
+    "who": "Cello",
+    "text": "Some guard. I walked right up to you.",
+    "file": "d38842e19f.ogg.b64"
+  },
+  {
+    "id": "12a55b2025",
+    "who": "Odo",
+    "text": "You woke the Storm Stone! I felt it in my bones, all the way out here. Bless you, child.",
+    "file": "12a55b2025.ogg.b64"
+  },
+  {
+    "id": "32d5ddcfcb",
+    "who": "Odo",
+    "text": "Ah, my fellow traveler. Sit, sit.",
+    "file": "32d5ddcfcb.ogg.b64"
+  },
+  {
+    "id": "704d956bd2",
+    "who": "Cello",
+    "text": "What are the Storm Stones?",
+    "file": "704d956bd2.ogg.b64"
+  },
+  {
+    "id": "1478039259",
+    "who": "Cello",
+    "text": "Why do you sit here?",
+    "file": "1478039259.ogg.b64"
+  },
+  {
+    "id": "10a1d577a8",
+    "who": "Cello",
+    "text": "What do you sing to the stones?",
+    "file": "10a1d577a8.ogg.b64"
+  },
+  {
+    "id": "abf8ba3832",
+    "who": "Cello",
+    "text": "Teach me the Waking Chant again.",
+    "file": "abf8ba3832.ogg.b64"
+  },
+  {
+    "id": "0f8e263306",
+    "who": "Cello",
+    "text": "Where are the singing-bird stones?",
+    "file": "0f8e263306.ogg.b64"
+  },
+  {
+    "id": "b54414f32e",
+    "who": "Cello",
+    "text": "Praying to rocks? Really?",
+    "file": "b54414f32e.ogg.b64"
+  },
+  {
+    "id": "beee46a9ca",
+    "who": "Doran",
+    "text": "Quiet night. Too quiet. Speak up, traveler.",
+    "file": "beee46a9ca.ogg.b64"
+  },
+  {
+    "id": "cacaba1b4b",
+    "who": "Doran",
+    "text": "Willowmere's under watch. Speak up.",
+    "file": "cacaba1b4b.ogg.b64"
+  },
+  {
+    "id": "4a039dfe73",
+    "who": "Cello",
+    "text": "How do you keep the Ashlings out?",
+    "file": "4a039dfe73.ogg.b64"
+  },
+  {
+    "id": "74a362fa61",
+    "who": "Cello",
+    "text": "What lies north?",
+    "file": "74a362fa61.ogg.b64"
+  },
+  {
+    "id": "e956ed2319",
+    "who": "Cello",
+    "text": "Seen anything strange?",
+    "file": "e956ed2319.ogg.b64"
+  },
+  {
+    "id": "85b59428bf",
+    "who": "Cello",
+    "text": "Do you ever do anything but stand there?",
+    "file": "85b59428bf.ogg.b64"
+  },
+  {
+    "id": "134e2b0db5",
+    "who": "Fenwick",
+    "text": "Rain's good for fishing, they say. They lie.",
+    "file": "134e2b0db5.ogg.b64"
+  },
+  {
+    "id": "158dddaea7",
+    "who": "Fenwick",
+    "text": "Shh. You will scare the fish. ...What fish, you ask? Exactly.",
+    "file": "158dddaea7.ogg.b64"
+  },
+  {
+    "id": "d8fda22b8a",
+    "who": "Cello",
+    "text": "Caught anything?",
+    "file": "d8fda22b8a.ogg.b64"
+  },
+  {
+    "id": "f98e3041cb",
+    "who": "Cello",
+    "text": "Going north. Any advice?",
+    "file": "f98e3041cb.ogg.b64"
+  },
+  {
+    "id": "87fe87b67a",
+    "who": "Cello",
+    "text": "How deep is the mere?",
+    "file": "87fe87b67a.ogg.b64"
+  },
+  {
+    "id": "ae7074956c",
+    "who": "Cello",
+    "text": "Don't you ever go home?",
+    "file": "ae7074956c.ogg.b64"
+  },
+  {
+    "id": "1f200e0597",
+    "who": "Cello",
+    "text": "You've caught nothing all day.",
+    "file": "1f200e0597.ogg.b64"
+  },
+  {
+    "id": "0674eaf4ee",
+    "who": "Mira",
+    "text": "Tag! You're it! ...Hey, you can't tag with a sword!",
+    "file": "0674eaf4ee.ogg.b64"
+  },
+  {
+    "id": "84863c5e44",
+    "who": "Cello",
+    "text": "Is the windmill haunted?",
+    "file": "84863c5e44.ogg.b64"
+  },
+  {
+    "id": "5770746b73",
+    "who": "Cello",
+    "text": "Who is Grandma Ysolde?",
+    "file": "5770746b73.ogg.b64"
+  },
+  {
+    "id": "03a8908201",
+    "who": "Cello",
+    "text": "Do you go out at night?",
+    "file": "03a8908201.ogg.b64"
+  },
+  {
+    "id": "8a2fd3ed39",
+    "who": "Cello",
+    "text": "Tag is a baby game.",
+    "file": "8a2fd3ed39.ogg.b64"
+  },
+  {
+    "id": "23caad6f85",
+    "who": "Tob",
+    "text": "Are you from the Stormvale? Did you see any monsters? Did you hit them?",
+    "file": "23caad6f85.ogg.b64"
+  },
+  {
+    "id": "87b8443dcd",
+    "who": "Cello",
+    "text": "I fought some Ashlings.",
+    "file": "87b8443dcd.ogg.b64"
+  },
+  {
+    "id": "440829852b",
+    "who": "Cello",
+    "text": "Is Mira scared of the windmill?",
+    "file": "440829852b.ogg.b64"
+  },
+  {
+    "id": "d520774dae",
+    "who": "Cello",
+    "text": "Know any secrets?",
+    "file": "d520774dae.ogg.b64"
+  },
+  {
+    "id": "73d4e37688",
+    "who": "Cello",
+    "text": "You'd run from an Ashling.",
+    "file": "73d4e37688.ogg.b64"
+  },
+  {
+    "id": "e235c26716",
+    "who": "Wren",
+    "text": "I map by starlight when the clouds allow. Tonight they don't.",
+    "file": "e235c26716.ogg.b64"
+  },
+  {
+    "id": "69af9e220c",
+    "who": "Wren",
+    "text": "Mind the map. What do you need?",
+    "file": "69af9e220c.ogg.b64"
+  },
+  {
+    "id": "b04da6cbf5",
+    "who": "Cello",
+    "text": "Any secrets on your map?",
+    "file": "b04da6cbf5.ogg.b64"
+  },
+  {
+    "id": "02b0ecf76b",
+    "who": "Cello",
+    "text": "Which roads should I take?",
+    "file": "02b0ecf76b.ogg.b64"
+  },
+  {
+    "id": "43e44cdd86",
+    "who": "Cello",
+    "text": "Seen anything strange out here?",
+    "file": "43e44cdd86.ogg.b64"
+  },
+  {
+    "id": "222a591938",
+    "who": "Cello",
+    "text": "What about the far east?",
+    "file": "222a591938.ogg.b64"
+  },
+  {
+    "id": "2cd7d590b2",
+    "who": "Cello",
+    "text": "Your map is wrong. That river's in the wrong place.",
+    "file": "2cd7d590b2.ogg.b64"
+  },
+  {
+    "id": "9b5459347e",
+    "who": "Seren",
+    "text": "Quiet night. I do not trust quiet nights.",
+    "file": "9b5459347e.ogg.b64"
+  },
+  {
+    "id": "ed2c4b003d",
+    "who": "Seren",
+    "text": "Back again? Good. The gate is dull without company.",
+    "file": "ed2c4b003d.ogg.b64"
+  },
+  {
+    "id": "def9212917",
+    "who": "Cello",
+    "text": "Where have you travelled?",
+    "file": "def9212917.ogg.b64"
+  },
+  {
+    "id": "8690e78ca8",
+    "who": "Cello",
+    "text": "Any advice for a fight?",
+    "file": "8690e78ca8.ogg.b64"
+  },
+  {
+    "id": "e39ca408df",
+    "who": "Cello",
+    "text": "Have you heard of the old relics?",
+    "file": "e39ca408df.ogg.b64"
+  },
+  {
+    "id": "e83656d059",
+    "who": "Cello",
+    "text": "What do you think of Doran?",
+    "file": "e83656d059.ogg.b64"
+  },
+  {
+    "id": "32b436ccb1",
+    "who": "Cello",
+    "text": "That armor looks more decorative than useful.",
+    "file": "32b436ccb1.ogg.b64"
+  },
+  {
+    "id": "129cf467af",
+    "who": "Cello",
+    "text": "What do you know about the Bastion?",
+    "file": "129cf467af.ogg.b64"
+  },
+  {
+    "id": "77ae3f26fc",
+    "who": "Cello",
+    "text": "Is it always this stormy here?",
+    "file": "77ae3f26fc.ogg.b64"
+  },
+  {
+    "id": "7c612f2980",
+    "who": "Cello",
+    "text": "Can I rest by your fire?",
+    "file": "7c612f2980.ogg.b64"
+  },
+  {
+    "id": "00c3e30762",
+    "who": "Cello",
+    "text": "Some scout, hiding by a fire.",
+    "file": "00c3e30762.ogg.b64"
+  },
+  {
+    "id": "7742b09a3a",
+    "who": "Tarek",
+    "text": "Ah, my cart-lifting friend.",
+    "file": "7742b09a3a.ogg.b64"
+  },
+  {
+    "id": "2fe0e776a2",
+    "who": "Cello",
+    "text": "How is your leg?",
+    "file": "2fe0e776a2.ogg.b64"
+  },
+  {
+    "id": "20a28a9d09",
+    "who": "Cello",
+    "text": "You and Hamid are family?",
+    "file": "20a28a9d09.ogg.b64"
+  },
+  {
+    "id": "bc1167d30b",
+    "who": "Cello",
+    "text": "What do you know of the pyramid?",
+    "file": "bc1167d30b.ogg.b64"
+  },
+  {
+    "id": "74d1876fcc",
+    "who": "Cello",
+    "text": "You should have guarded your caravan better.",
+    "file": "74d1876fcc.ogg.b64"
+  },
+  {
+    "id": "6a6d27d83d",
+    "who": "Sabi",
+    "text": "You fought a snake as big as a river?! Was it slimy?",
+    "file": "6a6d27d83d.ogg.b64"
+  },
+  {
+    "id": "a1f93daf50",
+    "who": "Sabi",
+    "text": "Are you going to the pyramid? Mama says the sun lives inside it!",
+    "file": "a1f93daf50.ogg.b64"
+  },
+  {
+    "id": "94642d2b7b",
+    "who": "Cello",
+    "text": "What are the camels called?",
+    "file": "94642d2b7b.ogg.b64"
+  },
+  {
+    "id": "c796bc0b71",
+    "who": "Cello",
+    "text": "Are you scared of the pyramid?",
+    "file": "c796bc0b71.ogg.b64"
+  },
+  {
+    "id": "aeb4bf4173",
+    "who": "Cello",
+    "text": "Where is your uncle?",
+    "file": "aeb4bf4173.ogg.b64"
+  },
+  {
+    "id": "5b62c9a405",
+    "who": "Cello",
+    "text": "Your camels look silly.",
+    "file": "5b62c9a405.ogg.b64"
+  }
+]

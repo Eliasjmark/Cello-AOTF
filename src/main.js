@@ -1,3 +1,4 @@
+import * as narration from './voices.js';
 // Cello: Ashes of the Fallen – prototyp 0.7: öknen The Ember Wastes, The Sun-Scorched Pyramid och Ra's Shattered Prism.
 import { loadSculpture } from './atelier.js';
 import { atmosphere, streamArea, wetness } from './surfaces.js';
@@ -374,6 +375,7 @@ async function start(saved = {}) {
   function applySettings(s) {
     Object.assign(settings, s);
     player.difficulty=feel.difficulties[settings.difficulty]||feel.difficulties.Normal;
+    narration.volume((settings.voices??8)/8);
     music.setVolume(0.75 * settings.music / 8);
     sfx.setFxLevel(settings.sound / 8);
     if (areas.cur?.grass) areas.cur.grass.mesh.count=Math.round(areas.cur.grass.count*settings.vegetation/100);

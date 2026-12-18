@@ -1,3 +1,4 @@
+import * as narration from './voices.js';
 // Cello: rörelse, hopp, svärd, sköld, undanmanöver, skada, Mjölnirs skärva och en klossfigur.
 import * as THREE from 'three';
 
@@ -1856,6 +1857,10 @@ export class Player {
     // 0.17: skulpturens sköld är en fast del på underarmen; uppe framför bröstet när Cello skyddar sig
     m.updateShield?.(a.shield);
     // Tunikans fåll följer benen, och fladdrar ut lite när han springer
+    if(m.lips){
+      const open=narration.mouth('cello')??0;
+      m.lips.scale.y=1+.38*open;m.lips.position.y=-32*open;
+    }
     m.skirt.rotation.x = approach(m.skirt.rotation.x, (m.legL.rotation.x + m.legR.rotation.x) * 0.25 - a.run * 0.08, 20, dt);
     // Benen isär när han rider
     const spread = this.mount ? 0.42 : 0;

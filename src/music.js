@@ -1,3 +1,4 @@
+import * as narration from './voices.js';
 // Musiken: Elias soundtrack "Hearth of the Hollow" (Treblo), kopplat till platser och händelser.
 //
 // Tre "däck" (ljudspelare) som tonar in i varandra. Ett spår som Cello lämnar minns var det
@@ -148,7 +149,7 @@ export class Music {
     if (id && !this.deckFor(id)) this.start(id);
     // Sänkningen: lite under samtal (talkDuck), mycket under fanfarer (duckFor)
     // 0.19: pausmenyn har sin egen låt; spelets musik tystnar under tiden
-    const base = this.paused ? 0 : this.talkDuck ?? 1;
+    const base = this.paused ? 0 : narration.playing() ? .24 : this.talkDuck ?? 1;
     if (this.duckT > 0) {
       this.duckT -= dt;
       this.duckTarget = Math.min(this.duckLevel, base);

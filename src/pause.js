@@ -185,6 +185,7 @@ export class PauseMenu {
       toggle('outlines', 'Outlines', 'Ink lines around objects', 3, () => S.outlines !== false, () => S.outlines === false),
       toggle('shadows', 'Shadows', 'Real shadows (turn off on slow computers)', 4, () => S.shadows !== false, () => S.shadows === false),
       ...qualityOptions(S, apply, this.o.sfx),
+      level('voices','Voices',13),
       { label: 'Back', cls: 'back-btn', run: () => this.back() },
     ], focus);
   }

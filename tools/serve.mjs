@@ -3,7 +3,7 @@ import {createServer} from 'node:http';
 import {createReadStream, statSync} from 'node:fs';
 import {resolve,extname,sep} from 'node:path';
 const root=resolve('.');
-const types={'.wasm':'application/wasm','.glb':'model/gltf-binary','.ktx2':'image/ktx2','.css':'text/css','.html':'text/html; charset=utf-8','.js':'text/javascript','.mp3':'audio/mpeg','.woff2':'font/woff2','.jpg':'image/jpeg','.json':'application/json'};
+const types={'.wasm':'application/wasm','.glb':'model/gltf-binary','.ktx2':'image/ktx2','.css':'text/css','.html':'text/html; charset=utf-8','.js':'text/javascript','.ogg':'audio/ogg','.mp3':'audio/mpeg','.woff2':'font/woff2','.jpg':'image/jpeg','.json':'application/json'};
 createServer((req,res)=>{
   try{
     let file=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));

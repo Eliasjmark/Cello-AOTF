@@ -78,7 +78,7 @@ export function sculptHero(p) {
   jag.scale.set(0.5, 0.8, 1.1);
   sword.add(jag);
 
-  const {eyes,lids,hair,face}=craftFace(head,sk.mesh);
+  const {eyes,lids,hair,face,lips}=craftFace(head,sk.mesh);
   // Sakerna Cello bär
   const move = (o, parent, x, y, z) => { o.removeFromParent(); parent.add(o); o.position.set(x, y, z); return o; };
   move(p.hammerHand, B.handR, 0, 0.02, 0).scale.setScalar(1.0);
@@ -111,7 +111,7 @@ export function sculptHero(p) {
 
   return {
     ...p, root, body, hips, torso, head, tail, scarf, armL: B.armL, armR: B.armR, elbowL: B.elbowL, elbowR: B.elbowR,
-    footL:lL.foot,footR:lR.foot,legL: lL.g, legR: lR.g, kneeL: lL.knee, kneeR: lR.knee, skirt, sword, shield, eyes, lids,
+    footL:lL.foot,footR:lR.foot,legL: lL.g, legR: lR.g, kneeL: lL.knee, kneeR: lR.knee, skirt, sword, shield, eyes, lids, lips,
     detail:distances(sk,face),
     wind:(t,s,look,state)=>{hair(t,s,look,state);sk.wind?.(t,s)},
     blade, tip, jag, bladeY, recolor, sculpt: true, skinned: sk.mesh, shieldMesh: shieldArm.sh, updateShield: shieldArm.update,

@@ -16,7 +16,7 @@ import { heartSvg } from './hud.js';
 
 const SETTINGS_KEY = 'cello-ashes-of-the-fallen:settings';
 // 0.14: retroläget är avstängt från början (det går att slå på i inställningarna eller med P)
-export const DEFAULT_SETTINGS = { difficulty:'Normal', music: 8, sound: 8, pixel: false, outlines: false, ...preset(automatic), blur: false, adaptive: true, v: 3 };
+export const DEFAULT_SETTINGS = { difficulty:'Normal', music: 8, sound: 8, voices: 8, pixel: false, outlines: false, ...preset(automatic), blur: false, adaptive: true, v: 3 };
 
 export function loadSettings() {
   try {
@@ -789,6 +789,7 @@ export class TitleScreen {
       { label: `Shadows<span class="val toggle">${S.shadows !== false ? 'On' : 'Off'}</span>`, cls: 'opt', sub: 'Real shadows from the sun and moon (turn off on slow computers)',
         adjust: () => { this.sfx.play(S.shadows !== false ? 'toggleOff' : 'toggleOn'); apply('shadows', S.shadows === false, 4); }, run: () => { this.sfx.play(S.shadows !== false ? 'toggleOff' : 'toggleOn'); apply('shadows', S.shadows === false, 4); } },
       ...qualityOptions(S, apply, this.o.sfx),
+      level('voices','Voices',13),
       { label: 'Back', cls: 'back-btn', run: () => this.back() },
     ], focus);
   }

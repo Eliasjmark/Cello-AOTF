@@ -1,3 +1,4 @@
+import * as narration from './voices.js';
 // Mer liv i byarna (0.21):
 //   · Pratbubblor: när Cello går förbi någon säger de något kort (en pratbubbla över huvudet och lite mummel).
 //     Vad de säger beror på hur långt in i berättelsen Cello har kommit.
@@ -119,7 +120,7 @@ export class Barks {
     this.who = best;
     this.showT = 3.4;
     drawBubble(this.b, line);
-    this.sfx.speak(best.voice ?? best.id, 3);
+    if(!narration.say(this.sfx,best.name,line))this.sfx.speak(best.voice ?? best.id, 3);
   }
 }
 

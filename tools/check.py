@@ -27,6 +27,18 @@ with sync_playwright() as pw:
     print(name,run(js+';return log()'),flush=True)
     p.screenshot(path=str(out/(name+'.jpg')),quality=95,timeout=60000)
  p.evaluate('document.fonts.ready.then(()=>true)')
+ if '--sites' in sys.argv:
+    from discover import sites
+    sites(p,run,shot)
+    b.close()
+    assert not errors,errors
+    sys.exit(0)
+ if '--voices' in sys.argv:
+    from hearing import hearing
+    hearing(p,run,shot)
+    b.close()
+    assert not errors,errors
+    sys.exit(0)
  if '--rig' in sys.argv or os.getenv('RIG'):
     from rig import rig_test
     rig_test(run)

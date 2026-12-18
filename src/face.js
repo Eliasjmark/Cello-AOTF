@@ -1,3 +1,4 @@
+import * as narration from './voices.js';
 // Ansiktsprofil i millimeter. Samma djupfunktion placerar ögonlock och mun på huden.
 import * as T from 'three';
 import { craftFace, surface, ball, curve, tufts } from './details.js';
@@ -119,7 +120,7 @@ export function face(head,M,o){
     lids.forEach(g=>g.scale.y=shut?.05:pose==='hurt'?.65:1);
     eyes.forEach(g=>g.position.x=look*2);
     brows.forEach((g,i)=>g.rotation.z=(i?1:-1)*(pose==='hurt'?-.042:talk?.019*Math.cos(time*7):0));
-    const open=talk?.5+.5*Math.sin(time*23):0;
+    const open=narration.mouth(id)??(talk?.5+.5*Math.sin(time*23):0);
     lips.scale.y=1+.35*open;lips.position.y=-32*open;
   };
 }

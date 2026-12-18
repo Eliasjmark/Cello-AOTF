@@ -181,7 +181,7 @@ export function craftFace(head,mesh,o=null){
     brows.forEach((g,i)=>g.position.y=(state==='hurt'?-1.8:0)+.56*Math.sin(time*1.3+i));
     if(state==='sleep')lids.forEach(l=>l.scale.y=.035);
   };
-  return {eyes,lids,hair,face:root};
+  return {eyes,lids,hair,lips,face:root};
 }
 let oak;
 export function tailor(B,lL,lR,sh,sword){

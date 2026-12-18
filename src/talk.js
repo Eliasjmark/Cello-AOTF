@@ -1,3 +1,4 @@
+import * as narration from './voices.js';
 // Dialogträd med humör (0.11), efter Elias anteckningar i planen:
 //
 //   · Frågor går att ställa i valfri ordning. En fråga som redan är ställd blir grå,
@@ -138,13 +139,15 @@ export class Chats {
         if (id === '__bye') return def.bye ? [L(def.bye)] : [];
         if (id === '__rude') {
           const r = def.rude;
-          return [...r.a.map(L), { run: () => this.storm(n, r.mood ?? 'angry') }];
+          const reply=narration.available('Cello',r.q)?[{who:'Cello',text:r.q}]:[];
+          return [...reply,...r.a.map(L), { run: () => this.storm(n, r.mood ?? 'angry') }];
         }
         const tp = topics().find((x) => x.id === id);
         if (!tp) return [];
         this.markAsked(n.id, id);
         const a = typeof tp.a === 'function' ? tp.a() : tp.a;
         const lines = a.map((x) => (typeof x === 'string' ? L(x) : x));
+        if(narration.available('Cello',tp.q))lines.unshift({who:'Cello',text:tp.q});
         // then: samtalet tar slut efter svaret och något händer (till exempel en lektion)
         if (tp.then) { this.pendingThen = tp.then; return lines; }
         return [...lines, menu()];

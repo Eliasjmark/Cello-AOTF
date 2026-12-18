@@ -1,3 +1,4 @@
+import * as narration from './voices.js';
 // Filmens klocka är spelklockan. En bild kan äga en del av tiden, aldrig ett spelarval.
 // En annan ö visas genom synlighet, utan att byta kollisionsträd, utlösa dörrar eller spara.
 import { iceCrown, vision, rescue } from './visions.js';
@@ -81,6 +82,7 @@ export class Cinema {
     this.props.clear();
     this.setView(shot.area);
     this.who.textContent=shot.who||'';
+    narration.say(this.s.sfx,shot.who,shot.text);
     this.line.textContent=shot.text||'';
     this.label.textContent=shot.title||'';
     this.ui.dataset.kind=shot.title?'title':'line';
@@ -99,7 +101,7 @@ export class Cinema {
     a.act?.(k,q.t,pos,look);
     const [wide,narrow=wide]=a.lens||[54,46];
     this.frame(pos,look,wide+(narrow-wide)*k,a.focus?THREE.MathUtils.lerp(...a.focus,k):undefined);
-    if(f>=1)this.advance();
+    if(f>=1&&(!narration.pending()||window.__realm?.calm||q.t>a.length+20))this.advance();
   }
   frame(pos,look,lens,focus) {
     const cam=this.camera;
@@ -111,6 +113,7 @@ export class Cinema {
   finish(run) {
     const q=this.sequence;
     if(!q)return;
+    narration.stop();
     this.sequence=null;
     this.s.cinematic=q.prior;
     q.opts.cleanup?.();

@@ -2,7 +2,17 @@
 
 Ett 3D-äventyr i världen The Shattered Realm, flytande öar i en evig storm, byggt med [Three.js](https://threejs.org) och spelbart direkt i webbläsaren.
 
-**Version:** prototyp 0.27.0 · The Crown of Othrys
+**Version:** prototyp 0.28.0 · The Crown of Othrys
+
+## Vad är nytt i 0.28.0
+
+Spelet har 535 engelska röstklipp. Berättaren, Maren, Lyra, Seren, Kronos och fler får ljud till skrivna repliker. Cello läser upp inspelade frågor när spelaren väljer dem. De stora besluten är oförändrade. Voices finns i båda inställningsmenyerna. En analys av ljudstyrkan styr läpparna på ansikten som stöder det. Musiken dämpas under tal. Repliker som saknar inspelning behåller tidigare text eller mummel.
+
+### Röster och licens
+
+Ljudet är genererat lokalt med [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) och [ONNX-utgåvan](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX), Apache-2.0. Modellen och dess vikter ingår inte. Röstprofilerna är am_puck (Cello, Kael), af_sky (Maren), bf_emma (Lyra), af_bella (Seren), am_michael (Vane), bf_alice (Rhea), bm_george (Kronos), am_fenrir (Loki), bm_lewis (berättaren), af_nicole, af_sarah, am_adam och af_heart. Rollfördelning, tempo, tonhöjd och effekter finns i `tools/audio/voices.py`. För ny generering används Python, numpy, onnxruntime, espeakng-loader och FFmpeg med Opus. Kör `python tools/audio/voices.py KATALOG` med model.onnx (model_quantized.onnx), tokenizer.json och profilernas .bin i samma katalog. Endast saknade klipp skapas.
+
+I `voices/script.json` har varje rad id, who, text och file. Byt file till exempelvis `egen.ogg` och lägg filen i voices för att ersätta ett klipp. Källträdet lagrar varje Opus-fil med Base64. Webbbygget skriver ut separata .ogg och uppdaterar sin kopia av manuset. Ljudet hämtas per replik och de tolv senaste klippen återanvänds.
 
 ## Vad är nytt i 0.27.0
 

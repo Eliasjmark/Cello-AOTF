@@ -1,3 +1,4 @@
+import * as narration from './voices.js';
 // Textrutan: namnet på den som pratar, text som skrivs fram med mummel, och val.
 //
 // Ett manus är en lista med steg:
@@ -63,6 +64,7 @@ export class Dialog {
     this.el.choices.hidden = true;
     this.el.next.hidden = true;
     this.film?.lineChange(s);
+    const voiced=narration.say(this.sfx,s.who,s.choices?null:s.text);
     if (s.choices) {
       this.sel = 0;
       // dim: en fråga som redan är ställd visas grå (0.11)
@@ -81,7 +83,7 @@ export class Dialog {
     this.el.name.textContent = s.who || '';
     this.el.name.hidden = !s.who;
     this.el.text.textContent = '';
-    if(this.film?.conversation){
+    if(voiced||this.film?.conversation){
       this.shown=s.text.length;
       this.el.text.textContent=s.text;
       this.el.next.hidden=false;
@@ -110,6 +112,7 @@ export class Dialog {
   }
 
   close() {
+    narration.stop();
     this.film?.endConversation();
     this.steps = null;
     this.el.box.hidden = true;
