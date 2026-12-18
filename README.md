@@ -2,7 +2,15 @@
 
 Ett 3D-äventyr i världen The Shattered Realm, flytande öar i en evig storm, byggt med [Three.js](https://threejs.org) och spelbart direkt i webbläsaren.
 
-**Version:** prototyp 0.28.0 · The Crown of Othrys
+**Version:** prototyp 0.29.0 · The Crown of Othrys
+
+## Vad är nytt i 0.29.0
+
+De sju fängelsehålorna har varsin frivillig sidoväg med tre salar. Leta efter kristallen vid ingången till The Deep Forge, The Hall of the Sun Barque, The Hall of Weighing, The Hall of Winds, The Drowned Galleries, The Turning Halls eller The Hall of Chains. Namnet visas på kartan. Läs mönstret, aktivera sigillen, klara två vågor och använd relikerna på valvets plattor. Nyckeln gäller bara detta valv. Det går att gå tillbaka om en förmåga saknas.
+
+Titanungen finns i Stormvale, sandmasken i öknen, hajmannen vid Brinehollow och isbjörnen i Frostmarch. Fyra hjärtbitar ger ett hjärta. De 24 bitarna finns i 13 ruiner, fyra jakter och sju valv. Kartan visar upptäckter och antal avklarade hemligheter. Fiska vid ranchen, Stormvale och Willowmere eller rid genom bågarna från södra Stormvale med Grumble. Sparformat v2 behålls med nya frivilliga fält.
+
+Hajmannen bygger på Elias `tools/models/src/water.ply`. Kör `python tools/models/reef.py` med trimesh, fast-simplification, NumPy, SciPy och Node för att bygga detaljnivåerna. Meshoptimizer används under MIT-licens. Nya nät, material och platsdetaljer har skapats i projektet utan ytterligare externa tillgångar. [Testprotokollet](TESTER.md) innehåller tidsskattningar, provade vägar och begränsningar.
 
 ## Vad är nytt i 0.28.0
 

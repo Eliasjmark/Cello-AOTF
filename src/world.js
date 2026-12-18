@@ -979,7 +979,7 @@ export function buildWorld(scene, lights) {
   const world = {
     areas,
     builder: B,
-    village: { center: V3(0, 0, 0), gateZ: 33.5, midZ: 55.5, revive: V(0, 22) },
+    village: { H:main.H, center: V3(0, 0, 0), gateZ: 33.5, midZ: 55.5, revive: V(0, 22) },
     intro: { vantage: V3(7, 9.5, 37), look: V3(-6, 1.5, 9) },
     aetheria: {
       center: V3(0, 0, AZ),

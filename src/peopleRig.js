@@ -2,6 +2,7 @@
 // sculptPerson() ger samma delar som buildPerson i npcs.js (root, body, hips, torso, head, armar, ben ...),
 // så att Npc-klassen kan röra dem på samma sätt. Höfterna är en "fjärrkontroll": koden flyttar en tom grupp
 // som om figuren hade de byggda figurernas långa ben, och sync() för över rörelsen till skulpturens kortare ben.
+import { mouth } from './voices.js';
 import { portrait } from './surfaces.js';
 import * as THREE from 'three';
 import { skinnedModel, rigidModel, hasModel } from './skinned.js';
@@ -51,6 +52,26 @@ export function sculptPerson(kind, o = {}) {
     }
     sk.mesh.geometry.computeVertexNormals();
   }
+  // Bara underkäken och övergången till halsen påverkas av tal. Hår och händer lämnas stilla.
+  const maiden=kind==='maiden',height=maiden?1.9:1.75;
+  const vertices=sk.mesh.geometry.attributes.position.clone(),jaw=[];
+  sk.mesh.geometry.setAttribute('position',vertices);
+  for(let i=0;i<vertices.count;i++){
+    const x=vertices.getX(i)/height,y=vertices.getY(i)/height,z=vertices.getZ(i)/height;
+    if(z<.065||Math.abs(x)>(maiden?.059:.105))continue;
+    const weight=Math.exp(-(((y-(maiden?.787:.707))/.029)**2)-(x/.057)**2);
+    if(weight>.04)jaw.push([i,y*height,z*height,weight]);
+  }
+  let last=0;
+  const expression=(t,pose,talk)=>{
+    const value=mouth(o.id)??(talk?.32+.26*Math.sin(t*21):0);
+    if(Math.abs(last-value)<.007)return;
+    for(const [i,y,z,w] of jaw){
+      vertices.setY(i,y-w*.014*value);
+      vertices.setZ(i,z-w*.005*value);
+    }
+    vertices.needsUpdate=true;last=value;
+  };
   const B = sk.bones;
   const root = new THREE.Group();
   const body = new THREE.Group();
@@ -85,7 +106,7 @@ export function sculptPerson(kind, o = {}) {
     B.hips.rotation.copy(hips.rotation);
   };
   return {
-    root, body, hips, torso: B.torso, head: B.head, armL, armR, legL: B.legL, legR: B.legR, item, M,
+    expression, root, body, hips, torso: B.torso, head: B.head, armL, armR, legL: B.legL, legR: B.legR, item, M,
     elbowL, elbowR, kneeL: B.kneeL, kneeR: B.kneeR, handL, handR, sync, sculpt: kind, recolor: sk.recolor, skinned: sk.mesh,
   };
 }

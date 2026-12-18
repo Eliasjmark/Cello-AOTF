@@ -12,6 +12,7 @@ export function volume(v){
 }
 export function stop(){
   const prev=active;active=null;
+  prev?.controller.abort();
   if(prev?.source){
     const t=prev.source.context.currentTime;
     prev.gain.gain.setTargetAtTime(0,t,.008);
@@ -35,8 +36,9 @@ export function say(sfx,who,text){
   if(!text||!ctx||!level||sfx.muted||ctx.state!=='running')return false;
   const row=catalog.get(key(who,text));
   if(!row)return false;
-  const line=active={who:row.who.toLowerCase(),row,loading:performance.now()};
-  clip(ctx,row.file,AbortSignal.timeout(6000)).then(buffer=>{
+  const line=active={who:row.who.toLowerCase(),row,loading:performance.now(),controller:new AbortController()};
+  const timer=setTimeout(()=>line.controller.abort(),6000);
+  clip(ctx,row.file,line.controller.signal).then(buffer=>{
     if(active!==line)return;
     const source=line.source=ctx.createBufferSource(),gain=line.gain=ctx.createGain();
     source.buffer=buffer;gain.gain.value=level;
@@ -45,7 +47,7 @@ export function say(sfx,who,text){
     source.connect(line.meter).connect(gain).connect(sfx.master);
     source.onended=()=>{if(active===line)active=null;source.disconnect();line.meter.disconnect();gain.disconnect();};
     source.start();
-  }).catch(()=>{if(active===line)active=null;});
+  }).catch(()=>{if(active===line)active=null;}).finally(()=>clearTimeout(timer));
   return true;
 }
 export function playing(){return !!active?.source;}

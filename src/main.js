@@ -1,3 +1,4 @@
+import {wayside} from './wayside.js';
 import * as narration from './voices.js';
 // Cello: Ashes of the Fallen – prototyp 0.7: öknen The Ember Wastes, The Sun-Scorched Pyramid och Ra's Shattered Prism.
 import { loadSculpture } from './atelier.js';
@@ -47,6 +48,7 @@ import { Post } from './post.js';
 import { applyTiers, HealthBars, BossBar } from './foes.js';
 import { Motes } from './motes.js';
 import { PauseMenu } from './pause.js';
+import { expeditions } from './trials.js';
 import { SunShadows, markShadows } from './shadows.js';
 
 const PIXEL_LINES = 360; // Retroläget: spelet ritas i ungefär så här många rader
@@ -185,6 +187,8 @@ async function start(saved = {}) {
   };
   const inventory = new Inventory({ story, player, hud, sfx, input, fx, lights, music, world });
   story.inventory = inventory;
+  story.expeditions=expeditions(story);
+  wayside(story,story.expeditions);
   const folk = new Folk({ story, world, inventory, sfx, hud, fx, lights, music, enemies });
   story.folk = folk;
   // 0.21: fler sidouppdrag i byarna (Miras nalle, Pells låda)
@@ -245,6 +249,7 @@ async function start(saved = {}) {
   // 0.21: Mount Othrys, The Crown of Othrys, Kronos och slutet
   const othrysStory = new OthrysStory({ story, world, areas, player, hud, sfx, fx, rig, folk, inventory, combat, music, weather });
   const shadow = new ShadowDouble({ scene, player, collider, fx, sfx, hud });
+  story.shadow=shadow;
   for (const dg of Object.values(world.dungeons)) dg.game.shadow = shadow;
   player.onGlide = (k) => { if (k === 'start') sfx.play('glide', { vol: 0.7 }); else sfx.play('stomp', { vol: 0.35 }); };
   const warned=new Set();
@@ -351,6 +356,7 @@ async function start(saved = {}) {
     weather.setRegion(a.id, outdoorArea(a));
     goat.enterArea(a.id);
     enemies.enterArea(a.id);
+    a.onHunt?.();
     pots.setArea(a.id);
     B.regrow(a);
     folk.enterArea(a.id);
@@ -960,7 +966,7 @@ async function start(saved = {}) {
           : clock.isNight ? 'fireflies' : 'pollen');
         motes.update(dt, camera.position, settings.quality>0);
       }
-      bossBar.update(dt, combat.extra, player, story.phase === 'free' && !story.cinematic);
+      bossBar.update(dt, combat.extra.concat(story.expeditions.hunters.filter(e=>e.area===areas.id)), player, story.phase === 'free' && !story.cinematic);
       player.model.root.visible = !film.other && (rig.cur > 0.95 || rig.fallLock || !!rig.cinematic) && player.visibleBlink;
       hud.setDungeon(inRooms()?.state ?? null);
     } else {

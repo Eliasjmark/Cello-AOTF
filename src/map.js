@@ -315,6 +315,12 @@ export class MapView {
       if (!(s.map || roomKnown(c.x, c.y + 0.5, c.z))) continue;
       this.chest(g, T.X(c.x), T.Z(c.z), 5 * dpr, c.open, c.big);
     }
+    const side=wg.area.sideGate;
+    if(side&&onFloor(side.portal.y-1.09)){
+      const x=T.X(side.portal.x),y=T.Z(side.portal.z);
+      g.fillStyle=COL.gold;g.beginPath();g.arc(x,y,5*dpr,0,Math.PI*2);g.fill();
+      g.font=`600 ${11*dpr}px sans-serif`;g.textAlign='center';g.fillText(side.name,x,y-9*dpr);
+    }
     // Cello
     if (wg.inside(p)) this.arrow(g, T.X(p.x), T.Z(p.z), player.facing, 7 * dpr, COL.ink);
     // Rubrik
@@ -358,7 +364,7 @@ export class MapView {
     g.clearRect(0, 0, w, h);
     const a = areas.cur, st = story.state;
     const font = (px, weight = '') => `${weight} ${px * dpr}px "Barlow Semi Condensed", sans-serif`;
-    const interior = a.indoor && a.id !== 'cave';
+    const interior = a.indoor && a.id !== 'cave' && !a.trial;
     if (!interior && a.bounds) {
       const b = a.bounds;
       const T = this.fit(b.x0, b.x1, b.z0, b.z1, w * 0.74, h, 26 * dpr);
@@ -429,6 +435,7 @@ export class MapView {
       }
       for (const p of a.map.pois) {
         if (p.when && !st[p.when]) continue;
+        if(p.secret&&!st.seen[p.secret]&&!st.opened[p.secret])continue;
         const x = T.X(p.x), y = T.Z(p.z);
         g.fillStyle = p.icon === 'heart' ? '#ff7a9a' : p.icon === 'fire' ? '#ff9a4a' : p.icon === 'shop' ? COL.gold : p.icon === 'seer' ? '#b08ad0' : p.icon === 'stone' ? COL.storm : COL.ink;
         g.beginPath();
@@ -459,7 +466,8 @@ export class MapView {
     g.fillText(a.name, 14 * dpr, 26 * dpr);
     g.font = font(12);
     g.fillStyle = COL.dim;
-    g.fillText('The Shattered Realm', 14 * dpr, 44 * dpr);
+    const done=a.secrets?.filter(k=>st.opened[k]).length;
+    g.fillText(a.secrets?done+' of '+a.secrets.length+' secrets found  ·  '+(st.pieces||0)+'/4 heart fragments':'The Shattered Realm',14*dpr,44*dpr);
     this.drawRealm(areas, story, interior ? { x: w * 0.25, y: h * 0.12, w: w * 0.5, h: h * 0.8 } : { x: w * 0.76, y: h * 0.1, w: w * 0.22, h: h * 0.84 });
   }
 

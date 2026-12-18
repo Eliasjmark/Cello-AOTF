@@ -595,6 +595,7 @@ class Askling {
       w.fx.drop?.(this.pos.clone(), this.kind === 'shield' ? 'shield' : 'askling', w.player);
       this.exclT = 0;
       if (!this.respawn) this.permaDead = true;
+      this.defeated?.();
       w.director.onDeath?.(this, w);
       return 'killed';
     }
@@ -1225,9 +1226,10 @@ class Askling {
         for(const mat of m.mats)mat.emissive.setRGB(power,this.red?.014:power*.64,this.red?.008:power*.14);
       }
     }
+    this.animateGuardian?.(a.phase,walk);
     m.root.position.copy(this.pos);
     m.root.rotation.y = this.facing;
-    this.excl.visible = this.exclT > 0;
+    this.excl.visible = !this.bossName && this.exclT > 0;
     if (this.excl.visible) this.excl.position.set(this.pos.x, this.pos.y + 2.6 + Math.sin(this.exclT * 20) * 0.04, this.pos.z);
   }
 }
@@ -1598,7 +1600,7 @@ export class Enemies {
   // Dygnet: sovande och nattliga asklingar i området
   applyTime(instant = false) {
     for (const e of this.list) {
-      if (e.group !== 'world' || !e.applyTime || (this.area && e.area !== this.area)) continue;
+      if (e.bossName || e.group !== 'world' || !e.applyTime || (this.area && e.area !== this.area)) continue;
       e.applyTime(this.env, instant);
     }
   }

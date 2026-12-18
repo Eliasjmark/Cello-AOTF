@@ -25,8 +25,20 @@ with sync_playwright() as pw:
     const log=()=>[A.id,S.phase,S.cinematic,P.state,P.grounded,P.feet.toArray(),D.active,S.state.choice1];'''+js+'}')
  def shot(name,js='post.render(scene,C)'):
     print(name,run(js+';return log()'),flush=True)
-    p.screenshot(path=str(out/(name+'.jpg')),quality=95,timeout=60000)
+    p.screenshot(path=str(out/(name+'.jpg')),quality=95,timeout=180000)
  p.evaluate('document.fonts.ready.then(()=>true)')
+ if '--routes' in sys.argv:
+    from routes import routes
+    routes(run)
+    b.close()
+    assert not errors,errors
+    sys.exit(0)
+ if '--trials' in sys.argv:
+    from trials import trials
+    trials(run,shot)
+    b.close()
+    assert not errors,errors
+    sys.exit(0)
  if '--sites' in sys.argv:
     from discover import sites
     sites(p,run,shot)

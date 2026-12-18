@@ -769,14 +769,16 @@ export function createBuilder(scene, lights) {
     map.colorSpace=THREE.SRGBColorSpace;
     return new THREE.MeshStandardMaterial({map,side:THREE.DoubleSide,alphaTest:.23});
   })();
-  B.pine = (x, y, z, s = 1, collide = true) => {
+  const frost=needles.clone();frost.color.set(0xa6c2ab);
+  const frostTip=needles.clone();frostTip.color.setRGB(3.2,3.8,4.2);frostTip.emissive.set(0x677785);
+  B.pine = (x, y, z, s = 1, collide = true, snow=false) => {
     const trunk = new THREE.Mesh(cyl(0.18 * s, 0.26 * s, 1.6 * s, 6, 1), M.bark);
     if (collide) solid(place(trunk, x, y + 0.8 * s, z)); else deco(trunk, x, y + 0.8 * s, z);
     // Barrklädda grenar med olika lutning runt en smal toppstam.
     deco(new THREE.Mesh(cyl(.025*s,.16*s,3.3*s,6,1),M.bark),x,y+3*s,z);
     for(let i=0;i<59;i++){
       const k=i/59, a=i*2.4+x+z, reach=(1.68-1.42*k)*s*(.78+.38*hash2(i,x));
-      const branch=new THREE.Mesh(new THREE.PlaneGeometry(reach*1.48,reach*1.39),needles);
+      const branch=new THREE.Mesh(new THREE.PlaneGeometry(reach*1.48,reach*1.39),snow?(i%3===0?frostTip:frost):needles);
       branch.rotation.order='YXZ';
       branch.rotation.set(-.65-.67*hash2(i,z),a,(hash2(x,i)-.5)*.81);
       deco(branch,x+Math.sin(a)*reach*.43,y+(.97+3.82*k)*s,z+Math.cos(a)*reach*.43);

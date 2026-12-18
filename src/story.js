@@ -94,7 +94,7 @@ function writeSave(slot, data) {
 }
 
 const freshState = () => ({
-  playTime: 0,
+  playTime: 0, trials: {}, pieces: 0,
   choice1: null, karma: 0, amulet: false, kaelQuest: null, talked: {},
   // 0.4: stenvägarna, föremålen och fästningen
   northPath: false, eastPath: false, items: { hammer: false, prism: false }, hearts: 0, bastion: null,
@@ -477,6 +477,7 @@ export class Story {
     const e = a.entry(entry);
     s.area = area;
     s.entry = entry;
+    a.onTrial?.();
     for (const id of Object.keys(s.seen || {})) if (this.areas.get(id)) this.areas.get(id).visited = true;
     this.goat?.load(s);
     P.revive(e.pos, e.facing);
@@ -922,6 +923,7 @@ export class Story {
     P.autoWalk = opts.walk === false || opts.door ? null : { yaw: e.facing, speed: 0.6 };
     this.state.area = to;
     this.state.entry = entry;
+    a.onTrial?.();
     this.fx.clearHearts();
     this.rig.snap(P);
     if (a.card && !this.state.seen[to]) this.after(1.1, () => { if (this.areas.cur === a) this.hud.card(a.name, a.sub, 3800); });

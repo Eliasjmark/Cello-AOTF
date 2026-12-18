@@ -78,18 +78,14 @@ export function buildFrost(B, areas) {
   // ---------- snötallar ----------
   const snowPine = (x, z, s = 1) => {
     const y = H(x, z);
-    const trunk = new THREE.Mesh(cyl(0.18 * s, 0.26 * s, 1.6 * s, 6, 1), M.bark);
-    B.solid(place(trunk, x, y + 0.8 * s, z));
-    [[1.5, 1.8, 1.8], [1.15, 1.6, 2.9], [0.8, 1.4, 3.9]].forEach(([r, h, yy]) => {
-      B.deco(new THREE.Mesh(new THREE.ConeGeometry(r * s, h * s, 7), FM.pine), x, y + yy * s, z);
-      B.deco(new THREE.Mesh(new THREE.ConeGeometry(r * s * 0.8, h * s * 0.45, 7), FM.snowCap), x, y + (yy + h * 0.28) * s, z);
-    });
+    B.pine(x,y,z,s,true,true);
   };
   for (let k = 0; k < 150; k++) {
     const ang = rand() * Math.PI * 2, r = 30 + Math.sqrt(rand()) * 135;
     const x = FX + Math.cos(ang) * r, z = Math.sin(ang) * r;
     if (Math.hypot(x - VIL.x, z - VIL.z) < 34 || Math.hypot(x - LAKE.x, z - LAKE.z) < LAKE.r + 6 || Math.hypot(x - MAW.x, z - MAW.z) < 46 || Math.hypot(x - FX - 70, z - 70) < 16 || Math.abs(x - FX) < 6 && z > 120 || x > FX + 150 && Math.abs(z) < 10) continue;
-    snowPine(x, z, 0.8 + rand() * 0.7);
+    const size=.8+rand()*.7;
+    if(Math.hypot(x-FX-49,z-88)>5.8)snowPine(x,z,size);
   }
   for (let k = 0; k < 40; k++) {
     const ang = rand() * Math.PI * 2, r = 20 + rand() * 150;

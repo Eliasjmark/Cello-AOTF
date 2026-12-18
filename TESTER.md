@@ -1,3 +1,52 @@
+# Testprotokoll för 0.26–0.29
+
+## Reproducerbara prov
+
+Använd en separat profil med lokal server, Python, Chromium och Playwright. Starta spelet med `npm start` i ett annat terminalfönster. Kör bildproven ett i taget. Flera samtidiga webbläsare gav en timeout vid Apophis. Den separata körningen slutfördes.
+
+```sh
+python tools/check.py http://127.0.0.1:8080/ bilder
+python tools/check.py http://127.0.0.1:8080/ portratt --portraits
+python tools/check.py http://127.0.0.1:8080/ gang --walk
+python tools/check.py http://127.0.0.1:8080/ platser --sites
+python tools/check.py http://127.0.0.1:8080/ valv --trials
+python tools/check.py http://127.0.0.1:8080/ vagar --routes
+python tools/check.py http://127.0.0.1:8080/ roster --voices
+python tools/check.py http://127.0.0.1:8080/ bossar --bosses
+python tools/check.py http://127.0.0.1:8080/ scener --scenes
+python tools/delete_save.py http://127.0.0.1:8080/
+SOFTWARE=1 python tools/measure.py http://127.0.0.1:8080/ 24 2
+```
+
+- **Prolog och mark**. Räddningen av Maren, Aetheria och laddning av en äldre v2-fil gick igenom. 645 av 645 markprov vid 129 ingångar i 51 områden gav markkontakt. Korta gångprov från samtliga 129 ingångar gav inga avvikelser. Hela väggar, staket och terräng är inte systematiskt avsökta.
+- **Sparplatser**. Separat webbläsarprofil med två kopior av testfilen. Avbrott, radering av vald fil, bevarad grannfil, tom plats och ny värld i fil 2 godkändes.
+- **Nya salar**. Alla sju sidovägar provades från respektive anslutande del. Fel symbol, rätt följd, två vågor, valvprov, engångsbelöning och retur fungerade. Simuleringen flyttar Cello till interaktionspunkterna, ger slutträffar via spelets skadesystem och ställer in förmågor. Skuggan kastas och får landa. Laddning i sista valvet, de nya kartorna och de fyra jaktbelöningarna godkändes.
+- **Öppen värld**. Alla 13 ruiners mark och fragment kontrollerades. Vid tre fiskeplatser gav napp skärvor. Ridprovet registrerade målgång med Grumble vid simulerade passager genom de sju ringarna. Banans faktiska ridtid återstår att mäta.
+- **Film och tal**. Sju bossentréer och sju fall visades med förhandsvisning och utlösta dödshändelser. Val, tre slut, återkomst till hemmet och räddningen i Willowmere testades. Ljudprovet kontrollerade berättaren, Marens talnivå, avbrott och tyst reglage. Alla 535 filer har Opus-huvud. Alla uttal och alternativa repliker är inte avlyssnade.
+- **Bildfrekvens**. Inga mätningar på fysisk grafikprocessor. I Chromium med SwiftShader vid hemmet gav Medium 816 × 459 cirka 3,53 bilder/s och Ultra 960 × 540 cirka 1,16 bilder/s över åtta bilder vardera. High 960 × 540 gav 2,16 bilder/s över 24 bilder. Korta prov med varierande processorbelastning, olämpliga för prognoser om hårdvara. Målet 60 bilder/s är inte verifierat.
+
+## Beräknad tid per fängelsehåla
+
+`--routes` följer länkarna mellan delområden från ingången och kontrollerar att alla refererade interna ankomstpunkter finns. Samtliga 29 ursprungliga delområden nåddes i grafen. Prov av fungerande länkar och bossarnas egna scener täcker inte en obruten genomspelning med alla lås, nycklar och pussel.
+
+Beräkningsmodellen använder 55 sekunder per registrerat rum eller passage, 55 sekunder per registrerad spärr i flyglarna, 17 sekunder per vanlig fiende samt fem minuter vardera för slutstriden och den frivilliga sidovägen med tre salar. De två första grundkartornas 11 respektive 9 rum räknas separat. Parallella strider, omvägar och misslyckanden kan ändra utfallet kraftigt. Siffrorna är scenarier och inte uppmätta speltider.
+
+| Område | Rum före sidovägen | Spärrar | Fiender | Minuter inklusive sidoväg |
+| --- | ---: | ---: | ---: | ---: |
+| Tempest Bastion | 31 | 11 | 52 | 63,2 |
+| Sun-Scorched Pyramid | 26 | 6 | 46 | 52,4 |
+| Sunken Necropolis | 21 | 3 | 20 | 37,7 |
+| Windbound Spire | 15 | 2 | 4 | 26,7 |
+| Drowned Temple | 13 | 3 | 3 | 25,5 |
+| Frostgiant’s Maw | 12 | 4 | 12 | 28,1 |
+| Crown of Othrys | 14 | 4 | 12 | 29,9 |
+
+Modellen placerar de fyra sista strax under eller under målet och den första över. Ett blindtest med nya spelare behövs innan ytterligare balansering.
+
+## Kvar efter 0.29
+
+Flera människor och djur delar grundnät. Full retopologi, bakade texturkartor och hand- och fotstyrning för hela rollistan återstår. Hajmannen använder två komprimerade nät med ytans normaler och färger, men saknar egen ledad sim- och stridsrigg. De andra jakterna återanvänder stridssystemet för befintliga fiender. Molnlagren är en förenkling och dimman har inte full volymetrisk ljusspridning. Regnet har tonade spår men saknar kompletta regnridåer. Fler arbetsanimationer, byteshandel, individuella rösttagningar och utökad natur återstår.
+
 # Rörelse och strid i 0.25.8
 
 Kör `npm start` i projektroten. Använd serverns adress om porten avviker. Testerna kräver Python, Playwright och Chromium. Inspelningarna kräver även FFmpeg. Kör i en separat testprofil.
